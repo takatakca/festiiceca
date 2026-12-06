@@ -62,3 +62,9 @@ Updated: 2026-10-16.
 34. A failed HTTP response while creating a Stripe Checkout Session is an **unknown** outcome, not proof no session exists. Once a request to Stripe was attempted, do not call `cancel_checkout_order` and release inventory until the exact provider session is proven expired.
 35. A successful expiration HTTP status alone is insufficient: require an object with the expected `cs_...` ID and `status=expired`. If the session ID was unavailable, retain the pending 45-minute hold for bounded automatic expiration and later reconciliation.
 36. These guards are implemented and tested with pure regression cases, CI success `40739976622`/`40739977433`; not a real Stripe API integration. Production domain, central TAKATAK identity and Supabase authority remain prerequisites to open sales.
+
+## 2026-12-05 — Fail-closed staff endpoints while central identity is missing
+
+37. A role granted inside FESTI-ICE legacy `public.user_roles` does **not** demonstrate TAKATAK central product/tenant membership. Until central authorization is integrated and tested, deny even authenticated staff-read endpoints and privileged writes, including admission scans, by default using `FESTIICE_STAFF_ACCESS_ENABLED` (OFF).
+38. More invasive actions (close/reopen sessions, read/resolve Stripe exception cases and mark QR as used) each require separate server interlocks. Feature switches are defense-in-depth only: JWT validation, server-side role check, SQL role check and tenant scoping remain required and must not be bypassed.
+39. During the December Vercel API 403 for `takatakcas-projects`, request official team consent via the supported connection action; never substitute old READY proof for new release. The connected named FESTI ICE Supabase is empty and must not be mistaken for the different project referenced by the source config.

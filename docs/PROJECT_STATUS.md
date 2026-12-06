@@ -1,3 +1,15 @@
+## 2026-12-05 — Staff access safety checkpoint (verified)
+
+- GitHub default/publishing branch `main` was `91dd2c8b38af40392c5369f9e5ff93aee3f39461` at resumed inspection; four other branches remain untouched. No open PRs or issues. Prior app `40740237602` and Postgres `40740237791` were successful.
+- **Pushed commits this session:** `8259db4fc15ec23cf59059b22f64bdb7e241c9c2` (WORKLOG claim), `fb7585f52855782708f6925dc317063d9f9ce272` (fail-closed staff routes), `2f838f7820ba2ca4b49a155dd2f49beb38b5caa5` (operator UI errors); this documentation commit follows them.
+- **Confirmed CI at `2f838f78`:** app `47593802053` SUCCESS and PostgreSQL guard suite `47593801875` SUCCESS, including Node unit tests, lint, SSR HTTP fail-closed smoke and Vercel build output.
+- Staff server API access now has an additional opt-in interlock `FESTIICE_STAFF_ACCESS_ENABLED=true`, and granular flags for operating writes, finance reads/writes and gate scans. All **default to disabled**; independently enforced JWT, local role and SQL RPC checks remain necessary. These flags **do not implement TAKATAK central identity, tenant-scoped membership or consent**; they must never be activated based on local roles alone.
+- Finance and operations UI now explain 503 access restriction rather than silently implying live access.
+- Supabase connector read-only inspection: connected healthy project `anyiaszbjsyrxfgjbwdt` named “FESTI ICE” has `[]` public tables and `[]` migrations. Repo `supabase/config.toml` refers to a different project `xsozkxcnjmyjjaorkxlx`, which was not among five currently accessible projects. **No migrations were executed** and no new paid project was created.
+- Vercel connector returned 403 **team authorization required** for `takatakcas-projects`. A time-limited official reauthorization link was generated for the owner. The current deployed SHA and public HTTPS were **not** reconfirmed. Web check was inaccessible; direct HTTP requests failed DNS resolution in this runtime. Last previously verified Vercel READY was `dpl_Ex7zuABDkkocV35An5qMo6n3x8uv` matching `91dd2c8b`, not the new commits.
+- Drive note: https://docs.google.com/document/d/1adqsb88_NGVUja-YCtEnE-f-rjxMabo2AeRp8zLvwsU/edit ; update it after this GitHub documentation push.
+- **Payments, finance writes, staff reads/scans and email recovery stay disabled** until all dependencies and central TAKATAK membership are independently tested.
+
 ## 2026-10-28 — Stripe: ambiguous session creation is not a safe release condition
 
 - GitHub pushed `147c498b1b8c53376dbb08ac072d745e68356264` (WORKLOG claim), `8bd6e0b4cba5e7856e138cd6e6d457e70ce30806` (compensation code/tests).

@@ -1,3 +1,46 @@
+# FESTI-ICE — Latest agent checkpoint, 2026-12-05 (America/Toronto)
+
+**Repository / branch:** `takatakca/festiiceca` / `main`.
+**Last completed task:** implement explicit disabled-by-default role-sensitive API interlocks and operator UI feedback. **Last fully validated feature SHA:** `2f838f7820ba2ca4b49a155dd2f49beb38b5caa5`.
+**Latest documentation commit:** this checkpoint is the current `main` HEAD. Read the exact SHA from GitHub before writing anything.
+**Current task:** finish authoritative TAKATAK staff entitlement / backend trust boundary and verify the actual production URL/deployed SHA once Vercel team access is reauthorized.
+
+## SHAs pushed in this session
+1. `8259db4fc15ec23cf59059b22f64bdb7e241c9c2` — claimed WORKLOG.
+2. `fb7585f52855782708f6925dc317063d9f9ce272` — new pure staff policy + tests, guard scanner, session operations, financial review GET/PATCH and smoke test.
+3. `2f838f7820ba2ca4b49a155dd2f49beb38b5caa5` — operator and financial interface 503 messages.
+4. Current handoff commit — read GitHub `main` head for exact SHA.
+
+## Code and documentation touched
+`src/lib/staff-feature-gates.ts`, `tests/staff-feature-gates.test.ts`,
+`src/routes/api/operations/sessions.ts`,
+`src/routes/api/operations/financial-reviews.ts`,
+`src/routes/api/gate/redeem.ts`,
+`src/routes/operations.tsx`,
+`src/routes/operations_/reviews.tsx`,
+`.github/workflows/ci.yml`,
+`WORKLOG.md`, five required `docs/*.md`, `docs/PRODUCTION_RELEASE.md`, new `docs/STAFF_ACCESS_RELEASE.md`.
+
+## Tests and deployment truth
+- GitHub initial `main`: `91dd2c8b38af40392c5369f9e5ff93aee3f39461`; four other branches unmodified; no open PR/issues; `AGENTS.md` prohibits destructive history rewriting. Read prior `WORKLOG.md` and this document before edits.
+- **Feature SHA `2f838f78` app CI `47593802053` SUCCESS, SQL `47593801875` SUCCESS**. Node tests cover absent/non-boolean interlocks and each privileged flag; SSR checks closed PATCH and GET APIs. Verify new docs commit CI separately.
+- Vercel team `takatakcas-projects`: fresh list request returned **403**. Called official `authorize_team_access`, which generated a single-use owner consent URL valid 10 minutes. Recheck only after authorization; don't repeat forbidden requests unchanged. Last previously confirmed deployment READY: `dpl_Ex7zuABDkkocV35An5qMo6n3x8uv` at previous SHA `91dd2c8b`. No public-domain deployment proof for new code; direct DNS test was blocked in runtime.
+- Supabase connector list_projects: five accessible projects; named `FESTI ICE` project `anyiaszbjsyrxfgjbwdt` is ACTIVE_HEALTHY but **no `public` tables or migrations**, not the repo-config ref `xsozkxcnjmyjjaorkxlx`. No changes applied.
+- Master TAKATAK docs `TAKATAK_V1_TENANT_ISOLATION_AUDIT.md` prescribe Supabase session → master profile → active ClientMembership, server-scoped tenancy; FESTI-ICE does not have that proven bridge. Explicit environment interlocks are a temporary additional defense, not an authentication replacement.
+- Google Drive technical handoff https://docs.google.com/document/d/1adqsb88_NGVUja-YCtEnE-f-rjxMabo2AeRp8zLvwsU/edit , to sync after this commit.
+
+## Blockers / required access
+1. **Owner Vercel team consent** to restore connected scope, then verify current source deployment and real `/api/health` response on approved custom hostname. No custom `.ca` domain previously attached.
+2. **Authoritative Supabase** project identification, verified backups, correct migrations and keys in protected environment, no billable project creation.
+3. **TAKATAK central identity** and product-level tenant entitlement integration and two-tenant denial tests. Do not enable STAFF_ACCESS/SCANNER/OPERATIONS/FINANCE flags until signed-off.
+4. **Stripe/Resend** real staging test of payment, email, QR admission, full refund and revoke. The checkout and delivery recovery flags remain OFF.
+5. Weather rebooking and email-overdue manual review remain unfinished.
+
+## Exact next action
+Read `AGENTS.md`, `WORKLOG.md`, this handoff and `docs/STAFF_ACCESS_RELEASE.md`. Verify branch head, GitHub Actions for documentation commit, and Vercel access after user consent. Resolve official Supabase source and TAKATAK membership contract; test auth/tenant/role deny matrix against approved staging before enabling any operations or scanner. Complete real Stripe/Resend/QR lifecycle and domain HTTPS verification; keep sales OFF until verified.
+
+---
+
 # 2026-10-28 — Latest continuity checkpoint (second development task)
 
 **Repo:** `takatakca/festiiceca`; **branch:** `main`; **agent:** GPT-6.

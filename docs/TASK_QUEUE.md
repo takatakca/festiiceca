@@ -1,3 +1,15 @@
+# Priority checkpoint — 2026-12-05
+
+| Priority | State | Exact evidence / next action |
+| --- | --- | --- |
+| P0 | Implemented, green CI | Fail closed staff scanner, operations, financial review access. SHA `fb7585f5`; clear UX errors `2f838f78`; app `47593802053` and DB `47593801875` SUCCESS. |
+| P0 | Awaiting owner Vercel consent | Vercel API team `takatakcas-projects` returned 403 and consent link was generated. After authorization: retry deployment listing, compare to live `main` SHA and HTTPS health. |
+| P0 | Blocked pending identity/DB | Determine official Supabase project. Connected “FESTI ICE” project `anyiaszbjsyrxfgjbwdt` is **empty** (no public tables/migrations). Repo refers to different project `xsozkxcnjmyjjaorkxlx`. No migrations yet. |
+| P0 | Blocked pending TAKATAK contract | Validate central identity, explicit `festiice` product/tenant membership, no cross-client grants and owner-approved data isolation before enabling staff APIs. Legacy local roles alone never authorize a release. |
+| P0 | Blocked pending verified vendors | Stripe signed payment → Resend email → QR gate scan → refund/revocation staging E2E, approved domain and canonical HTTPS. Sales remain OFF. |
+| P1 | After authorization | Use `docs/STAFF_ACCESS_RELEASE.md` as the runbook for staged flags. Do not set them until TAKATAK bridge is actually implemented and tested. |
+| P1 | Still TODO | Weather advisories/rescheduling, manual overdue-email reconciliation after 23 hours, production rollback drills and mobile accessibility acceptance. |
+
 # Update 2026-10-28 — payment compensation safety
 
 - [x] `8bd6e0b4`: retain a pending hold after an ambiguous Stripe session create response. Release only before any Stripe attempt, or after provider-confirmed expiration with matching session ID. CI `40739976622` + `40739977433` succeeded; Vercel `dpl_7KxRRbqgrjLHJ8ykm7CKgcpAhBMa` READY at exact source SHA.

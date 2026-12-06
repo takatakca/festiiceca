@@ -132,3 +132,7 @@ Code validé `dbfa31344dcd4dc312175f2d061b42a74467a0bd` : mail recovery privé `
 ## Stripe ambiguous checkout creation safeguards — 2026-10-28
 
 Commit `8bd6e0b4cba5e7856e138cd6e6d457e70ce30806`: a lost Stripe create response does NOT lead to immediate capacity release. The code retains the 45-minute hold on unknown provider outcomes, and confirms the exact Stripe session ID plus status `expired` before cancellation. Verified GitHub app CI `40739976622`, database CI `40739977433`, matching Vercel READY `dpl_7KxRRbqgrjLHJ8ykm7CKgcpAhBMa`. Neither public custom domain nor real payment service was verified. Sales remain disabled.
+
+## Staff endpoint release gate — December 2026
+
+New `src/lib/staff-feature-gates.ts` is **closed by default**. No privileged FESTI-ICE staff data/scan/operational mutation is accessible by API merely with a local Supabase admin role. Explicit `FESTIICE_STAFF_ACCESS_ENABLED` plus per-capability flags are required. They must remain OFF until verified TAKATAK master identity + active tenant/product membership + authorized backend and role-denial tests. Code verified by CI at `2f838f78`: `47593802053` app SUCCESS, `47593801875` Postgres SUCCESS. These are offline tests, not real provider credentials. Vercel connector returns a fresh 403 pending owner team approval; no public production update has been verified.
