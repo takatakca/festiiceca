@@ -2,7 +2,8 @@
  * Strictly server-side readiness policy. Turning off new checkout must not
  * disable webhooks for customers who have already paid.
  *
- * This has no I/O and is tested independently of Stripe and Supabase.
+ * This has no I/O and is tested independently of Stripe and the database.
+ * Production policy: LIVE Stripe only. Test mode is never accepted.
  */
 export type CheckoutEnvironment = Record<string, string | undefined>;
 
@@ -14,8 +15,8 @@ export function paymentProcessingConfigured(env: CheckoutEnvironment = process.e
   if (!ref || !/^[a-z0-9]{20}$/.test(ref) ||
       env["SUPABASE_URL"] !== "https://" + ref + ".supabase.co" ||
       !origin || !/^https:\/\/[^/?#]+$/.test(origin) ||
-      !["test", "live"].includes(mode ?? "") ||
-      !key || !key.startsWith(mode === "live" ? "sk_live_" : "sk_test_") ||
+      mode !== "live" ||
+      !key || !key.startsWith("sk_live_") ||
       !env["SUPABASE_SERVICE_ROLE_KEY"] ||
       !env["SUPABASE_PUBLISHABLE_KEY"] ||
       !env["STRIPE_WEBHOOK_SECRET"]?.startsWith("whsec_")) {
