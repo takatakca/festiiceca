@@ -81,7 +81,7 @@ test("no Stripe webhook signature or unapproved database rejects all payment eve
 
 test("payment settlement authorization is independent of email availability", () => {
   const env = {
-    ...base, RESEND_API_KEY: undefined, FESTIICE_CHECKOUT_ENABLED: "false",
+    ...base, FESTIICE_SMTP_PASSWORD: undefined, FESTIICE_CHECKOUT_ENABLED: "false",
   };
   assert.equal(paymentProcessingConfigured(env), true);
   assert.equal(fulfillmentConfigured(env), false);
