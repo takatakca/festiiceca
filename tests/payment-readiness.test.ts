@@ -13,15 +13,15 @@ const base: CheckoutEnvironment = {
   SUPABASE_SERVICE_ROLE_KEY: "service-only",
   SUPABASE_PUBLISHABLE_KEY: "publishable",
   FESTIICE_CANONICAL_ORIGIN: "https://festiice.ca",
-  STRIPE_SECRET_KEY: "sk_test_example",
+  STRIPE_SECRET_KEY: "sk_live_example",
   STRIPE_WEBHOOK_SECRET: "whsec_example",
-  FESTIICE_PAYMENT_MODE: "test",
+  FESTIICE_PAYMENT_MODE: "live",
   RESEND_API_KEY: "re_example",
   FESTIICE_TICKET_FROM_EMAIL: "billets@festiice.ca",
   FESTIICE_CHECKOUT_ENABLED: "true",
 };
 
-test("valid approved test environment enables checkout and fulfillment", () => {
+test("valid approved LIVE environment enables checkout and fulfillment", () => {
   assert.equal(paymentConfigured(base), true);
   assert.equal(fulfillmentConfigured(base), true);
 });
@@ -43,11 +43,12 @@ test("missing webhook or ticket email service fails closed", () => {
   assert.equal(fulfillmentConfigured({ ...base, FESTIICE_TICKET_FROM_EMAIL: "not-email" }), false);
 });
 
-test("Stripe test/live mismatch fails closed", () => {
-  assert.equal(fulfillmentConfigured({ ...base, FESTIICE_PAYMENT_MODE: "live" }), false);
-  assert.equal(fulfillmentConfigured({ ...base, STRIPE_SECRET_KEY: "sk_live_example" }), false);
-  const live = { ...base, STRIPE_SECRET_KEY: "sk_live_example", FESTIICE_PAYMENT_MODE: "live" };
-  assert.equal(fulfillmentConfigured(live), true);
+test("Stripe TEST mode and test keys are always rejected", () => {
+  assert.equal(fulfillmentConfigured({ ...base, FESTIICE_PAYMENT_MODE: "test", STRIPE_SECRET_KEY: "sk_test_example" }), false);
+  assert.equal(fulfillmentConfigured({ ...base, FESTIICE_PAYMENT_MODE: "live", STRIPE_SECRET_KEY: "sk_test_example" }), false);
+  assert.equal(fulfillmentConfigured({ ...base, FESTIICE_PAYMENT_MODE: "test", STRIPE_SECRET_KEY: "sk_live_example" }), false);
+  assert.equal(fulfillmentConfigured({ ...base, FESTIICE_PAYMENT_MODE: undefined }), false);
+  assert.equal(fulfillmentConfigured(base), true);
 });
 
 test("invalid origins cannot activate checkout", () => {
