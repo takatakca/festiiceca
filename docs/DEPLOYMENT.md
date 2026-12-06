@@ -1,3 +1,17 @@
+## Release correction and operations counters — 2026-12-06
+
+**Latest verified repository state:** PR #2 was **merged on 2026-12-06 at 13:13 UTC** (merge SHA `c989f96164eac29b83d52a70ba266da9e09cadb8`) and npm/Bun locks subsequently synchronized at `e85a501db1f3d64ab84e0ed89fb77c72bc2534bc`. Older handoff text saying "PR #2 is open" is historical and superseded by this section.
+
+**Delivered independent improvement:** read-only, privacy-preserving admission totals for staff operations, inspired by a *single verified competitor*, Lepointdevente.com. Implementation SHA `56c0146f079eadc0511f714772d552b0a40d9c1c`. GitHub Actions app `47667355304` **SUCCESS**, database `47667355343` **SUCCESS**. GitHub Vercel integration status also reports **SUCCESS** for this code SHA, but no independent authorized Vercel API or public domain HTTP proof. See `docs/COMPETITOR_REVIEW_2026-12-06.md`.
+
+**Production blockers unchanged:** the approved Coolify PostgreSQL LIVE deployment and restored database have not been identified, current app still requires Supabase Auth/PostgREST, TAKATAK identity and tenant rights are unverified, `.ca` HTTPS has not been confirmed, live Stripe/SMTP/QR/refund have not been exercised with item-by-item Matt consent. New SQL `20261206110000_operator_attendance_summary.sql` remains unapplied to LIVE. The service must not claim "100% complete", paid sales enabled or attendance metrics online merely from CI.
+
+**No external customer communications, payments, refund, migration, hosting purchase, or feature-flag enablement occurred in this work.**
+
+### Migration en attente : `20261206110000_operator_attendance_summary.sql`
+
+Ordre fonctionnel : après `orders`, `tickets` avec état VALID/USED/REFUNDED/VOID, `time_slots` et les rôles de service de la plateforme approuvée. La fonction SQL `operator_slot_attendance(uuid[])` expose uniquement des nombres, et seulement au service_role. L'API de sessions existante valide JWT et rôle staff et demeure fermée sans `FESTIICE_STAFF_ACCESS_ENABLED=true`. Ne pas appliquer sur Supabase nommé FESTI ICE vide ni une base inconnue; le PostgreSQL LIVE Coolify et sa compatibilité Auth/RPC restent à identifier. Aucun courrier, charge, remboursement ou migration LIVE n'a été exécuté.
+
 ## 2026-12-05 — Staff access safety checkpoint (verified)
 
 - GitHub default/publishing branch `main` was `91dd2c8b38af40392c5369f9e5ff93aee3f39461` at resumed inspection; four other branches remain untouched. No open PRs or issues. Prior app `40740237602` and Postgres `40740237791` were successful.

@@ -1,3 +1,13 @@
+## Release correction and operations counters — 2026-12-06
+
+**Latest verified repository state:** PR #2 was **merged on 2026-12-06 at 13:13 UTC** (merge SHA `c989f96164eac29b83d52a70ba266da9e09cadb8`) and npm/Bun locks subsequently synchronized at `e85a501db1f3d64ab84e0ed89fb77c72bc2534bc`. Older handoff text saying "PR #2 is open" is historical and superseded by this section.
+
+**Delivered independent improvement:** read-only, privacy-preserving admission totals for staff operations, inspired by a *single verified competitor*, Lepointdevente.com. Implementation SHA `56c0146f079eadc0511f714772d552b0a40d9c1c`. GitHub Actions app `47667355304` **SUCCESS**, database `47667355343` **SUCCESS**. GitHub Vercel integration status also reports **SUCCESS** for this code SHA, but no independent authorized Vercel API or public domain HTTP proof. See `docs/COMPETITOR_REVIEW_2026-12-06.md`.
+
+**Production blockers unchanged:** the approved Coolify PostgreSQL LIVE deployment and restored database have not been identified, current app still requires Supabase Auth/PostgREST, TAKATAK identity and tenant rights are unverified, `.ca` HTTPS has not been confirmed, live Stripe/SMTP/QR/refund have not been exercised with item-by-item Matt consent. New SQL `20261206110000_operator_attendance_summary.sql` remains unapplied to LIVE. The service must not claim "100% complete", paid sales enabled or attendance metrics online merely from CI.
+
+**No external customer communications, payments, refund, migration, hosting purchase, or feature-flag enablement occurred in this work.**
+
 ## 2026-12-05 — SMTP-only et autorisation par commande (PR #2)
 
 - Branche: taktak/live-release-audit-2026-12-05, PR https://github.com/takatakca/festiiceca/pull/2. main reste au SHA 490e92a1; AUCUNE FUSION.

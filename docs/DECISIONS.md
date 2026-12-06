@@ -81,3 +81,10 @@ Updated: 2026-10-16.
 - Blocages P0: vraie base PostgreSQL Coolify et sauvegarde non identifiées; application encore couplée aux RPC/Auth Supabase; droits centraux TAKATAK et identité Matt non vérifiés; SMTP LIVE et DNS officiels non confirmés; Vercel API 403 pour équipe `takatakcas-projects`.
 - Toutes ventes, envois, opérations de personnel, scans et récurrences de récupération demeurent OFF. PR #2 ne doit pas être fusionnée comme release commerciale sans levée documentée de ces blocages.
 - Suite exacte: vérifier les deux Actions et le HEAD de PR #2, obtenir l'accès Vercel officiellement, identifier service Coolify PostgreSQL et backup, migrer Auth/tenants/DB, puis demander chaque oui de Matt avant tout item LIVE.
+
+## 2026-12-06 — Comptage d'entrées comparable au concurrent
+
+44. Pour améliorer l'exploitation sans toucher aux ventes ni aux données personnelles, ajout d'un rapport de présence **agrégé et en lecture seule**: billets des commandes payées (VALID/USED), entrées USED, reste VALID; billets remboursés/annulés et commandes non payées exclus. Date/heure de lecture, rafraîchissement 45 secondes.
+45. Le RPC ne peut être appelé que par le rôle service, depuis l'API de sessions authentifiée existante et son verrou `FESTIICE_STAFF_ACCESS_ENABLED` OFF par défaut. Si SQL/API échoue, répondre 503, jamais présenter des valeurs zéro inventées. Les noms, email, QR, paiements restent absents du payload.
+46. Les fonctionnalités de Lepointdevente.com comme la recherche nominative, les offres promotionnelles et les passes gratuits ne sont pas introduites sans autorisation de tenant/produit et conditions tarifaires/politique d'envoi Matt. Un écart documenté ne vaut pas autorisation de transaction ni preuve de parité commerciale.
+47. La PR #2 a été fusionnée par le dépôt le 6 décembre 2026; ses restrictions SMTP-only et Stripe LIVE doivent rester. Vercel success rapporté par GitHub ne prouve pas l'URL publique. 100% interdit en l'absence de preuve du LIVE, d'un PostgreSQL Coolify et d'autorisation des actions externes.

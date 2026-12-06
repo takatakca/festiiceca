@@ -149,3 +149,7 @@ New `src/lib/staff-feature-gates.ts` is **closed by default**. No privileged FES
 - Blocages P0: vraie base PostgreSQL Coolify et sauvegarde non identifiées; application encore couplée aux RPC/Auth Supabase; droits centraux TAKATAK et identité Matt non vérifiés; SMTP LIVE et DNS officiels non confirmés; Vercel API 403 pour équipe `takatakcas-projects`.
 - Toutes ventes, envois, opérations de personnel, scans et récurrences de récupération demeurent OFF. PR #2 ne doit pas être fusionnée comme release commerciale sans levée documentée de ces blocages.
 - Suite exacte: vérifier les deux Actions et le HEAD de PR #2, obtenir l'accès Vercel officiellement, identifier service Coolify PostgreSQL et backup, migrer Auth/tenants/DB, puis demander chaque oui de Matt avant tout item LIVE.
+
+## 2026-12-06 — Compteurs de fréquentation
+
+Nouvelle capacité concurrentielle privée : `operator_slot_attendance(uuid[])`, intégration API et page `/operations` (rafraîchissement 45 s), SHA `56c0146f079eadc0511f714772d552b0a40d9c1c`. App CI `47667355304` et PostgreSQL CI `47667355343` SUCCESS. **Pas de migration appliquée sur Coolify LIVE, aucun staff autorisé en production, aucune preuve d'affichage sur domaine officiel.** Les données agrégées excluent non-payés et remboursés; aucune donnée personnelle exposée. Actions nécessaires : service PostgreSQL live confirmé avec backup, schémas/roles compatibles, intégration TAKATAK Auth et consentement du propriétaire pour les opérations qui affectent des clients.

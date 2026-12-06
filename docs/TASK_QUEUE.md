@@ -1,3 +1,14 @@
+# Priorités actualisées au 2026-12-06
+
+| Priorité | État vérifié | Action restante |
+| --- | --- | --- |
+| P0 | CODE/CI VALIDÉ, LIVE NON PROUVÉ | `operator_slot_attendance` ajouté en SQL et UI, `56c0146f`, Actions `47667355304`/`47667355343` SUCCESS; appliquer migration uniquement à PostgreSQL LIVE autorisé, après sauvegarde et adaptation aux rôles. |
+| P0 | PROPRIÉTAIRE / ACCÈS | Identifier service PostgreSQL Coolify et sauvegarde; auth/tenants TAKATAK; accès Vercel équipe (403); domaine officiel `.ca` et preuve HTTPS. |
+| P0 | PROPRIÉTAIRE / ENVOIS | Tout achat, courriel SMTP, remboursement, scan réel requiert oui de Matt par item; toutes les protections existantes restent OFF. |
+| P1 | RECHERCHE CONCURRENTIELLE TERMINÉE | Lepointdevente.com: contrôle QR, compteurs de présence, recherche par nom, codes promo, billets gratuits et rapports. Voir `docs/COMPETITOR_REVIEW_2026-12-06.md`. |
+| P1 | BLOQUÉ AUTORISATIONS | Recherche nominative à l'entrée — données personnelles : exige entitlements tenant/produit, audit et rétention approuvée; ne pas ajouter à l'API agrégée. |
+| P1 | BLOQUÉ RÈGLES TARIFAIRES | Codes promotionnels/forfaits/billets de faveur — prix et émissions autorisés à définir avant toute API de transaction. |
+
 ## 2026-12-05 — SMTP-only et autorisation par commande (PR #2)
 
 - Branche: taktak/live-release-audit-2026-12-05, PR https://github.com/takatakca/festiiceca/pull/2. main reste au SHA 490e92a1; AUCUNE FUSION.

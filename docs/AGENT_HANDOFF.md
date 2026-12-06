@@ -1,3 +1,32 @@
+# FESTI-ICE — Relève opérationnelle prioritaire (2026-12-06)
+
+**Dépôt:** `takatakca/festiiceca`, branche de publication `main`. **Date:** 6 décembre 2026.
+**Dernière tâche terminée:** compter sans données personnelles les billets actifs/payés, entrées validées et billets restant à présenter dans l'écran d'exploitation; rafraîchissement 45 s. Analyse d'un seul concurrent `Lepointdevente.com` et documentation des écarts.
+**En cours / prochaine tâche exécutable:** identifier les accès PostgreSQL LIVE Coolify et l'état des sauvegardes, sans créer de projet payant ni appliquer de migrations sur une base inconnue; reprendre l'intégration des identités TAKATAK seulement avec un contrat et un tenant validés.
+
+## Contrôle réel effectué
+1. Lecture directe de GitHub `AGENTS.md`, `WORKLOG.md`, historique de commits, branches, PR/issues, Actions, code API/SQL/UI, `docs/TASK_QUEUE.md` et relève Drive.
+2. GitHub confirme **PR #2 fusionnée** le 2026-12-06 à 13:13 UTC, merge SHA `c989f96164eac29b83d52a70ba266da9e09cadb8`; commit de synchronisation `main` `e85a501db1f3d64ab84e0ed89fb77c72bc2534bc` avant notre travail.
+3. Nouvelle branche `main` claim `d074699bf14d2d26fdef785799c56a74d32300d2`; fonctionnalité `56c0146f079eadc0511f714772d552b0a40d9c1c`. Nouveau commit documentaire actuel: le SHA vivant `main` contenant cette note — le relire pour avoir le SHA final.
+4. Code et PostgreSQL éphémère: Actions app `47667355304` **SUCCESS**, base `47667355343` **SUCCESS** au SHA `56c0146f079eadc0511f714772d552b0a40d9c1c`. Contrôles de rôle service_only, billets payés, non comptage de billets annulés et de commandes remboursées.
+5. Vercel API pour l'équipe `takatakcas-projects` répond **403**. GitHub status affiche Vercel `success` pour `56c0146f079eadc0511f714772d552b0a40d9c1c`, mais pas d'inspection indépendante ni de preuve HTTP du domaine `.ca`. Les trois URL de santé `festiice.ca`, `festi-ice.ca`, `festiiceca.vercel.app` n'ont pu être lues par le vérificateur HTTP; ne pas déduire que l'application est active ou hors ligne.
+6. Concurrent direct, sources officielles: https://lepointdevente.com/organizers/services et https://lepointdevente.com/organisateurs/services/promotions ; détail et limites dans `docs/COMPETITOR_REVIEW_2026-12-06.md`.
+
+## Fichiers modifiés et nouveaux
+`WORKLOG.md`; `src/lib/attendance-summary.ts`; `src/routes/api/operations/sessions.ts`; `src/routes/operations.tsx`; `supabase/migrations/20261206110000_operator_attendance_summary.sql`; `tests/sql/operator-attendance-assertions.sql`; `tests/attendance-summary.test.ts`; `.github/workflows/database-guards.yml`; `docs/PROJECT_STATUS.md`, `docs/TASK_QUEUE.md`, `docs/AGENT_HANDOFF.md`, `docs/DEPLOYMENT.md`, `docs/DECISIONS.md`, `docs/PRODUCTION_RELEASE.md`, `docs/COMPETITOR_REVIEW_2026-12-06.md`.
+
+## Blocages à ne pas cacher
+- **LIVE DB:** destination PostgreSQL auto-hébergée Coolify, version des migrations, backup et paramètres protégés non confirmés. Le projet Supabase vide mentionné dans l'ancien handoff n'est pas autorisé à devenir la destination par défaut.
+- **Auth:** l'application dépend encore de Supabase Auth et des RPC PostgREST; identité centrale TAKATAK et appartenance `festiice` par entreprise ne sont pas intégrées et acceptées en production.
+- **Vercel + DNS:** le connecteur Vercel retourne 403 sans consentement de l'équipe; le domaine officiel, le TLS et la version en ligne ne sont pas prouvés.
+- **Commercial:** aucun paiement Stripe LIVE, SMTP validé, QR scan réel ou remboursement/revocation réellement exécuté avec oui de Matt par item. Tous les flags checkout, staff, scan, finance et mail doivent rester OFF par défaut.
+- **Fonctionnalités concurrentes sensibles:** recherche participants par nom, codes promotionnels, billetterie gratuite et export clients nécessitent politiques de confidentialité, identité et approbations explicites. Ne pas les prétendre livrées.
+
+## Prochaine action exacte
+Vérifier le nouveau `main` SHA et les Actions déclenchées par ce commit de documentation; synchroniser Drive. Obtenir accès à la base PostgreSQL Coolify LIVE autorisée, lire seulement les schémas/migrations et sauvegardes avant de planifier toute exécution. Après validation identité/tenant et règles Matt, intégrer durablement les autorisations et vérifier l'URL HTTPS LIVE via Vercel et `/api/health` réel. **Ne jamais annoncer 100% sans les preuves.** Pas de force-push.
+
+---
+
 # RELÈVE PRIORITAIRE — PR #2 — 5 DÉCEMBRE 2026
 
 Dernière tâche codée: transport SMTP-only avec approbation propriétaire par commande; aucune exécution LIVE.
