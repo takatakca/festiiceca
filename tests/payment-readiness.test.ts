@@ -13,15 +13,22 @@ const base: CheckoutEnvironment = {
   SUPABASE_SERVICE_ROLE_KEY: "service-only",
   SUPABASE_PUBLISHABLE_KEY: "publishable",
   FESTIICE_CANONICAL_ORIGIN: "https://festiice.ca",
-  STRIPE_SECRET_KEY: "sk_test_example",
+  STRIPE_SECRET_KEY: "sk_live_example",
   STRIPE_WEBHOOK_SECRET: "whsec_example",
-  FESTIICE_PAYMENT_MODE: "test",
-  RESEND_API_KEY: "re_example",
+  FESTIICE_PAYMENT_MODE: "live",
+  FESTIICE_SMTP_ENABLED: "true",
+  FESTIICE_OUTBOUND_EMAIL_ENABLED: "true",
+  FESTIICE_MATT_MASTER_REF: "owner-takatak",
+  FESTIICE_SMTP_HOST: "mail.festiice.ca",
+  FESTIICE_SMTP_PORT: "465",
+  FESTIICE_SMTP_USERNAME: "smtp-user",
+  FESTIICE_SMTP_PASSWORD: "synthetic-not-real",
+
   FESTIICE_TICKET_FROM_EMAIL: "billets@festiice.ca",
   FESTIICE_CHECKOUT_ENABLED: "true",
 };
 
-test("valid approved test environment enables checkout and fulfillment", () => {
+test("valid approved LIVE environment enables checkout and fulfillment", () => {
   assert.equal(paymentConfigured(base), true);
   assert.equal(fulfillmentConfigured(base), true);
 });
@@ -39,15 +46,19 @@ test("unapproved and wrong Supabase project fail closed", () => {
 
 test("missing webhook or ticket email service fails closed", () => {
   assert.equal(fulfillmentConfigured({ ...base, STRIPE_WEBHOOK_SECRET: undefined }), false);
-  assert.equal(fulfillmentConfigured({ ...base, RESEND_API_KEY: undefined }), false);
+  assert.equal(fulfillmentConfigured({ ...base, FESTIICE_SMTP_ENABLED: undefined }), false);
+  assert.equal(fulfillmentConfigured({ ...base, FESTIICE_OUTBOUND_EMAIL_ENABLED: undefined }), false);
+  assert.equal(fulfillmentConfigured({ ...base, FESTIICE_SMTP_PASSWORD: undefined }), false);
+  assert.equal(fulfillmentConfigured({ ...base, FESTIICE_MATT_MASTER_REF: undefined }), false);
   assert.equal(fulfillmentConfigured({ ...base, FESTIICE_TICKET_FROM_EMAIL: "not-email" }), false);
 });
 
-test("Stripe test/live mismatch fails closed", () => {
-  assert.equal(fulfillmentConfigured({ ...base, FESTIICE_PAYMENT_MODE: "live" }), false);
-  assert.equal(fulfillmentConfigured({ ...base, STRIPE_SECRET_KEY: "sk_live_example" }), false);
-  const live = { ...base, STRIPE_SECRET_KEY: "sk_live_example", FESTIICE_PAYMENT_MODE: "live" };
-  assert.equal(fulfillmentConfigured(live), true);
+test("Stripe TEST mode and test keys are always rejected", () => {
+  assert.equal(fulfillmentConfigured({ ...base, FESTIICE_PAYMENT_MODE: "test", STRIPE_SECRET_KEY: "sk_test_example" }), false);
+  assert.equal(fulfillmentConfigured({ ...base, FESTIICE_PAYMENT_MODE: "live", STRIPE_SECRET_KEY: "sk_test_example" }), false);
+  assert.equal(fulfillmentConfigured({ ...base, FESTIICE_PAYMENT_MODE: "test", STRIPE_SECRET_KEY: "sk_live_example" }), false);
+  assert.equal(fulfillmentConfigured({ ...base, FESTIICE_PAYMENT_MODE: undefined }), false);
+  assert.equal(fulfillmentConfigured(base), true);
 });
 
 test("invalid origins cannot activate checkout", () => {
@@ -57,7 +68,7 @@ test("invalid origins cannot activate checkout", () => {
 });
 
 test("paid events still process when email sending is unavailable", () => {
-  const mailOutage = { ...base, RESEND_API_KEY: undefined, FESTIICE_CHECKOUT_ENABLED: "false" };
+  const mailOutage = { ...base, FESTIICE_SMTP_PASSWORD: undefined, FESTIICE_CHECKOUT_ENABLED: "false" };
   assert.equal(paymentConfigured(mailOutage), false);
   assert.equal(fulfillmentConfigured(mailOutage), false);
   assert.equal(paymentProcessingConfigured(mailOutage), true);
@@ -70,9 +81,16 @@ test("no Stripe webhook signature or unapproved database rejects all payment eve
 
 test("payment settlement authorization is independent of email availability", () => {
   const env = {
-    ...base, RESEND_API_KEY: undefined, FESTIICE_CHECKOUT_ENABLED: "false",
+    ...base, FESTIICE_SMTP_PASSWORD: undefined, FESTIICE_CHECKOUT_ENABLED: "false",
   };
   assert.equal(paymentProcessingConfigured(env), true);
   assert.equal(fulfillmentConfigured(env), false);
   assert.equal(paymentConfigured(env), false);
+});
+
+test("Resend credentials never enable outbound email", () => {
+  assert.equal(fulfillmentConfigured({
+    ...base, FESTIICE_SMTP_ENABLED: undefined,
+    RESEND_API_KEY: "re_legacy",
+  }), false);
 });

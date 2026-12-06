@@ -91,3 +91,7 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261016210000_financial_review_resolution.sql
       - name: Verify administrative resolution and least privileges
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/financial-review-resolution-assertions.sql
+      - name: Apply owner-approved SMTP delivery ledger to isolated checkout DB
+        run: PGDATABASE=festiice_checkout_ci psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205234500_ticket_email_owner_approval.sql
+      - name: Verify one-time owner approval and private receipt (no messages sent)
+        run: PGDATABASE=festiice_checkout_ci psql -v ON_ERROR_STOP=1 -f tests/sql/ticket-email-approval-assertions.sql

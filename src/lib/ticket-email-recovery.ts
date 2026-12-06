@@ -1,6 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 
-/** Leave a one-hour buffer below Resend's 24-hour idempotency expiry. */
+/** Conservative 23h mail recovery queue age. SMTP has NO provider idempotency. Every retry must still consume an unused, exact per-item Matt approval in PostgreSQL. */
 const MAX_AGE_MS = 23*60*60*1000;
 const MIN_RECOVERY_AGE_MS = 2*60*1000;
 export function isWithinAutomaticEmailRetryWindow(paidAt:string|null|undefined,now=Date.now()):boolean {
