@@ -48,11 +48,12 @@
 
 ### 3. Live-only rule is stricter than current code
 
-- Current `paymentProcessingConfigured()` accepts both `FESTIICE_PAYMENT_MODE=test` with `sk_test_` and `live` with `sk_live_`.
-- Owner's current instruction is LIVE only. No test-mode key or mode may be used for this project going forward.
+- At the audit baseline on `main`, `paymentProcessingConfigured()` accepted both `test/sk_test_` and `live/sk_live_`.
+- This mismatch is now corrected on the PR branch: commit `fb12636c5e30a60c76812edb7419054f0f3f1c7b` accepts only `FESTIICE_PAYMENT_MODE=live` with an `sk_live_` prefix. Regression tests in `e3efec7569d470d0fb214aad3d952cbbea1837be` reject test mode and test keys.
+- PR #2 checks at head `7fba5f59d27f336915cebca31e8eb3368d86d7d8`: application build/tests and PostgreSQL guard tests both SUCCESS. These are code/fixture tests, not Stripe provider calls.
 - No Stripe key was read, changed, expired, rotated, or renewed.
 
-**Required resolution:** tighten the release gate and regression tests to accept only `FESTIICE_PAYMENT_MODE=live` with an existing `sk_live_` key, while preserving the existing Stripe webhook secret and all existing keys. Do not change provider keys.
+**Remaining:** merge/release this correction only through the repository review process. No provider key changes are required.
 
 ### 4. Vercel project authorization prevents independent deployment inspection
 
@@ -87,8 +88,18 @@ No production database migration, provider mutation, charge, refund, email, doma
 1. Obtain Vercel team consent and verify the exact production deployment + approved public hostname.
 2. Confirm the PostgreSQL-on-Coolify target and backup; reconcile or replace the current Supabase-specific data/auth architecture without losing existing project data.
 3. Replace Resend with SMTP-only transport and update tests/docs.
-4. Enforce live-only Stripe configuration in code and regression tests; do not touch existing keys.
+4. [x] Enforce live-only Stripe configuration in code and regression tests in PR #2; do not touch existing keys.
 5. Reconcile TAKATAK master identity and explicit FESTI-ICE tenant/product membership before staff access.
 6. After owner item-by-item approval, execute the real payment → SMTP delivery → QR admission → full refund/revocation lifecycle. Keep the checkout closed until this evidence exists.
 
 **Signed: Taktak**
+
+
+## 2026-12-05 audit continuation — PR #2 CI result
+
+- Pull request: https://github.com/takatakca/festiiceca/pull/2
+- Head SHA at CI verification: `7fba5f59d27f336915cebca31e8eb3368d86d7d8`.
+- Application CI `47603357999` SUCCESS; PostgreSQL guard CI `47603358005` SUCCESS.
+- Vercel created a PR preview deployment, but its commit deployment status remained pending at the last check. The Vercel API independently returned HTTP 403 for the team scope, and the preview URL was not reachable through the available public HTTP verifier. Owner consent remains required.
+- This branch enforces live-only Stripe configuration. It does not implement SMTP or the Coolify-hosted PostgreSQL/auth migration; both remain P0 blockers. No real Stripe transaction, email, QR scan, refund, migration or feature-flag enablement was performed.
+- **Signed: Taktak**
