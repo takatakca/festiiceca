@@ -15,21 +15,21 @@ INSERT INTO public.ticket_email_outbound_authorizations (
  now()+interval '20 minutes'
 );
 DO $$
-DECLARE id uuid:='99999999-9999-4999-8999-999999999991';
+DECLARE v_order_id uuid:='99999999-9999-4999-8999-999999999991';
 BEGIN
- IF public.claim_ticket_email_outbound(id,'wrong-owner','recipient@example.ca')
-    OR public.claim_ticket_email_outbound(id,'matt-master-verified','wrong@example.ca')
+ IF public.claim_ticket_email_outbound(v_order_id,'wrong-owner','recipient@example.ca')
+    OR public.claim_ticket_email_outbound(v_order_id,'matt-master-verified','wrong@example.ca')
  THEN RAISE EXCEPTION 'wrong approval was accepted'; END IF;
- IF NOT public.claim_ticket_email_outbound(id,'matt-master-verified','recipient@example.ca')
+ IF NOT public.claim_ticket_email_outbound(v_order_id,'matt-master-verified','recipient@example.ca')
  THEN RAISE EXCEPTION 'valid approved item could not be claimed'; END IF;
- IF public.claim_ticket_email_outbound(id,'matt-master-verified','recipient@example.ca')
+ IF public.claim_ticket_email_outbound(v_order_id,'matt-master-verified','recipient@example.ca')
  THEN RAISE EXCEPTION 'second delivery attempt was not blocked'; END IF;
- IF NOT public.record_ticket_email_outbound_receipt(id,'matt-master-verified')
+ IF NOT public.record_ticket_email_outbound_receipt(v_order_id,'matt-master-verified')
  THEN RAISE EXCEPTION 'accepted delivery could not be marked'; END IF;
- IF (SELECT tickets_emailed_at FROM public.orders WHERE id=id) IS NULL
-    OR (SELECT sent_at FROM public.ticket_email_outbound_authorizations WHERE order_id=id) IS NULL
+ IF (SELECT tickets_emailed_at FROM public.orders WHERE id=v_order_id) IS NULL
+    OR (SELECT sent_at FROM public.ticket_email_outbound_authorizations WHERE order_id=v_order_id) IS NULL
  THEN RAISE EXCEPTION 'email receipt not durable'; END IF;
- IF public.record_ticket_email_outbound_receipt(id,'matt-master-verified')
+ IF public.record_ticket_email_outbound_receipt(v_order_id,'matt-master-verified')
  THEN RAISE EXCEPTION 'second mail receipt was accepted'; END IF;
  IF has_function_privilege('anon',
     'public.claim_ticket_email_outbound(uuid,text,text)','EXECUTE')
