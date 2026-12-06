@@ -27,6 +27,16 @@ jobs:
         run: npm install --no-audit --no-fund
       # Existing repository has >1,400 legacy Prettier discrepancies.
       # Keep semantic ESLint rules enforced; normalize formatting separately.
+      - name: Verify locked Coolify dependency install (no scripts)
+        run: npm ci --dry-run --ignore-scripts --no-audit --no-fund
+      - name: Enforce SMTP-only transport in code
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -R "api.resend.com/emails" src --include='*.ts' --include='*.tsx'; then
+            echo "Unapproved Resend outbound path found"
+            exit 1
+          fi
       - name: Lint (semantic rules)
         run: "npx eslint . --rule 'prettier/prettier: off'"
       - name: Payment readiness regression tests
