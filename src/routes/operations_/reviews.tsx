@@ -59,6 +59,8 @@ function FinanceReviewsPage() {
         if (response.status===403)
           throw new Error("Seuls les responsables financiers autorisés peuvent consulter ce registre.");
         if (response.status===401) throw new Error("Votre session a expiré.");
+        if (response.status===503)
+          throw new Error("La consultation financière est désactivée jusqu'à validation des accès.");
         if (!response.ok) throw new Error("Le registre n'est pas disponible.");
         const payload = await response.json() as {reviews?:Review[]};
         if (!Array.isArray(payload.reviews)) throw new Error("Réponse invalide.");

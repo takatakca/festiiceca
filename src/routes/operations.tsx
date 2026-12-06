@@ -58,6 +58,8 @@ function OperationsPage() {
         });
         if (response.status === 403) throw new Error("Accès réservé au personnel d'exploitation autorisé.");
         if (response.status === 401) throw new Error("Session expirée. Reconnectez-vous.");
+        if (response.status === 503)
+          throw new Error("L'accès du personnel n'est pas encore activé pour cet environnement.");
         if (!response.ok) throw new Error("Impossible de consulter les séances.");
         const data = await response.json() as Inventory;
         if (!Array.isArray(data.days) || !Array.isArray(data.slots)) throw new Error("Réponse invalide.");
@@ -88,6 +90,8 @@ function OperationsPage() {
         }),
       });
       if (response.status === 403) throw new Error("Autorisation insuffisante pour modifier cette séance.");
+      if (response.status === 503)
+        throw new Error("Les modifications opérationnelles sont désactivées jusqu'à validation des accès.");
       if (!response.ok) throw new Error("Modification refusée. Vérifiez l'état du programme.");
       setNotice(editing.next === "CLOSED" ? "Séance fermée et journalisée." :
         "Séance rouverte et journalisée.");
