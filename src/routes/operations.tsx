@@ -19,7 +19,10 @@ type SessionSlot = {
   id: string; event_date_id: string; start_time: string;
   capacity: number; published: boolean; status: string;
 };
-type Inventory = { days: EventDay[]; slots: SessionSlot[] };
+type SlotAttendance = { slotId: string; issued: number; admitted: number; awaiting: number };
+type Inventory = {
+  days: EventDay[]; slots: SessionSlot[]; attendance: SlotAttendance[]; updatedAt: string;
+};
 type Editing = { slot: SessionSlot; next: "OPEN" | "CLOSED" };
 
 function OperationsPage() {
@@ -62,7 +65,9 @@ function OperationsPage() {
           throw new Error("L'accès du personnel n'est pas encore activé pour cet environnement.");
         if (!response.ok) throw new Error("Impossible de consulter les séances.");
         const data = await response.json() as Inventory;
-        if (!Array.isArray(data.days) || !Array.isArray(data.slots)) throw new Error("Réponse invalide.");
+        if (!Array.isArray(data.days) || !Array.isArray(data.slots) ||
+            !Array.isArray(data.attendance) || !data.updatedAt)
+          throw new Error("Réponse d'achalandage invalide.");
         if (active) setInventory(data);
       } catch(error) {
         if (active) setFailure(error instanceof Error ? error.message : "Erreur de chargement.");
@@ -71,6 +76,14 @@ function OperationsPage() {
     void load();
     return () => { active=false; };
   },[session, refreshCount]);
+
+  // Attendance counts are read-only, anonymized and refreshed automatically.
+  // No customer notification or external payment action is performed.
+  useEffect(() => {
+    if (!session) return;
+    const handle = window.setInterval(() => setRefreshCount(count => count+1), 45000);
+    return () => window.clearInterval(handle);
+  }, [session]);
 
   async function updateStatus(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -101,6 +114,13 @@ function OperationsPage() {
       setLoading(false);
     }
   }
+
+  const attendanceBySlot = new Map((inventory?.attendance ?? []).map(row => [row.slotId, row]));
+  const totals = (inventory?.attendance ?? []).reduce((summary, row) => ({
+    issued: summary.issued + row.issued,
+    admitted: summary.admitted + row.admitted,
+    awaiting: summary.awaiting + row.awaiting,
+  }), { issued: 0, admitted: 0, awaiting: 0 });
 
   return (
     <main className="mx-auto max-w-5xl px-4 pb-32 pt-28 sm:px-6">
@@ -136,6 +156,23 @@ function OperationsPage() {
             <RefreshCw size={16} aria-hidden/> Actualiser
           </button>
           {loading && <p role="status" className="mt-4 text-sm">Chargement ou enregistrement…</p>}
+          {inventory && (
+            <section aria-label="Fréquentation des séances" className="mt-6 rounded-2xl border border-border bg-card p-5 sm:p-6">
+              <h2 className="text-xl font-semibold">Fréquentation des séances</h2>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Billets payés et actifs des séances affichées · mise à jour automatique aux 45 secondes.
+                Aucun renseignement personnel n'est affiché.
+              </p>
+              <div className="mt-4 grid grid-cols-3 gap-3 text-center">
+                <div><p className="text-2xl font-semibold tabular-nums">{totals.issued}</p><p className="text-xs text-muted-foreground">Billets actifs</p></div>
+                <div><p className="text-2xl font-semibold tabular-nums">{totals.admitted}</p><p className="text-xs text-muted-foreground">Entrées validées</p></div>
+                <div><p className="text-2xl font-semibold tabular-nums">{totals.awaiting}</p><p className="text-xs text-muted-foreground">À présenter</p></div>
+              </div>
+              <p className="mt-3 text-xs text-muted-foreground">
+                Dernière lecture du serveur : {new Date(inventory.updatedAt).toLocaleTimeString("fr-CA")}
+              </p>
+            </section>
+          )}
           {inventory && inventory.days.length === 0 && (
             <p className="mt-8 rounded-xl border border-border p-6 text-sm">
               Aucune date à venir n'est encore configurée dans le calendrier officiel.
@@ -151,13 +188,32 @@ function OperationsPage() {
                 </span>
               </div>
               <div className="mt-5 space-y-3">
-                {inventory.slots.filter(slot=>slot.event_date_id===day.id).map(slot=>(
+                {inventory.slots.filter(slot=>slot.event_date_id===day.id).map(slot=>{
+                  const attendance = attendanceBySlot.get(slot.id);
+                  return (
                   <div key={slot.id} className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border p-4">
                     <div>
                       <p className="font-semibold">{slot.start_time.slice(0,5)} · {slot.status}</p>
                       <p className="mt-1 text-xs text-muted-foreground">
                         Capacité configurée : {slot.capacity} · {slot.published ? "Publié" : "Non publié"}
                       </p>
+                      {attendance && (
+                        <div className="mt-3 max-w-sm" aria-label="Billets de cette séance">
+                          <p className="text-xs">
+                            <strong>{attendance.admitted}</strong> entrées validées ·
+                            {" "}<strong>{attendance.awaiting}</strong> billets à présenter ·
+                            {" "}{attendance.issued} billets actifs
+                          </p>
+                          <div role="progressbar" aria-label="Proportion des billets validés"
+                            aria-valuemin={0} aria-valuemax={attendance.issued}
+                            aria-valuenow={attendance.admitted}
+                            className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
+                            <div className="h-full bg-primary"
+                              style={{width: (attendance.issued
+                                ? Math.round(100 * attendance.admitted / attendance.issued) : 0) + "%"}} />
+                          </div>
+                        </div>
+                      )}
                     </div>
                     {(slot.status === "OPEN" || slot.status === "CLOSED") && (
                       <button type="button" disabled={loading}
@@ -167,7 +223,8 @@ function OperationsPage() {
                       </button>
                     )}
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </section>
           ))}

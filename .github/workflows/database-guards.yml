@@ -70,6 +70,10 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261016183000_secure_ticket_redemption.sql
       - name: Assert role, paid order, single scan and time-of-entry
         run: psql -v ON_ERROR_STOP=1 -f tests/sql/gate-assertions.sql
+      - name: Apply private operator attendance report
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261206110000_operator_attendance_summary.sql
+      - name: Assert paid admissions, refund exclusions and restricted report
+        run: psql -v ON_ERROR_STOP=1 -f tests/sql/operator-attendance-assertions.sql
       - name: Create isolated checkout transaction database
         run: psql -v ON_ERROR_STOP=1 -c "CREATE DATABASE festiice_checkout_ci;"
       - name: Bootstrap original ticketing schema dependencies

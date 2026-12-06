@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { staffFeatureEnabled } from "@/lib/staff-feature-gates";
+import { normalizeSlotAttendance } from "@/lib/attendance-summary";
 
 const READ = new Set(["SUPERVISOR", "OPERATIONS", "ADMIN", "SUPER_ADMIN"]);
 const WRITE = new Set(["OPERATIONS", "ADMIN", "SUPER_ADMIN"]);
@@ -60,12 +61,21 @@ export const Route = createFileRoute("/api/operations/sessions")({
           if (daysError) throw daysError;
           const ids = (days ?? []).map(day => day.id);
           if (!ids.length)
-            return Response.json({ days:[], slots:[] }, { headers: { "Cache-Control":"no-store" } });
+            return Response.json({ days:[], slots:[], attendance:[], updatedAt:new Date().toISOString() }, { headers: { "Cache-Control":"no-store" } });
           const { data: slots, error: slotsError } = await gate.db!.from("time_slots")
             .select("id,event_date_id,start_time,capacity,published,status")
             .in("event_date_id",ids).order("start_time").limit(1000);
           if (slotsError) throw slotsError;
-          return Response.json({ days, slots }, {
+          const slotIds = (slots ?? []).map(slot => slot.id);
+          let attendance = [] as ReturnType<typeof normalizeSlotAttendance>;
+          if (slotIds.length) {
+            const { data: rawAttendance, error: attendanceError } =
+              await gate.db!.rpc("operator_slot_attendance", { _slot_ids: slotIds });
+            // Never return fabricated zero counts on a missing RPC or database error.
+            if (attendanceError) throw attendanceError;
+            attendance = normalizeSlotAttendance(rawAttendance, slotIds);
+          }
+          return Response.json({ days, slots, attendance, updatedAt:new Date().toISOString() }, {
             headers: { "Cache-Control":"no-store","X-Content-Type-Options":"nosniff" },
           });
         } catch {
