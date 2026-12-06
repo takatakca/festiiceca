@@ -5,7 +5,7 @@
  * This has no I/O and is tested independently of Stripe and the database.
  * Production policy: LIVE Stripe only. Test mode is never accepted.
  */
-import { smtpTransportConfigured } from "./smtp-delivery-policy";
+import { smtpTransportConfigured } from "./smtp-delivery-policy.ts";
 export type CheckoutEnvironment = Record<string, string | undefined>;
 
 export function paymentProcessingConfigured(env: CheckoutEnvironment = process.env): boolean {

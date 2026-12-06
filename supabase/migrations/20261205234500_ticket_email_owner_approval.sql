@@ -58,7 +58,7 @@ BEGIN
   SELECT * INTO v_order FROM public.orders WHERE id=_order_id FOR UPDATE;
   SELECT * INTO v_approval FROM public.ticket_email_outbound_authorizations
   WHERE order_id=_order_id FOR UPDATE;
-  IF NOT FOUND OR v_order.status <> 'PAID'
+  IF NOT FOUND OR v_order.id IS NULL OR v_order.status <> 'PAID'
     OR v_approval.approved_by IS DISTINCT FROM _approved_by
     OR v_approval.claimed_at IS NULL OR v_approval.sent_at IS NOT NULL
     OR v_order.tickets_emailed_at IS NOT NULL THEN RETURN false; END IF;
