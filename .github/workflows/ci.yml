@@ -29,8 +29,6 @@ jobs:
       # Keep semantic ESLint rules enforced; normalize formatting separately.
       - name: Verify locked Coolify dependency install (no scripts)
         run: npm ci --dry-run --ignore-scripts --no-audit --no-fund
-      - name: Inspect pinned SMTP library integrity from public npm registry
-        run: npm view nodemailer@10.6.3 dist.integrity --json
       - name: Enforce SMTP-only transport in code
         shell: bash
         run: |
