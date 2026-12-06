@@ -73,7 +73,7 @@ jobs:
           [ "$status" = "503" ]
           status=$(curl --silent -o /dev/null -w '%{http_code}' -X PATCH \
             -H 'content-type: application/json' --data '{}' http://127.0.0.1:8080/api/operations/sessions)
-          [ "$status" = "403" ]
+          [ "$status" = "503" ]
           curl --fail --silent http://127.0.0.1:8080/api/health -o /tmp/festiice-health.json
           node -e "const h=require('/tmp/festiice-health.json'); if (h.ok!==true || h.service!=='festiice') process.exit(1)"
           status=$(curl --silent -o /dev/null -w '%{http_code}' -X POST \

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
+import { staffFeatureEnabled } from "@/lib/staff-feature-gates";
 
 const READ = new Set(["SUPERVISOR", "OPERATIONS", "ADMIN", "SUPER_ADMIN"]);
 const WRITE = new Set(["OPERATIONS", "ADMIN", "SUPER_ADMIN"]);
@@ -45,6 +46,8 @@ export const Route = createFileRoute("/api/operations/sessions")({
   server: {
     handlers: {
       GET: async ({ request }) => {
+        if (!staffFeatureEnabled("operations-read"))
+          return new Response("Staff access disabled", { status: 503 });
         try {
           const gate = await authorized(request,false);
           if (gate.response) return gate.response;
@@ -70,6 +73,8 @@ export const Route = createFileRoute("/api/operations/sessions")({
         }
       },
       PATCH: async ({ request }) => {
+        if (!staffFeatureEnabled("operations-write"))
+          return new Response("Operational changes disabled", { status: 503 });
         if (request.headers.get("origin") !== process.env["FESTIICE_CANONICAL_ORIGIN"] ||
           !request.headers.get("content-type")?.startsWith("application/json"))
           return new Response("Forbidden", { status: 403 });

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
+import { staffFeatureEnabled } from "@/lib/staff-feature-gates";
 
 const ScannerRequest = z.object({
   token: z.string().regex(/^[a-f0-9]{64}$/i),
@@ -11,6 +12,8 @@ export const Route = createFileRoute("/api/gate/redeem")({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        if (!staffFeatureEnabled("gate-scan"))
+          return new Response("Scanning disabled", { status: 503 });
         const ref = process.env["FESTIICE_APPROVED_SUPABASE_PROJECT_REF"];
         const url = process.env["SUPABASE_URL"];
         const serviceKey = process.env["SUPABASE_SERVICE_ROLE_KEY"];

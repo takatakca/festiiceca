@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
+import { staffFeatureEnabled } from "@/lib/staff-feature-gates";
 
 /** Finance is restricted more tightly than session operations. No public read. */
 const FINANCE_ROLES = new Set(["ADMIN","SUPER_ADMIN"]);
@@ -14,6 +15,8 @@ export const Route = createFileRoute("/api/operations/financial-reviews")({
   server: {
     handlers: {
       GET: async ({ request }) => {
+        if (!staffFeatureEnabled("finance-read"))
+          return new Response("Financial reviews disabled", { status: 503 });
         const ref = process.env["FESTIICE_APPROVED_SUPABASE_PROJECT_REF"];
         const url = process.env["SUPABASE_URL"];
         const key = process.env["SUPABASE_SERVICE_ROLE_KEY"];
@@ -64,7 +67,7 @@ export const Route = createFileRoute("/api/operations/financial-reviews")({
       PATCH: async ({ request }) => {
         // Default CLOSED: legacy local Supabase roles are not enough to
         // authorize a financial write in GROUPE TAKATAK production.
-        if (process.env["FESTIICE_FINANCE_REVIEW_WRITES_ENABLED"] !== "true")
+        if (!staffFeatureEnabled("finance-write"))
           return new Response("Financial updates disabled", { status: 503 });
         const origin = process.env["FESTIICE_CANONICAL_ORIGIN"];
         if (!origin || request.headers.get("origin") !== origin ||
