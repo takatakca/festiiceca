@@ -4,6 +4,8 @@
  */
 import { createClient } from "@supabase/supabase-js";
 import { isWithinAutomaticEmailRetryWindow, recoveryWindow } from "./ticket-email-recovery";
+import { approvedOrderMatches } from "./smtp-delivery-policy";
+import { sendTicketEmailViaSmtp } from "./smtp-delivery.server";
 import QRCode from "qrcode";
 import { canReleaseCheckoutHold, isVerifiedStripeExpiration } from "./checkout-compensation";
 import { paymentConfigured, fulfillmentConfigured, paymentProcessingConfigured } from "./payment-readiness";
@@ -194,10 +196,18 @@ export async function deliverOrderTickets(orderId: string): Promise<void> {
     .eq("id", orderId).maybeSingle();
   if (orderError || !order || order.status !== "PAID") throw new Error("Order not paid");
   if (order.tickets_emailed_at) return;
-  // Resend's idempotency expires after 24h: prevent automatic duplicate
-  // emails if its earlier success was not recorded in our database.
-  if (!isWithinAutomaticEmailRetryWindow(order.paid_at))
-    throw new Error("Ticket email requires manual review outside idempotency window");
+  // SMTP has no provider-side idempotency. Every order/recipient requires
+  // a one-time Matt approval recorded by authorized LIVE database operators.
+  // The claim below is atomic; ambiguous sends are held for human review.
+  const ownerRef = process.env["FESTIICE_MATT_MASTER_REF"];
+  if (!ownerRef || ownerRef.length < 8)
+    throw new Error("Owner approval authority unavailable");
+  const { data: approval, error: approvalError } = await db
+    .from("ticket_email_outbound_authorizations")
+    .select("order_id,approved_recipient,approved_by,approved_at,valid_until,claimed_at,sent_at")
+    .eq("order_id",orderId).maybeSingle();
+  if (approvalError || !approvedOrderMatches(approval, orderId, order.customer_email, ownerRef))
+    throw new Error("Ticket email awaits Matt's approval for this item");
   const { data: tickets, error: ticketError } = await db.from("tickets")
     .select("id,qr_token,name_snapshot,ticket_type_code")
     .eq("order_id", orderId).order("id");
@@ -223,29 +233,27 @@ export async function deliverOrderTickets(orderId: string): Promise<void> {
     "<p>Présentez chaque code QR à l'entrée (une seule entrée par billet). " +
     "Gardez ces codes confidentiels.</p><ol>" + rows.join("") + "</ol>" +
     "<p>Renseignements : info@festi-ice.ca</p></body></html>";
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: "Bearer " + process.env["RESEND_API_KEY"]!,
-      "Content-Type": "application/json",
-      "Idempotency-Key": "festiice-tickets-" + orderId,
-    },
-    body: JSON.stringify({
-      from: process.env["FESTIICE_TICKET_FROM_EMAIL"],
-      to: [order.customer_email],
-      subject: "Vos billets FESTI-ICE — " + order.order_number,
-      html, attachments,
-    }),
-    signal: AbortSignal.timeout(15000),
+  const claim = await db.rpc("claim_ticket_email_outbound", {
+    _order_id: orderId,
+    _approved_by: ownerRef,
+    _recipient: order.customer_email,
   });
-  if (!response.ok) {
-    console.error("[checkout] email delivery rejected", response.status);
-    throw new Error("Ticket delivery failed");
-  }
-  const { error: updateError } = await db.from("orders")
-    .update({ tickets_emailed_at: new Date().toISOString() })
-    .eq("id", orderId).eq("status", "PAID");
-  if (updateError) throw new Error("Email delivery receipt not persisted");
+  if (claim.error || claim.data !== true)
+    throw new Error("No unused owner approval is available for this email");
+  // Once claimed, never retry automatically: SMTP may have accepted a message
+  // even if its response or the subsequent receipt write is lost.
+  await sendTicketEmailViaSmtp({
+    to: order.customer_email,
+    subject: "Vos billets FESTI-ICE — " + order.order_number,
+    html,
+    attachments,
+  });
+  const receipt = await db.rpc("record_ticket_email_outbound_receipt", {
+    _order_id: orderId,
+    _approved_by: ownerRef,
+  });
+  if (receipt.error || receipt.data !== true)
+    throw new Error("SMTP receipt not committed; manual review required");
 }
 
 
