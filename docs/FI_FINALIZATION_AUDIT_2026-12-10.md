@@ -94,3 +94,20 @@ Fin de l'audit — statut global : EN COURS / NON FINALISÉ.
 | FI-30 — Courriel TERMINÉ | BLOCKED | Domaine, backend et fournisseurs non prêts : le projet n'est pas 100 % LIVE. |
 
 Statut global : **LIVE vitrine vérifiée sur Vercel; billetterie commerciale NON finalisée.**
+
+
+## Addendum — 2026-12-10 22:03 UTC, après PR #4 (revue de continuité GPT-6)
+
+**Branche main / HEAD documentaire courant :** `9e01d47c9fe6cb139d232dea20d57ce11f3f46b7`. PR [#4](https://github.com/takatakca/festiiceca/pull/4) fusionnée à 22:02:46 UTC, documentation seulement; elle a actualisé handoff, statut, file et cet audit sur la base des tests LIVE rapportés après PR #3. Le code applicatif testé/déployé reste `db525513a31a2b7ab163056cd96eb9f95f04dd50`.
+
+- CI sur le HEAD documentaire `9e01d47c` : application [48658093714](https://github.com/takatakca/festiiceca/actions/runs/48658093714) **SUCCESS**; PostgreSQL guards [48658093863](https://github.com/takatakca/festiiceca/actions/runs/48658093863) **SUCCESS**.
+- Statut de commit GitHub/Vercel sur `9e01d47c` : **success**, cible [FXRn3NsLP8wHyw7eEsNeE1CVDnMM](https://vercel.com/takatakcas-projects/festiiceca/FXRn3NsLP8wHyw7eEsNeE1CVDnMM). C'est le statut de l'intégration liée au commit documentaire; je n'ai pas pu consulter l'inspecteur Vercel ni interroger HTTP moi-même dans cette session.
+- Preuve de production consignée par Claude Code dans la PR #4 et son handoff : déploiement Vercel `dpl_Dqc234ZSotffxCqTsr42iLzEnofK` READY production au SHA code `db525513...`; `https://festiiceca.vercel.app/api/health` a renvoyé `ok:true`, service `festiice`, `deploymentSha=db525513...`; smoke Chromium desktop 1366/mobile 390 sur `/`, `/billets`, `/personnel`, `/operations`, `/operations/reviews` sans débordement horizontal; checkout et API personnelles/financières/porte/récupération répondent 503. Je conserve cette preuve comme **rapportée et consignée par l'agent qui a effectué le test**, et non comme un nouveau test HTTP indépendant de cette session (mon navigateur web a renvoyé inaccessible).
+- Le même handoff rapporte 0 variable d'environnement Vercel et 0 erreur runtime observée sur 7 jours. Aucune clé Stripe, SMTP ou Supabase n'est donc configurée dans ce projet d'après l'inventaire réalisé par cet agent; cela explique le maintien de la billetterie en mode préparation et des API fermées.
+- Domaines, constat rapporté par l'agent : `festi-ice.ca` NXDOMAIN/non enregistré, disponible à l'achat; `festiice.ca` chez IONOS, A `209.42.24.127`, réponse Apache 403 et non dirigé vers Vercel; seul `festiiceca.vercel.app` attaché au projet. Aucune dépense ni modification DNS faite.
+- Backend toujours bloqué : projet Supabase accessible `anyiaszbjsyrxfgjbwdt` sans tables ni migrations; référence `xsozkxcnjmyjjaorkxlx` du dépôt absente des projets accessibles; inventaire Coolify PostgreSQL et sauvegardes non accessible, Coolify renvoyant vers login.
+- Google Drive : recherche du plugin effectuée; Google Drive ressort `DISABLED_BY_ADMIN` et `NOT_AVAILABLE`. Le lien du document de continuité Drive figure dans WORKLOG mais son contenu n'a pas pu être lu ou modifié ici.
+- Statut global inchangé : **site vitrine Vercel signalé LIVE et smoke-vérifié par Claude Code; billetterie commerciale et intégration backend NON FINALISÉES**. Les FI-05, FI-08 à FI-10, FI-13 à FI-18, FI-20, FI-22 (domaine .ca), FI-24 (rollback non exercé), FI-29 et FI-30 restent bloqués/partiels/not run selon leurs preuves. Aucun test E2E Stripe→SMTP→QR→scan→refund, aucune restauration ni rollback ne sont attestés.
+
+Aucun paiement, refund, courriel externe, achat de domaine, changement DNS, migration LIVE, ajout de variable/secrets, activation de flag ou déploiement manuel n'a été effectué. Les flags restent OFF. **Aucun courriel « TERMINÉ — FestiIce » : FI-30 reste BLOCKED.**
+
