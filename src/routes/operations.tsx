@@ -37,16 +37,24 @@ function OperationsPage() {
 
   useEffect(() => {
     let active = true;
-    void supabase.auth.getSession().then(({data,error}) => {
-      if (active) {
-        if (error) setFailure("Le service d'authentification est indisponible.");
-        else setSession(data.session);
-      }
-    }).catch(() => { if (active) setFailure("Connexion indisponible."); });
-    const {data} = supabase.auth.onAuthStateChange((_event, next) => {
-      if (active) setSession(next);
-    });
-    return () => { active=false; data.subscription.unsubscribe(); };
+    // The Supabase client throws synchronously when the deployment has no
+    // auth configuration. Keep the page usable and explain the closed state
+    // instead of letting the route crash into the generic error boundary.
+    try {
+      void supabase.auth.getSession().then(({data,error}) => {
+        if (active) {
+          if (error) setFailure("Le service d'authentification est indisponible.");
+          else setSession(data.session);
+        }
+      }).catch(() => { if (active) setFailure("Connexion indisponible."); });
+      const {data} = supabase.auth.onAuthStateChange((_event, next) => {
+        if (active) setSession(next);
+      });
+      return () => { active=false; data.subscription.unsubscribe(); };
+    } catch {
+      setFailure("L'authentification du personnel n'est pas encore configurée pour cet environnement.");
+      return () => { active=false; };
+    }
   },[]);
 
   useEffect(() => {
