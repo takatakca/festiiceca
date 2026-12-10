@@ -1,0 +1,79 @@
+# FESTI-ICE — Audit de finalisation FI-01 à FI-30
+Date de vérification : 2026-12-10 (America/Toronto)
+Agent : GPT-6
+Dépôt : https://github.com/takatakca/festiiceca
+Branche : main
+HEAD vérifié : c3698639c2a96c90ae8fa69dc78d2d464cd4f909
+
+## Résumé exécutif
+
+L'identité documentaire du produit et le dépôt sont confirmés. Les notes officielles GitHub ont été relues avant de poursuivre. Le dernier commit indépendant de Taktak confirme que l'accès en lecture à Coolify n'est pas disponible et que le service PostgreSQL FESTI-ICE ainsi que ses sauvegardes restent non identifiés. Google Drive demeure indisponible sur le compte Free; la documentation de travail est tenue dans GitHub.
+
+Les deux workflows GitHub Actions sur le HEAD ci-dessus sont terminés avec succès :
+- Application : https://github.com/takatakca/festiiceca/actions/runs/48458783024 — SUCCESS.
+- PostgreSQL guards : https://github.com/takatakca/festiiceca/actions/runs/48458783137 — SUCCESS.
+- Le statut de commit GitHub pour l'intégration Vercel est SUCCESS : https://vercel.com/takatakcas-projects/festiiceca/5tP2Ay5ov2YJ1R7NPyc2XRvAmzkd.
+- Cette intégration Vercel n'est pas une preuve indépendante de la version en production ni du fonctionnement public. L'ouverture publique de festi-ice.ca, festiice.ca, festiiceca.lovable.app et de /api/health a échoué dans le vérificateur disponible. Aucun domaine canonique n'est donc certifié.
+
+Aucun changement de code, migration LIVE, paiement, remboursement, activation de feature flag, changement DNS ou déploiement manuel n'a été effectué. Le déclenchement automatique de l'intégration Vercel par les commits documentaires GitHub est constaté; il n'a pas été promu manuellement.
+
+## État FI-01 à FI-30
+
+| Contrôle | Statut | Preuve / limite |
+|---|---|---|
+| FI-01 — Lire les notes officielles et confirmer l'autorité documentaire | PASS | AGENTS.md, WORKLOG.md, README.md, AGENT_HANDOFF, PROJECT_STATUS, TASK_QUEUE, DEPLOYMENT, PRODUCTION_RELEASE, STAFF_ACCESS_RELEASE et DECISIONS relus sur main. |
+| FI-02 — Confirmer produit, dépôt, branche et source de vérité | PASS | README et décisions identifient FESTI-ICE, Havana Resort, Maricourt; dépôt takatakca/festiiceca, branche main. |
+| FI-03 — Vérifier HEAD, historique, PR et issues | PASS | HEAD c3698639; historique récent consulté; aucune PR ni issue ouverte. Attention : main est signalée non protégée par l'API GitHub. |
+| FI-04 — Cartographier l'architecture | PASS | TanStack Start/Nitro SSR, Supabase JS/Auth/PostgREST RPC, Vercel et Docker/Coolify décrits dans les notes et package.json. |
+| FI-05 — Relier exigences et implémentation | BLOCKED | Cartographie exhaustive de chaque exigence et chaque parcours non terminée; dépendances de production non réconciliées. |
+| FI-06 — Vérifier dépendances | PASS | package.json lu; TanStack, Supabase JS et Nodemailer présents. Aucun audit complet des advisories runtime effectué dans cette reprise. |
+| FI-07 — Lint, types et tests unitaires | PASS | Workflow FESTI-ICE CI #48458783024 SUCCESS sur le HEAD; il s'agit de la CI automatisée, pas d'un essai manuel LIVE. |
+| FI-08 — Tests d'intégration et E2E | BLOCKED | Aucun parcours réel Stripe → SMTP → billet QR → scan → remboursement exécuté; aucun test fournisseur LIVE autorisé. |
+| FI-09 — Authentification et permissions | BLOCKED | L'identité master TAKATAK et les adhésions produit/tenant ne sont pas vérifiées; Supabase Auth/RPC demeure dans le code. |
+| FI-10 — Secrets et audit des dépendances | NOT RUN | Aucun accès aux secrets protégés; aucune inspection/rotation de secret effectuée. |
+| FI-11 — Validation des entrées et journalisation | NOT RUN | Pas d'audit complet de toutes les routes, journaux et risques PII durant cette reprise. |
+| FI-12 — Parcours utilisateurs | NOT RUN | Aucun test complet navigateur/mobile ou acceptation client. |
+| FI-13 — Rôles et autorisations | BLOCKED | Les interlocks fail-closed existent, mais l'identité centrale et les droits tenant ne sont pas prouvés en staging/LIVE. |
+| FI-14 — Formulaires | NOT RUN | Revue complète des formulaires et essais d'accessibilité non exécutés. |
+| FI-15 — Intégrations externes | BLOCKED | Stripe LIVE, SMTP, Coolify et identité TAKATAK non connectés/vérifiés de bout en bout. |
+| FI-16 — Migrations et données | BLOCKED | Le projet Supabase configuré xsozkxcnjmyjjaorkxlx ne correspond pas au projet connecté anyiaszbjsyrxfgjbwdt; aucune cible PostgreSQL Coolify autorisée confirmée. |
+| FI-17 — Sauvegarde et restauration | BLOCKED | Ressource PostgreSQL FESTI-ICE et métadonnées d'une sauvegarde/restauration vérifiée non accessibles. |
+| FI-18 — Configuration de production | BLOCKED | Variables protégées et domaine canonique non vérifiés; aucun secret consulté. |
+| FI-19 — Build reproductible | PASS | La CI application #48458783024 a terminé SUCCESS sur le HEAD; pas de promotion LIVE indépendante. |
+| FI-20 — Répétition de migration en staging | BLOCKED | Pas de cible DB staging autorisée identifiée ni de backup vérifié. |
+| FI-21 — Déploiement | BLOCKED | Statut GitHub Vercel SUCCESS, mais aucun accès indépendant au déploiement Vercel ni preuve de promotion/instance publique; pas de déploiement manuel. |
+| FI-22 — DNS, TLS et disponibilité | BLOCKED | festi-ice.ca, festiice.ca et l'URL Lovable ne sont pas vérifiables via l'accès public disponible; domaine canonique non décidé. |
+| FI-23 — Smoke tests publics | BLOCKED | /api/health et parcours publics n'ont pas retourné de preuve accessible dans le vérificateur. |
+| FI-24 — Monitoring et rollback | NOT RUN | Pas d'accès aux journaux/alertes de production et aucun exercice de rollback. |
+| FI-25 — Traçabilité de release | PASS | HEAD, commit, deux workflows et statut d'intégration Vercel enregistrés; cela ne prouve pas la disponibilité publique. |
+| FI-26 — Benchmark concurrentiel | PASS | Revue Lepointdevente.com existante dans docs/COMPETITOR_REVIEW_2026-12-06.md; ne pas la présenter comme audit de parité complet. |
+| FI-27 — Registre des risques | PASS | Les risques DB/Auth/tenant/Vercel/DNS/paiement/courriel et les conditions de sécurité sont documentés dans les notes. |
+| FI-28 — Notes GitHub | PASS | WORKLOG, PROJECT_STATUS, TASK_QUEUE et AGENT_HANDOFF mis à jour avec cette reprise; Google Drive reste indisponible. |
+| FI-29 — Rapport final de production | BLOCKED | Rapport final de lancement impossible tant que les preuves LIVE obligatoires manquent. Ce document est un rapport d'audit partiel, pas un certificat de lancement. |
+| FI-30 — Courriel TERMINÉ | BLOCKED | Aucun courriel envoyé : le projet n'est pas vérifié à 100 % et les prérequis d'approbation de Matt pour les actions externes restent applicables. |
+
+## Blocages P0 qui empêchent la certification LIVE
+
+1. Accès Coolify en lecture non disponible. Le dernier WORKLOG de Taktak indique que coolify.takatak.ca est documenté, mais que le service FESTI-ICE et les backups ne sont pas vérifiés.
+2. Le code reste couplé à Supabase Auth/PostgREST/RPC. supabase/config.toml cible xsozkxcnjmyjjaorkxlx; le projet connecté précédemment nommé FESTI ICE est anyiaszbjsyrxfgjbwdt et a été signalé vide. Ne pas appliquer de migration à une cible non réconciliée.
+3. Le pont d'identité master TAKATAK et l'adhésion active FESTI-ICE au tenant/produit ne sont pas vérifiés.
+4. L'API Vercel/équipe et l'accès indépendant à la release ne sont pas disponibles. Le statut GitHub Vercel SUCCESS n'est qu'un signal d'intégration.
+5. Le domaine canonique entre festi-ice.ca et festiice.ca n'est pas tranché; HTTPS et /api/health ne sont pas vérifiés.
+6. Stripe LIVE, SMTP/TLS, sender, webhook, billet QR, scan et remboursement n'ont pas subi de test E2E réel. L'approbation de Matt par opération reste requise.
+7. Les flags de checkout, staff, opérations, finances, scanner et récupération de courriels doivent rester désactivés tant que les conditions de release ne sont pas remplies.
+
+## Suite exécutable, dans l'ordre
+
+1. Obtenir un accès Coolify en lecture seule autorisé, sans demander ni publier de secrets dans le chat; identifier la ressource PostgreSQL, le serveur, le réseau, les migrations installées et les backups avec preuve de restauration.
+2. Réconcilier l'architecture Supabase/Auth/PostgREST actuelle avec l'exigence PostgreSQL sur Coolify et le contrat d'identité TAKATAK. Ne créer aucun service facturable et ne toucher aucune base avant preuve de destination et sauvegarde.
+3. Obtenir l'autorisation officielle de l'équipe Vercel; vérifier le déploiement du SHA exact, le domaine canonique, TLS, /api/health et le rollback.
+4. Vérifier SMTP en mode non-envoi, sans envoyer de courriel test; vérifier Stripe sans transaction; préparer une matrice E2E qui ne sera exécutée qu'après consentement explicite de Matt pour chaque action.
+5. Après validation indépendante, exécuter les tests staging, les migrations autorisées et les tests LIVE itemisés, puis seulement envisager les flags.
+6. Mettre à jour ce rapport, les notes GitHub et le statut du WORKLOG. Envoyer le courriel « TERMINÉ — Festi Ice » seulement après vérification complète et approbation requise.
+
+## Limites et actions non réalisées
+
+Pas de changement code; pas de migration; pas d'accès ni de copie de secrets; pas de charge Stripe; pas de remboursement; pas de courriel client; pas de changement DNS; pas de déploiement manuel; pas de feature flag activé; pas de création de ressource payante; pas de déclaration 100 % LIVE.
+
+---
+Fin de l'audit — statut global : EN COURS / NON FINALISÉ.
