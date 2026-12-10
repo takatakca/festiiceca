@@ -121,3 +121,24 @@ Aucun paiement, refund, courriel externe, achat de domaine, changement DNS, migr
 - Supabase Project Pausing, mis à jour le 22-09-2026, indique aujourd'hui une fenêtre de reprise d'un an; sur Free, la base doit faire 1 Go ou moins, sinon transfert Pro requis. Le courriel de pause contient une mention de 90 jours, incohérente avec la page actuelle; confirmer la durée exacte dans le dashboard/support. Si la règle actuelle s'applique, pause du 26-09-2026 → fenêtre d'environ un an. Sources : https://supabase.com/docs/guides/platform/free-project-pausing et https://supabase.com/docs/guides/platform/project-transfer/pause-project.
 - Aucune réactivation, export, transfert, migration, RLS change, upgrade/achat, changement DNS ou configuration Vercel n'a été fait. Ne pas connecter une base au site avant propriété/tenant, RLS, taille, schéma et backup vérifiés.
 
+
+
+## Addendum de contrôle — 2026-12-10 18:30 EST (reprise GPT-6.2)
+
+**HEAD documentaire inspecté :** `f143768184723bfe751ec8dadc48499822cf0393`; code applicatif inchangé depuis `db525513a31a2b7ab163056cd96eb9f95f04dd50` selon la comparaison GitHub (10 commits intermédiaires, tous fichiers modifiés dans `WORKLOG.md` et `docs/*.md` uniquement). Prise de tâche worklog `87cdd011e62e98de3fb33969bed8b959e1e4a28f` docs only.
+
+| Gate | Statut actuel | Evidence / caveat |
+|---|---|---|
+| CI application / DB | PASS | App `48664080937` SUCCESS; PostgreSQL `48664080900` SUCCESS au HEAD `f143768184723bfe751ec8dadc48499822cf0393`. |
+| Vercel integration | PASS (status only) | GitHub combined status success, target `9LjtKAK7YQCeZzvQjQchA831JDLQ`. Ne donne pas la réponse HTTP ni le deployment SHA réellement servi. |
+| Public health / pages | BLOCKED: verification environment DNS | Web open inaccessible; curl `Could not resolve host` sur `festiiceca.vercel.app`, `festi-ice.ca`, `festiice.ca`. Ne prouve pas une panne publique. Dernière preuve publique rapportée par Claude Code : health au code SHA `db525513a31a2b7ab163056cd96eb9f95f04dd50`. |
+| Supabase project authority | BLOCKED | Trois refs distinctes : `xsozkxcnjmyjjaorkxlx`, `anyiaszbjsyrxfgjbwdt`, `cltpzjyzynvbohhfuayt`. Aucune désignée par le propriétaire comme backend de production dans les éléments consultés. |
+| RLS/security history | BLOCKED: current state unknown | Gmail du 15/09 (snapshot 13/09) et du 22/09 (snapshot 19/09) signale `rls_disabled_in_public` sur `cltp...`; email ne nomme pas la table; aucune preuve ultérieure de correction trouvée. |
+| Restore eligibility | BLOCKED | Projet `cltp...` annoncé en pause le 26/09; Supabase docs actuelles : 1 an, Free DB ≤1 Go, au-delà transfert Pro. Taille, backup, RLS actuel non lus dans dashboard. |
+| Drive notes | NOT AVAILABLE | Plugin Google Drive `DISABLED_BY_ADMIN / NOT_AVAILABLE`. |
+| FI-30 email | BLOCKED | Les gates production/backend/domaine/fournisseurs ne passent pas. Aucun email de clôture. |
+
+À faire avant tout usage de `cltp...` : confirmer propriété/organisation/tenant et statut du projet; contrôler la restauration et la taille; examiner la table exacte et les grants; activer RLS puis policies minimales et tests de refus/autorisation; vérifier les GRANT explicites des nouvelles tables publiques depuis le 30/10/2026. Aucun changement de base dans ce contrôle.
+
+Statut global : **vitrine Vercel précédemment attestée LIVE, non revalidée HTTP dans cette session; CI GREEN; commercial LIVE NON FINALISÉ.**
+

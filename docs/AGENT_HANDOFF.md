@@ -1,3 +1,47 @@
+# Reprise de continuité — 2026-12-10 18:30 EST (GPT-6.2)
+
+Dépôt `takatakca/festiiceca`; code applicatif attesté dans le dernier smoke historique sur `db525513a31a2b7ab163056cd96eb9f95f04dd50`. HEAD documentaire au départ de ce contrôle `f143768184723bfe751ec8dadc48499822cf0393`; le commit de prise de tâche `87cdd011e62e98de3fb33969bed8b959e1e4a28f` ne modifie que WORKLOG. La comparaison GitHub entre `db525513a31a2b7ab163056cd96eb9f95f04dd50` et `f143768184723bfe751ec8dadc48499822cf0393` retourne 10 commits d'avance, avec des modifications uniquement dans `WORKLOG.md` et `docs/*.md` : aucun changement de source applicative depuis `db525513a31a2b7ab163056cd96eb9f95f04dd50`.
+
+## Vérification LIVE répétée dans cette session
+
+- CI application au HEAD `f143768184723bfe751ec8dadc48499822cf0393` : [48664080937](https://github.com/takatakca/festiiceca/actions/runs/48664080937) **SUCCESS**; PostgreSQL guards [48664080900](https://github.com/takatakca/festiiceca/actions/runs/48664080900) **SUCCESS**.
+- Statut GitHub combiné de Vercel sur `f143768184723bfe751ec8dadc48499822cf0393` : **success**, cible [déploiement d'intégration](https://vercel.com/takatakcas-projects/festiiceca/9LjtKAK7YQCeZzvQjQchA831JDLQ). Ce statut ne fournit ni le corps de `/api/health`, ni le SHA servi par HTTP.
+- Nouvelle tentative de `/api/health`, `/` et `/billets` sur `https://festiiceca.vercel.app`, ainsi que `/api/health` sur `festi-ice.ca` et `festiice.ca` : le vérificateur web signale les URL inaccessibles et `curl` renvoie `Could not resolve host`. **Cela décrit le résolveur réseau de l'environnement de contrôle; ce n'est pas une preuve que le site est hors ligne. Cela ne permet pas de re-certifier le SHA de production aujourd'hui.**
+- Dernier smoke HTTP antérieur consigné par Claude Code : déploiement Vercel `dpl_Dqc234ZSotffxCqTsr42iLzEnofK`, code SHA `db525513a31a2b7ab163056cd96eb9f95f04dd50`, `/api/health` signalé `ok:true` avec `deploymentSha=db525513a31a2b7ab163056cd96eb9f95f04dd50`; pages principales desktop/mobile et API sensibles fermées en 503. Cette preuve est historique/rapportée, pas reproduite dans cette session.
+- Aucun accès Vercel, Supabase ou Coolify indépendant n'est actuellement exposé dans les outils connectés de cette session. Aucun secret n'a été consulté.
+
+## Réconciliation Supabase : trois identifiants, aucun backend autorisé confirmé
+
+| Référence | Source vérifiée | Conclusion limitée |
+|---|---|---|
+| `xsozkxcnjmyjjaorkxlx` | `supabase/config.toml` actuellement lu : `project_id = "xsozkxcnjmyjjaorkxlx"` | Référence configurée dans le dépôt. Aucun message Gmail à cette ref; aucun accès Supabase à ce projet dans cette session. |
+| `anyiaszbjsyrxfgjbwdt` | Notes historiques de l'agent qui avait un connecteur Supabase : projet « FESTI ICE », état ACTIVE_HEALTHY, `public` vide (0 table, 0 migration) | État seulement rapporté par cette ancienne lecture; pas re-vérifié en direct cette session. Il ne correspond pas à la ref du dépôt. |
+| `cltpzjyzynvbohhfuayt` | Courriels Supabase rattachés au slug `festiiceca` : alerte de pause du 25-09-2026, confirmation de pause du 26-09-2026; 2 avis Security Advisor | Projet historique avec indice nominal fort, mais le courriel/la marque ne prouve ni la propriété actuelle, ni le tenant correct, ni qu'il s'agit du backend prévu par l'app. |
+
+### Historique RLS de `cltpzjyzynvbohhfuayt`
+
+- Courriel du 15-09-2026, snapshot « issues as of 13 Sep 2026 » : niveau critique, `rls_disabled_in_public`, résumé « Table publicly accessible ».
+- Courriel du 22-09-2026, snapshot « issues as of 19 Sep 2026 » : le même finding est encore signalé.
+- Les courriels ne nomment pas la table concernée. Les recherches Gmail re-exécutées par ref, code advisor et messages Supabase n'ont renvoyé aucune preuve ultérieure de correction, de fermeture de l'incident ou de re-test vert. L'absence de courriel n'établit pas que le problème est encore présent; son état actuel est **unknown / not rechecked live**.
+- Implication officielle du finding : les tables du schéma exposé sans RLS peuvent être accessibles en CRUD via l'API publique à toute personne qui connaît l'URL du projet. Voir [Supabase Advisors](https://supabase.com/docs/guides/observability/advisors).
+- Remédiation correcte à préparer (ne pas exécuter sur un projet non confirmé) : identifier la table et les grants; activer RLS; écrire les policies exactes par opération/tenant et rôles; conserver `service_role` strictement côté serveur; tester SELECT/INSERT/UPDATE/DELETE pour `anon` et `authenticated`, cas autorisés et refusés, avec fixtures isolées. Activer RLS sans politiques bloque les accès Data API de `anon`/`authenticated`; ne pas faire un `ENABLE ROW LEVEL SECURITY` aveugle. Voir [Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security).
+- Un courriel Supabase du 24-09-2026 rappelle qu'à compter du 30-10-2026, toute nouvelle table créée dans `public` nécessite des `GRANT` explicites dans la même migration. Intégrer ce contrôle aux migrations si une cible est ultérieurement autorisée.
+
+### Fenêtre de reprise
+
+La documentation Supabase consultée à nouveau le 10-12-2026 dit qu'un projet Free en pause peut être repris jusqu'à **un an** après la pause ([Project Pausing](https://supabase.com/docs/guides/platform/free-project-pausing)); elle indique que sur Free, la base doit être ≤1 Go, sinon il faut d'abord la transférer vers Pro ([Pause/transfer requirements](https://supabase.com/docs/guides/platform/project-transfer/pause-project)). Le courriel de 26-09-2026 contient un ancien délai de 90 jours, contredit par la documentation actuelle. Ne pas réactiver, transférer, créer une ressource facturable ni payer. Avant toute décision, l'owner doit confirmer dans le dashboard l'organisation, la taille actuelle, l'éligibilité, les backups/Storage, l'historique d'accès et le statut de sécurité. Si le projet a été mis en pause le 26-09-2026, la fenêtre d'un an aboutit vers le 26-09-2027, sous réserve des conditions actuelles et du statut réel.
+
+## Accès aux notes et décisions propriétaire
+
+- Gmail : les recherches ont retrouvé les deux alertes RLS (15/22 septembre), l'avis de pause (25 septembre), la confirmation (26 septembre) et l'avis global sur les nouveaux GRANT. Aucune confirmation de remédiation RLS ou d'autorisation du domaine/backend dans les recherches ciblées.
+- Google Drive : l'intégration Google Drive est `DISABLED_BY_ADMIN` et `NOT_AVAILABLE`. Le document Drive de relève ne peut être lu ou modifié avec le compte disponible; il n'a pas été synchronisé.
+- Pas de décision propriétaire fournie ici pour arbitrer les trois refs Supabase, restaurer le projet `cltp...`, choisir le domaine canonique ou débloquer le backend.
+- Garder checkout, staff, operations write, finance, scanning et delivery recovery OFF. Pas de migration LIVE, paiement, remboursement, courriel externe, achat, DNS, ajout/modification de secret ou activation de flag.
+
+**État : vitrine précédemment signalée LIVE sur l'alias Vercel, mais health/SHA non revalidés dans cette session; CI GREEN; commercial LIVE NON FINALISÉ. Aucun email « TERMINÉ — FestiIce ».**
+
+---
+
 # Addendum — Réconciliation Supabase depuis Gmail (2026-12-10)
 
 **Nouvelle preuve documentaire :** la boîte Gmail connectée contient des avis Supabase pour un projet distinct, `festiiceca`, ref `cltpzjyzynvbohhfuayt`. Courriel « Your Supabase Project festiiceca is going to be paused » du 25 septembre 2026, puis confirmation « has been paused » du 26 septembre 2026. Il s'agit d'une piste historique à réconcilier, pas d'une confirmation que cette base est la cible LIVE actuelle ou qu'elle appartient au bon tenant.

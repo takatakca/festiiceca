@@ -1,3 +1,20 @@
+# Priorités de reprise — Supabase / RLS / vérification vitrine — 2026-12-10 18:30 EST
+
+| Priorité | État | Action / preuve requise |
+|---|---|---|
+| P0 | CI GREEN / Vercel status success | App CI `48664080937` et PostgreSQL `48664080900` SUCCESS au SHA documentaire `f143768184723bfe751ec8dadc48499822cf0393`; statut GitHub Vercel success. La vérification publique et le SHA servi n'ont pas été revalidés car `curl` et le vérificateur web ne résolvent pas le DNS. |
+| P0 | BACKEND IDENTITY BLOCKED | Réconcilier `xsozkxcnjmyjjaorkxlx` (repo config), `anyiaszbjsyrxfgjbwdt` (projet anciennement observé vide), `cltpzjyzynvbohhfuayt` (projet `festiiceca` en pause selon Gmail). Owner doit confirmer l'organisation, l'ID, le produit/tenant et la cible de production. |
+| P0 | SECURITY / RLS BLOCKED | Gmail : `cltp...` avait `rls_disabled_in_public` dans snapshots du 13 et 19-09-2026. Table exacte et état actuel inconnus. Avec accès owner autorisé : examiner Security Advisor, table et grants; ensuite préparer policies précises, tests allow/deny pour anon/authenticated sur les 4 opérations, et GRANT explicites pour toutes nouvelles tables publiques depuis le 30-10-2026. Aucun DDL avant accord + backup. |
+| P0 | PAUSED PROJECT RESTORE UNKNOWN | Courriel pause 26-09-2026; documentation actuelle dit un an, Free resume DB ≤1 Go, au-delà transfert Pro. Confirmer dans dashboard taille, backups, Storage et éligibilité. Ne pas transférer/acheter/payer/reprendre dans cette mission. |
+| P0 | PUBLIC HEALTH NOT RE-VERIFIED | `festiiceca.vercel.app/api/health`, racine et billets n'ont pas pu être résolus par le runtime de vérification. Ce n'est pas un incident prouvé; demander/obtenir un chemin de vérification réseau/Vercel autorisé, vérifier `deploymentSha` et pages, puis smoke desktop/mobile. Dernière vérification indépendante rapportée : `dpl_Dqc234ZSotffxCqTsr42iLzEnofK` / `db525513a31a2b7ab163056cd96eb9f95f04dd50`. |
+| P0 | OWNER DOMAIN / BACKEND INPUT | Aucun arbitrage IONOS/GoDaddy, backend, restauration ou tenant trouvé dans Gmail. Garder les domaines inchangés et n'engager aucun achat. |
+| P0 | HOLD | Checkout/staff/operations/finance/gate/recovery flags OFF. Aucune charge, refund, courriel, migration live, DNS ou déploiement manuel. |
+| P1 | DRIVE BLOCKED | Google Drive `DISABLED_BY_ADMIN`, installation interdite par admin; GitHub est la source de continuité utilisée dans cette session. Réessayer seulement après activation admin/connexion. |
+
+Liens officiels : [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security), [Security Advisor](https://supabase.com/docs/guides/observability/advisors), [project pausing](https://supabase.com/docs/guides/platform/free-project-pausing), [resume size/plan requirements](https://supabase.com/docs/guides/platform/project-transfer/pause-project).
+
+---
+
 ## P0 — Réconcilier le backend Supabase avant toute restauration (nouvelle preuve Gmail)
 
 | État | Preuve / action |

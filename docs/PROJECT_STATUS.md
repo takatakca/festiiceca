@@ -1,3 +1,13 @@
+## Checkpoint de reprise — 2026-12-10 18:30 EST
+
+- HEAD documentaire contrôlé : `f143768184723bfe751ec8dadc48499822cf0393`; le commit de prise de tâche `87cdd011e62e98de3fb33969bed8b959e1e4a28f` concerne le worklog seulement. La comparaison de `db525513a31a2b7ab163056cd96eb9f95f04dd50` à `f143768184723bfe751ec8dadc48499822cf0393` montre uniquement des modifications de documentation depuis le dernier SHA de code.
+- App CI [48664080937](https://github.com/takatakca/festiiceca/actions/runs/48664080937) **SUCCESS**, DB [48664080900](https://github.com/takatakca/festiiceca/actions/runs/48664080900) **SUCCESS**, statut GitHub Vercel **success**.
+- Re-test public de `https://festiiceca.vercel.app/api/health`, racine et billets : échec DNS dans l'environnement de contrôle (`Could not resolve host`); mêmes échecs sur les deux domaines .ca. Ce n'est pas une preuve de panne, mais le corps health et SHA de production ne sont pas revalidés. Dernière preuve consignée par Claude Code : déploiement `dpl_Dqc234ZSotffxCqTsr42iLzEnofK` / code SHA `db525513a31a2b7ab163056cd96eb9f95f04dd50`.
+- Réconciliation Supabase : `xsozkxcnjmyjjaorkxlx` (config source), `anyiaszbjsyrxfgjbwdt` (projet anciennement connecté rapporté vide), `cltpzjyzynvbohhfuayt` (projet Gmail `festiiceca`, pause au 26-09-2026, RLS alertes 15/22-09) demeurent distincts. Aucun backend LIVE autorisé n'est désigné. L'état RLS actuel du projet `cltp...` est inconnu.
+- La documentation Supabase actuelle : restauration Free jusqu'à un an; base ≤1 Go pour reprise Free, au-delà transfert Pro; le courriel ancien mentionne 90 jours. Aucune reprise/transfert effectuée.
+- Google Drive est `DISABLED_BY_ADMIN / NOT_AVAILABLE`; notes Drive non synchronisées. Voir le nouvel addendum dans `docs/AGENT_HANDOFF.md`.
+- **État : CI verte; vitrine LIVE historiquement rapportée, pas revalidée HTTP dans cette session; ventes et fonctionnalités commerciales NON LIVE.** Aucune migration, secret, paiement, refund, achat, DNS, déploiement manuel ou flag modifié.
+
 ## Backend — nouvelle piste Supabase provenant de Gmail (à ne pas activer)
 
 Un projet supplémentaire `festiiceca` / `cltpzjyzynvbohhfuayt` est documenté dans la boîte Gmail connectée : avis de pause du 25-09-2026, confirmation de pause du 26-09-2026. Deux avertissements Supabase (15 et 22-09-2026) signalaient une table publique sans RLS (`rls_disabled_in_public`) avant la pause; aucune résolution n'a été trouvée dans la recherche Gmail ciblée. Le dépôt vise `xsozkxcnjmyjjaorkxlx`; un autre projet accessible `anyiaszbjsyrxfgjbwdt` avait été décrit comme vide. **Trois refs, aucune cible de production autorisée établie.** Audit RLS et propriété/tenant obligatoires avant restauration ou migration.

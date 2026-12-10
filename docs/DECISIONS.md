@@ -88,3 +88,13 @@ Updated: 2026-10-16.
 45. Le RPC ne peut être appelé que par le rôle service, depuis l'API de sessions authentifiée existante et son verrou `FESTIICE_STAFF_ACCESS_ENABLED` OFF par défaut. Si SQL/API échoue, répondre 503, jamais présenter des valeurs zéro inventées. Les noms, email, QR, paiements restent absents du payload.
 46. Les fonctionnalités de Lepointdevente.com comme la recherche nominative, les offres promotionnelles et les passes gratuits ne sont pas introduites sans autorisation de tenant/produit et conditions tarifaires/politique d'envoi Matt. Un écart documenté ne vaut pas autorisation de transaction ni preuve de parité commerciale.
 47. La PR #2 a été fusionnée par le dépôt le 6 décembre 2026; ses restrictions SMTP-only et Stripe LIVE doivent rester. Vercel success rapporté par GitHub ne prouve pas l'URL publique. 100% interdit en l'absence de preuve du LIVE, d'un PostgreSQL Coolify et d'autorisation des actions externes.
+
+
+## 2026-12-10 — Project reference reconciliation and RLS warning (no database change)
+
+- Never treat a matching project name/slug as proof that a Supabase instance is the authorized production backend. The current repo config references `xsozkxcnjmyjjaorkxlx`; the prior connector read described `anyiaszbjsyrxfgjbwdt` as an empty project; Gmail confirms an old `festiiceca` project `cltpzjyzynvbohhfuayt` was paused on 2026-09-26. Owner/organization/tenant and backup evidence are still required.
+- Gmail alerts on 2026-09-15 and 2026-09-22 show historical `rls_disabled_in_public` for `cltp...`. No table name or remediation confirmation is included in the emails. Do not resume or expose this project until the live Security Advisor and table grants/RLS are reviewed.
+- A safe remediation requires RLS plus exact policies and grants, and tests for SELECT/INSERT/UPDATE/DELETE under `anon` and `authenticated`. RLS with no policies blocks ordinary Data API traffic. Do not blindly run blanket DDL or policies that cross tenant boundaries. Supabase RLS guide: https://supabase.com/docs/guides/database/postgres/row-level-security ; Advisor reference: https://supabase.com/docs/guides/observability/advisors.
+- Supabase's current docs say the paused Free project can be resumed for one year, with DB <=1GB on Free; larger DB requires transfer to Pro. The original pause email's 90-day wording is superseded by current documentation. No transfer, paid upgrade or restore performed.
+- Since 2026-10-30, new `public` tables require explicit `GRANT` statements in the same migration per Supabase's 2026-09-24 email. New migrations must review these grants alongside RLS.
+- No changes to any of the three projects, no migration, restore, secret, DNS, payment or flag occurred in this checkpoint.
