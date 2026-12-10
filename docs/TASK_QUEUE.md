@@ -1,3 +1,13 @@
+## P0 — Réconcilier le backend Supabase avant toute restauration (nouvelle preuve Gmail)
+
+| État | Preuve / action |
+| --- | --- |
+| **BLOCKED: authority / project identity** | Trois refs en jeu : `xsozkxcnjmyjjaorkxlx` dans `supabase/config.toml`; `anyiaszbjsyrxfgjbwdt` décrit comme projet connecté vide; `cltpzjyzynvbohhfuayt` (slug `festiiceca`) dans Gmail, projet mis en pause 2026-09-26. Confirmer propriétaire, organisation, tenant et intention avant de choisir. |
+| **BLOCKED: security history** | Avis Supabase du 2026-09-15 et 2026-09-22 pour `cltp...`: alerte critique `rls_disabled_in_public` / table publique sans RLS; aucune résolution trouvée dans les recherches ciblées Gmail. Inspecter et corriger RLS par owner avant de réactiver/exposer. |
+| **BLOCKED: restore eligibility / cost** | Docs Supabase mises à jour 2026-09-22 indiquent restauration jusqu'à 1 an; sur Free, reprise possible uniquement si DB ≤1 Go, sinon transfert vers Pro. Le courriel de pause a un ancien texte 90 jours : confirmer le délai et la taille dans le dashboard/support. Aucun upgrade, achat, transfert ou réveil n'est autorisé dans cette mission. |
+
+Voir l'addendum Gmail de `docs/AGENT_HANDOFF.md` et celui de l'audit FI pour les dates, références et liens officiels. Ne pas modifier `xso...`, `anyia...` ou `cltp...` sans réconciliation et backup.
+
 # LIVE gate refresh — 2026-12-10 soir (Claude Code)
 
 | Priorité | État | Preuve / prochaine action |

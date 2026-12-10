@@ -1,3 +1,9 @@
+## Backend — nouvelle piste Supabase provenant de Gmail (à ne pas activer)
+
+Un projet supplémentaire `festiiceca` / `cltpzjyzynvbohhfuayt` est documenté dans la boîte Gmail connectée : avis de pause du 25-09-2026, confirmation de pause du 26-09-2026. Deux avertissements Supabase (15 et 22-09-2026) signalaient une table publique sans RLS (`rls_disabled_in_public`) avant la pause; aucune résolution n'a été trouvée dans la recherche Gmail ciblée. Le dépôt vise `xsozkxcnjmyjjaorkxlx`; un autre projet accessible `anyiaszbjsyrxfgjbwdt` avait été décrit comme vide. **Trois refs, aucune cible de production autorisée établie.** Audit RLS et propriété/tenant obligatoires avant restauration ou migration.
+
+La politique Supabase actuelle (doc mise à jour 22-09-2026) indique une fenêtre de restauration d'un an, alors que le courriel de pause mentionne 90 jours; confirmation dans le dashboard/support requise. Sur Free, reprise seulement si DB ≤1 Go; au-delà transfert vers Pro requis. Aucune dépense ni reprise effectuée.
+
 # Release checkpoint — 2026-12-10 soir (Claude Code)
 
 **État : application LIVE et vérifiée sur `https://festiiceca.vercel.app` au SHA `db525513a31a2b7ab163056cd96eb9f95f04dd50` — PAS 100 % LIVE commercial.** Le site public (accueil, billets en mode préparation, pages personnel en état fermé) fonctionne; ventes, personnel, scan, finances et récupération restent fermés (API 503) faute de backend, fournisseurs et domaine.

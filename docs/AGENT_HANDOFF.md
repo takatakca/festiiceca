@@ -1,3 +1,21 @@
+# Addendum — Réconciliation Supabase depuis Gmail (2026-12-10)
+
+**Nouvelle preuve documentaire :** la boîte Gmail connectée contient des avis Supabase pour un projet distinct, `festiiceca`, ref `cltpzjyzynvbohhfuayt`. Courriel « Your Supabase Project festiiceca is going to be paused » du 25 septembre 2026, puis confirmation « has been paused » du 26 septembre 2026. Il s'agit d'une piste historique à réconcilier, pas d'une confirmation que cette base est la cible LIVE actuelle ou qu'elle appartient au bon tenant.
+
+**Alerte sécurité historique à traiter avant restauration :** deux avis Supabase datés des 15 et 22 septembre 2026 décrivent, pour ce même projet/ref, une alerte critique `rls_disabled_in_public` / « Table publicly accessible » (états du 13 et du 19 septembre). La recherche Gmail par ref et par code d'alerte n'a retourné que ces deux avertissements; aucune confirmation de correction n'a été retrouvée. La table concernée, le statut de correction et les données potentiellement exposées restent à déterminer par le propriétaire via le tableau de bord. Ne pas considérer l'alerte comme nécessairement encore active, mais ne pas reprendre la base sans audit RLS et décision de traitement.
+
+**Trois références doivent être réconciliées avant tout choix :**
+- dépôt : `supabase/config.toml` pointe sur `xsozkxcnjmyjjaorkxlx`;
+- projet connecté antérieurement par le connecteur Supabase (notes Claude) : `anyiaszbjsyrxfgjbwdt`, nommé « FESTI ICE », rapporté vide (0 table, 0 migration);
+- projet historique détecté dans Gmail : `cltpzjyzynvbohhfuayt`, slug `festiiceca`, mis en pause le 26-09-2026, avec les alertes RLS ci-dessus.
+Aucun de ces éléments seul ne prouve la base autorisée de production. Ne pas lier les variables Vercel, réactiver, transférer, appliquer des migrations, exporter des données ou modifier RLS avant preuve de propriété, tenant, schéma et backup.
+
+**Fenêtre de restauration :** le courriel de pause contient une mention de 90 jours; la documentation Supabase actuelle, mise à jour le 22-09-2026, indique une restauration jusqu'à un an après la pause ([Project Pausing](https://supabase.com/docs/guides/platform/free-project-pausing)). La documentation actuelle précise aussi que, sur Free, un projet en pause ne peut être repris que si sa base fait au plus 1 Go; au-delà, il faut d'abord transférer vers un plan Pro ([Pause a Pro or Team Plan project](https://supabase.com/docs/guides/platform/project-transfer/pause-project)). Comme le courriel et la documentation se contredisent sur la durée, confirmer la fenêtre exacte depuis le tableau de bord ou le support avant de planifier; si la règle actuelle s'applique, la période d'un an court approximativement jusqu'au 26-09-2027. Aucun transfert Pro, achat, paiement ni réveil de projet n'a été effectué ou autorisé.
+
+**Recherche propriétaire/fournisseur dans Gmail :** aucune décision relative à IONOS/GoDaddy, aucun message de `takatak@muse.ai` concernant FestiIce, et aucune preuve de résolution des alertes RLS n'ont été trouvés dans les recherches ciblées de cette boîte. Cela ne prouve pas l'absence de documents dans d'autres comptes.
+
+---
+
 # Reprise LIVE — 2026-12-10 soir (Claude Code)
 
 Dépôt `takatakca/festiiceca`, branche `main`. PR [#3](https://github.com/takatakca/festiiceca/pull/3) fusionnée (merge `db525513a31a2b7ab163056cd96eb9f95f04dd50`).

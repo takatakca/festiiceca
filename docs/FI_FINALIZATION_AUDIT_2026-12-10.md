@@ -111,3 +111,13 @@ Statut global : **LIVE vitrine vérifiée sur Vercel; billetterie commerciale NO
 
 Aucun paiement, refund, courriel externe, achat de domaine, changement DNS, migration LIVE, ajout de variable/secrets, activation de flag ou déploiement manuel n'a été effectué. Les flags restent OFF. **Aucun courriel « TERMINÉ — FestiIce » : FI-30 reste BLOCKED.**
 
+
+
+## Addendum — Gmail / troisième projet Supabase et sécurité historique (2026-12-10)
+
+- Gmail contient deux avis de sécurité Supabase pour le projet slug `festiiceca`, ref `cltpzjyzynvbohhfuayt`: 15-09-2026 et 22-09-2026. Ils signalent une table publiquement accessible sans RLS, code `rls_disabled_in_public`, pour les snapshots datés respectivement du 13 et du 19 septembre. Un courriel Supabase du 25-09-2026 avertit de la mise en pause; la confirmation arrive le 26-09-2026.
+- La recherche Gmail ciblée sur le project ref et le code RLS a retourné ces deux alertes et aucun avis de correction. Cette absence dans une seule boîte ne prouve pas que le défaut est encore présent; la table et la résolution restent à vérifier avec l'owner. Le projet était déclaré en pause le 26-09-2026.
+- Trois refs Supabase ne doivent pas être confondues : `xsozkxcnjmyjjaorkxlx` (seul ref de `supabase/config.toml`); `anyiaszbjsyrxfgjbwdt` (projet accessible auparavant et rapporté vide); `cltpzjyzynvbohhfuayt` (projet Gmail `festiiceca`, en pause, alerte RLS historique). Backend LIVE toujours **BLOCKED**.
+- Supabase Project Pausing, mis à jour le 22-09-2026, indique aujourd'hui une fenêtre de reprise d'un an; sur Free, la base doit faire 1 Go ou moins, sinon transfert Pro requis. Le courriel de pause contient une mention de 90 jours, incohérente avec la page actuelle; confirmer la durée exacte dans le dashboard/support. Si la règle actuelle s'applique, pause du 26-09-2026 → fenêtre d'environ un an. Sources : https://supabase.com/docs/guides/platform/free-project-pausing et https://supabase.com/docs/guides/platform/project-transfer/pause-project.
+- Aucune réactivation, export, transfert, migration, RLS change, upgrade/achat, changement DNS ou configuration Vercel n'a été fait. Ne pas connecter une base au site avant propriété/tenant, RLS, taille, schéma et backup vérifiés.
+
