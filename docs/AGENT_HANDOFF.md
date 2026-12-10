@@ -1,3 +1,20 @@
+# Reprise opérationnelle — 2026-12-10 (GPT-6)
+
+Dépôt `takatakca/festiiceca`, branche `main`. Audit FI-01–FI-30 : [docs/FI_FINALIZATION_AUDIT_2026-12-10.md](FI_FINALIZATION_AUDIT_2026-12-10.md). Notes officielles relues : `AGENTS.md`, `WORKLOG.md`, `README.md`, `docs/PROJECT_STATUS.md`, `docs/TASK_QUEUE.md`, `docs/DEPLOYMENT.md`, `docs/PRODUCTION_RELEASE.md`, `docs/STAFF_ACCESS_RELEASE.md`, `docs/DECISIONS.md`.
+
+- HEAD vérifié avant notes : `c3698639c2a96c90ae8fa69dc78d2d464cd4f909`.
+- Application CI `48458783024` SUCCESS; PostgreSQL guards `48458783137` SUCCESS.
+- Commit status GitHub Vercel SUCCESS, cible [Vercel integration](https://vercel.com/takatakcas-projects/festiiceca/5tP2Ay5ov2YJ1R7NPyc2XRvAmzkd); ne prouve ni accès indépendant, ni domaine public, ni smoke HTTPS.
+- Coolify host `coolify.takatak.ca` connu dans le worklog précédent; ressource PostgreSQL FESTI-ICE et sauvegardes non confirmées, accès lecture non disponible.
+- Architecture toujours couplée à Supabase Auth/PostgREST; `supabase/config.toml` ref `xsozkxcnjmyjjaorkxlx`, distincte du projet connecté précédemment vide `anyiaszbjsyrxfgjbwdt`.
+- Identité master TAKATAK / ClientMembership, domaine canonique .ca, SMTP réel, Stripe LIVE, QR/scan/refund E2E et rollback non certifiés.
+- Drive indisponible sur Free; journalisation et handoff continués dans GitHub.
+- Aucun code applicatif, secret, migration, flag, paiement, refund, DNS, déploiement manuel ou courriel externe modifié. Maintenir tous les flags sensibles OFF. Courriel de clôture interdit tant que les gates ne sont pas toutes satisfaites et que les approbations itemisées de Matt ne sont pas acquises.
+
+**Étape suivante exacte :** obtenir accès autorisé en lecture seule à Coolify et aux sauvegardes, réconcilier backend/auth/tenant, autoriser Vercel et décider le domaine, vérifier HTTPS/health/rollback, puis exécuter les tests LIVE strictement approuvés. Ne jamais annoncer 100 % sur la seule base de CI.
+
+---
+
 # FESTI-ICE — Relève opérationnelle prioritaire (2026-12-06)
 
 **Dépôt:** `takatakca/festiiceca`, branche de publication `main`. **Date:** 6 décembre 2026.
