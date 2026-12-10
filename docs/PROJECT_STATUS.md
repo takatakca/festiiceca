@@ -1,3 +1,17 @@
+## Addendum — inventaire du schéma SQL attendu par le dépôt (lecture seule, 2026-12-10 18:45 EST)
+
+L'arbre GitHub contient **15 fichiers SQL de migration**. Lecture statique des fichiers (aucune connexion à une base et aucune migration exécutée) :
+
+- Migration initiale `20260903150800_...` : 16 tables `public` créées; chacune reçoit `ENABLE ROW LEVEL SECURITY`; 31 politiques sont définies. Les grants sont explicites selon la table/role.
+- Migration `20260907133044_...` : 8 tables billetterie (`ticket_types`, `event_dates`, `time_slots`, `holds`, `orders`, `order_items`, `tickets`, `payments`); RLS activé sur les 8; 11 policies; les tables de réservation/paiement sont pour l'essentiel réservées au `service_role`, avec certaines lectures staff/anon strictement délimitées.
+- Tables ajoutées après le changement Supabase du 30-10-2026 : `slot_operational_audit` (2026-10-16), `financial_event_reviews` (2026-10-16), et `ticket_email_outbound_authorizations` (2026-12-05). Pour ces trois tables, les migrations activent RLS, révoquent les accès de `PUBLIC`/`anon`/`authenticated` et donnent uniquement les grants explicitement nécessaires au `service_role`; la dernière n'accorde pas INSERT directement.
+- `operator_slot_attendance` (2026-12-06) est une fonction et non une table; son exécution est révoquée à `PUBLIC`/`anon`/`authenticated`, puis accordée à `service_role`.
+- Les migrations RPC `20261005120000`, `20261014190000` et suivantes révoquent aussi l'exécution publique/client de fonctions sensibles et accordent les opérations nécessaires à `service_role`.
+
+**Conséquence pour le finding historique de `cltp...` :** toutes les tables applicatives définies dans les deux migrations de base du dépôt (24 au total) reçoivent RLS dans le schéma source et des policies (42 au total). Le finding `rls_disabled_in_public` reçu par Gmail après ces dates pourrait donc désigner une table supplémentaire/non suivie, une dérive ou une migration non appliquée à ce projet, ou une autre cible; les courriels ne nomment pas la table. Ce rapprochement n'identifie pas l'objet et **ne prouve pas** que le projet `cltp...` a reçu ces migrations. Il faut lire `supabase_migrations.schema_migrations`, inventorier chaque table exposée, vérifier le flag RLS/grants/policies et relancer Security Advisor sur la véritable cible, seulement après l'accès owner et la sauvegarde. Les policies initiales reposent en partie sur les rôles locaux `user_roles`; elles ne prouvent pas le pont d'identité ni l'isolation tenant TAKATAK.
+
+Le CI PostgreSQL exécute ces migrations sur des fixtures jetables; cela valide le comportement de ces fixtures, pas la présence des migrations ou le statut RLS dans un des trois projets Supabase. Aucun accès de base ni changement SQL LIVE n'a eu lieu.
+
 ## Checkpoint de reprise — 2026-12-10 18:30 EST
 
 - HEAD documentaire contrôlé : `f143768184723bfe751ec8dadc48499822cf0393`; le commit de prise de tâche `87cdd011e62e98de3fb33969bed8b959e1e4a28f` concerne le worklog seulement. La comparaison de `db525513a31a2b7ab163056cd96eb9f95f04dd50` à `f143768184723bfe751ec8dadc48499822cf0393` montre uniquement des modifications de documentation depuis le dernier SHA de code.

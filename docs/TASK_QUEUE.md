@@ -1,3 +1,15 @@
+## P0 — Comparer le schéma RÉEL au baseline des migrations FESTI-ICE (aucun DDL LIVE)
+
+Le dépôt contient 15 fichiers SQL. Le baseline attendu : 16 tables initiales + 8 tables de billetterie, toutes avec RLS activé et 42 policies définies; les trois tables opérationnelles/financières plus récentes sont RLS + `service_role` seulement; la fonction `operator_slot_attendance` est `service_role` seulement. Détails dans `docs/AGENT_HANDOFF.md`.
+
+Quand l'owner fournit l'accès lecture autorisé à la référence qu'il confirme :
+1. récupérer la liste `supabase_migrations.schema_migrations` sans appliquer de migration;
+2. inventorier chaque table du schéma exposé, RLS on/off, policies et grants; examiner les fonctions `SECURITY DEFINER`, leur `search_path` et les droits EXECUTE;
+3. associer précisément le finding Gmail `rls_disabled_in_public` à sa table, puis tester Security Advisor;
+4. comparer les versions et permissions aux 15 migrations du repo; traiter le moindre écart dans une branche et des fixtures isolées, jamais en DDL LIVE non approuvé;
+5. tester SELECT/INSERT/UPDATE/DELETE, cas allow/deny, avec les rôles `anon` et `authenticated`, ainsi que les scénarios multi-tenant TAKATAK.
+Les tables ajoutées après le 30-10-2026 doivent contenir des GRANT explicites dans la même migration. Ne pas conclure que les migrations sont présentes dans `cltp...` parce qu'elles sont vertes dans GitHub CI.
+
 # Priorités de reprise — Supabase / RLS / vérification vitrine — 2026-12-10 18:30 EST
 
 | Priorité | État | Action / preuve requise |

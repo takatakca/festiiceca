@@ -175,3 +175,10 @@ Vercel most recent observed READY `dpl_BtNDZxtMSu3HTvNdtV4Maj87wqpD` points to o
 - Security Advisor finding `rls_disabled_in_public` can allow public API CRUD when RLS is off. Follow the RLS guide with scoped policies and four-operation allow/deny tests, not a blind enablement. New public tables since 2026-10-30 also need explicit grants in migrations (Supabase email warning 2026-09-24).
 - Current Supabase pausing doc says one year to restore; on Free the DB must be <=1GB, otherwise transfer to Pro. Owner must confirm eligibility, data size and backups in the dashboard. No restoration, paid transfer, DDL, purchase, DNS, or payment performed.
 - Google Drive connector is disabled by admin and unavailable; this entry was not synchronized to Drive.
+
+
+## 2026-12-10 — Static migration baseline for future backend reconciliation
+
+The repository currently contains 15 SQL migrations. Static inspection: initial migrations create 16 core public tables and 8 ticketing tables; all 24 enable RLS, with 42 policies defined across them. Later tables `slot_operational_audit`, `financial_event_reviews` and `ticket_email_outbound_authorizations` enable RLS and revoke client/public table privileges, granting only the required `service_role` access. `operator_slot_attendance` is a service-role-only function. Sensitive RPC EXECUTE privileges are revoked from public/client roles and granted to service_role as appropriate.
+
+This is only the schema baseline encoded in Git; CI runs against disposable PostgreSQL fixtures. It does not prove any of the three Supabase projects contains the migrations. When a project is authorized, compare migration history, public tables, RLS, policies, grants, exposed schemas and SECURITY DEFINER functions to this baseline before proposing any DDL. The historical `cltp...` advisor alert may refer to an untracked table, schema drift, or unapplied migrations; the alert email does not name the table.

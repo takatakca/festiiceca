@@ -98,3 +98,10 @@ Updated: 2026-10-16.
 - Supabase's current docs say the paused Free project can be resumed for one year, with DB <=1GB on Free; larger DB requires transfer to Pro. The original pause email's 90-day wording is superseded by current documentation. No transfer, paid upgrade or restore performed.
 - Since 2026-10-30, new `public` tables require explicit `GRANT` statements in the same migration per Supabase's 2026-09-24 email. New migrations must review these grants alongside RLS.
 - No changes to any of the three projects, no migration, restore, secret, DNS, payment or flag occurred in this checkpoint.
+
+
+## 2026-12-10 — Baseline RLS et contrôle de dérive du schéma
+
+Lecture statique des 15 migrations versionnées : les 16 tables du premier lot (2026-09-03) et les 8 tables de billetterie (2026-09-07) ont toutes RLS activé et 42 policies au total; les tables ultérieures `slot_operational_audit`, `financial_event_reviews` et `ticket_email_outbound_authorizations` sont RLS, révoquées pour `PUBLIC`/`anon`/`authenticated`, et réservées au `service_role`; `operator_slot_attendance` est une fonction `service_role` only. Les migrations RPC retirent également EXECUTE des rôles publics/clients pour les procédures sensibles.
+
+Ceci est le **baseline du dépôt**, pas l'état d'une base distante. Le finding Gmail de septembre sur `cltp...` pourrait représenter une table hors repo, une dérive ou des migrations non appliquées; l'objet précis demeure inconnu. Il faut comparer `supabase_migrations.schema_migrations`, tables exposées, RLS/policies/grants et Security Advisor sur une cible dont le propriétaire a confirmé l'identité. Les policies historiques `user_roles` ne remplacent pas l'intégration centrale TAKATAK ni le contrôle tenant. Aucun SQL live n'est exécuté par cette décision.

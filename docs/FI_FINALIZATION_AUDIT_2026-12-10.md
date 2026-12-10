@@ -142,3 +142,14 @@ Aucun paiement, refund, courriel externe, achat de domaine, changement DNS, migr
 
 Statut global : **vitrine Vercel précédemment attestée LIVE, non revalidée HTTP dans cette session; CI GREEN; commercial LIVE NON FINALISÉ.**
 
+
+
+## Addendum — migration baseline read for RLS reconciliation (2026-12-10 18:45 EST)
+
+- Git tree scan: 15 SQL migration files in `supabase/migrations/`.
+- Static review: the two initial schema migrations create 16 core + 8 ticketing tables. All 24 enable RLS; 31 + 11 = 42 policies are defined. Core policies partly rely on legacy local `user_roles`, not the central TAKATAK tenant bridge.
+- Later tables `slot_operational_audit`, `financial_event_reviews` and `ticket_email_outbound_authorizations` all enable RLS and revoke all client/public access; only specified `service_role` grants remain. `operator_slot_attendance` is a service-only function. Sensitive RPCs also receive explicit EXECUTE revokes/grants.
+- This baseline cannot be attributed to `cltp...` or `anyias...` without a read of their applied migration history. The RLS alerts in Gmail after the first schema migrations may indicate another table, schema drift or migrations not applied to that project. The alert email provides no table name; live finding is unresolved.
+- Next safe read-only reconciliation: compare `supabase_migrations.schema_migrations`; inventory all exposed tables, RLS state, policies/grants, functions and execute privileges; find the precise RLS finding; then stage allow/deny tests for anon/authenticated and tenant isolation. No DDL LIVE now.
+- No project resume, migration, secret, payment, purchase, DNS, flag, refund or external email occurred.
+
