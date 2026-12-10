@@ -1,3 +1,12 @@
+# Release checkpoint — 2026-12-10 (GPT-6)
+
+**Latest audit:** [FI-01–FI-30](FI_FINALIZATION_AUDIT_2026-12-10.md). Current audited source HEAD before this documentation update: `c3698639c2a96c90ae8fa69dc78d2d464cd4f909`. App CI `48458783024` SUCCESS; PostgreSQL guard CI `48458783137` SUCCESS. GitHub commit integration reports Vercel SUCCESS, but this is not independent proof of public production or the approved .ca hostname.
+
+**State: NOT 100% LIVE.** Official GitHub docs re-read. Coolify PostgreSQL service and verified backup inaccessible/unidentified; current code still depends on Supabase Auth/PostgREST and source project ref `xsozkxcnjmyjjaorkxlx` does not match the previously connected empty project `anyiaszbjsyrxfgjbwdt`; TAKATAK central identity and product/tenant membership unverified; canonical domain (.ca spelling) and HTTPS /api/health unverified; Stripe LIVE → SMTP → QR → scan → refund E2E not performed. Drive unavailable on Free plan; GitHub remains the handoff source.
+
+No application code, migration, secret, feature flag, DNS, payment, refund, manual deployment, or external email changed. Keep all sales/staff/finance/scanning/recovery flags OFF. Full release requires authorized read-only Coolify/Vercel/backend access, verified backup/restore, identity/tenant contract, canonical domain, approved provider tests and rollback evidence. No completion email until all release gates and Matt's item-specific approvals are satisfied.
+
+---
 ## Release correction and operations counters — 2026-12-06
 
 **Latest verified repository state:** PR #2 was **merged on 2026-12-06 at 13:13 UTC** (merge SHA `c989f96164eac29b83d52a70ba266da9e09cadb8`) and npm/Bun locks subsequently synchronized at `e85a501db1f3d64ab84e0ed89fb77c72bc2534bc`. Older handoff text saying "PR #2 is open" is historical and superseded by this section.
