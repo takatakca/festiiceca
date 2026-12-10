@@ -1,3 +1,42 @@
+# Reprise LIVE — 2026-12-10 soir (Claude Code)
+
+Dépôt `takatakca/festiiceca`, branche `main`. PR [#3](https://github.com/takatakca/festiiceca/pull/3) fusionnée (merge `db525513a31a2b7ab163056cd96eb9f95f04dd50`).
+
+## Ce qui a changé depuis la note GPT-6.2 de 16:40
+
+- **Accès Vercel rétabli** (avant : 403). Équipe `takatakcas-projects` / `team_5evutKT6yGLTYxyLNsFfl1eH`, projet `prj_qGUb3ABR8oP4OwPGUce9LF9soMAp`. Lecture des déploiements, domaines, variables (noms seulement) et erreurs runtime fonctionne.
+- **Production vérifiée de bout en bout sur l'URL Vercel** : `https://festiiceca.vercel.app/api/health` renvoie `{"ok":true,"service":"festiice","deploymentSha":"db525513a31a2b7ab163056cd96eb9f95f04dd50"}` après fusion (déploiement `dpl_Dqc234ZSotffxCqTsr42iLzEnofK`, READY, target production). Avant fusion : `dpl_9PcEBvn2HxTSvr9yRJrVaptKxoBb` au SHA `fb5098d` — **rollback candidate** disponible.
+- **Défaut LIVE corrigé** : `/operations` et `/operations/reviews` plantaient en production (« This page didn't load ») parce que le client Supabase lève une exception quand aucune configuration d'auth n'existe. Garde identique à `/personnel` ajoutée (`bdc28f8`). Aucun changement d'API/flag/données.
+- **Smoke navigateur LIVE** (Chromium, desktop 1366 et mobile 390) : `/`, `/billets`, `/personnel`, `/operations` → 200, sans débordement horizontal. `/billets` affiche « billetterie en préparation », aucun paiement possible.
+- **API sensibles LIVE fermées** : `POST /api/checkout`, `GET /api/operations/sessions`, `GET /api/operations/financial-reviews`, `POST /api/gate/redeem`, `GET /api/cron/recover-tickets` → **503**.
+- **Vercel** : 0 variable d'environnement sur le projet (donc aucun secret Stripe/SMTP/Supabase en production — cohérent avec ventes OFF) ; 0 erreur runtime sur 7 jours ; seul domaine attaché : `festiiceca.vercel.app`.
+- **CI `main` au merge `db52551`** : build `48657395095` SUCCESS, checkout-guards `48657395194` SUCCESS.
+- **CI PR #3** : build `48657229070` SUCCESS, checkout-guards PostgreSQL `48657228595` SUCCESS, aperçu Vercel `dpl_4ziibxJPR6Pdhd7FupacK2M3AZwW` READY (health au SHA `bdc28f8`). Local : lint 0 erreur, tests Node 35/35, `build:node` OK.
+
+## Constats nouveaux (domaines) — décision propriétaire requise
+
+- **`festi-ice.ca` n'est pas enregistré** : DNS NXDOMAIN au registre `.ca` (CIRA), et la recherche GoDaddy indique le nom disponible à l'achat. C'est pourtant le domaine principal du README et l'adresse de contact affichée sur le site (`info@festi-ice.ca`), qui **ne peut donc pas recevoir de courriel**. Risque : n'importe qui peut l'enregistrer. Achat = dépense → non effectué, décision de Matt.
+- **`festiice.ca` est enregistré** chez IONOS (NS `ui-dns`), A `209.42.24.127` → Apache **403**. Il ne pointe pas vers Vercel. Propriétaire du compte IONOS non vérifié depuis ici.
+- `festiiceca.lovable.app` sert une **ancienne version** (commit Lovable `6292c53`, absent du dépôt ; `/api/health` → 404). Le projet Lovable `lovp_3nvpvyzt5a99x9zhwe1xf06602` n'est dans aucun espace Lovable accessible à ce compte.
+
+## Backend — inchangé, toujours bloquant pour la vente
+
+- Supabase (lecture seule) : projet « FESTI ICE » `anyiaszbjsyrxfgjbwdt` toujours **vide** (0 table, 0 migration). La référence du dépôt `xsozkxcnjmyjjaorkxlx` n'appartient à aucun projet de ce compte (probablement Lovable Cloud).
+- Coolify : `https://coolify.takatak.ca` répond (302 → /login) ; aucun identifiant/accès API autorisé dans cette session → service PostgreSQL et sauvegardes toujours non inventoriés.
+- Identité TAKATAK, Stripe LIVE, SMTP, QR/scan/remboursement E2E : non configurés, non testés. Tous les flags restent OFF.
+
+## Aucune action sensible
+
+Aucun paiement, remboursement, courriel client, migration, achat de domaine, changement DNS, création de ressource facturable, ajout de variable/secret ou activation de flag.
+
+## Étape suivante exacte (propriétaire)
+
+1. **Enregistrer `festi-ice.ca`** (ou confirmer `festiice.ca` comme canonique et donner l'accès DNS IONOS), puis l'ajouter au projet Vercel et pointer le DNS (A `76.76.21.21` ou CNAME `cname.vercel-dns.com` selon Vercel), vérifier TLS et `/api/health`.
+2. Désigner le backend officiel (Supabase `xsozkxcnjmyjjaorkxlx` via Lovable Cloud, ou PostgreSQL Coolify) et fournir un accès en lecture + preuve de sauvegarde ; ajouter ensuite `SUPABASE_URL`/`SUPABASE_PUBLISHABLE_KEY` côté Vercel (formulaire sécurisé, jamais dans le chat).
+3. Fournir Stripe (mode test d'abord) et SMTP, puis exécuter l'E2E paiement → courriel → QR → scan → remboursement avec l'accord item par item de Matt.
+
+---
+
 # Reprise opérationnelle — 2026-12-10 (GPT-6)
 
 Dépôt `takatakca/festiiceca`, branche `main`. Audit FI-01–FI-30 : [docs/FI_FINALIZATION_AUDIT_2026-12-10.md](FI_FINALIZATION_AUDIT_2026-12-10.md). Notes officielles relues : `AGENTS.md`, `WORKLOG.md`, `README.md`, `docs/PROJECT_STATUS.md`, `docs/TASK_QUEUE.md`, `docs/DEPLOYMENT.md`, `docs/PRODUCTION_RELEASE.md`, `docs/STAFF_ACCESS_RELEASE.md`, `docs/DECISIONS.md`.

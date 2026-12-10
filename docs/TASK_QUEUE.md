@@ -1,3 +1,15 @@
+# LIVE gate refresh — 2026-12-10 soir (Claude Code)
+
+| Priorité | État | Preuve / prochaine action |
+| --- | --- | --- |
+| P0 | **LIVE VÉRIFIÉ sur `festiiceca.vercel.app`** | Prod `dpl_Dqc234ZSotffxCqTsr42iLzEnofK` READY; `/api/health` → `deploymentSha` `db525513a31a2b7ab163056cd96eb9f95f04dd50`; CI `48657395095` + `48657395194` SUCCESS; smoke navigateur desktop/mobile OK; rollback candidate `dpl_9PcEBvn2HxTSvr9yRJrVaptKxoBb`. |
+| P0 | CORRIGÉ | `/operations` et `/operations/reviews` plantaient sans config auth — PR #3 fusionnée. |
+| P0 | **BLOQUÉ : DOMAINE (achat requis)** | `festi-ice.ca` **non enregistré** (NXDOMAIN, disponible chez GoDaddy) alors que le site affiche `info@festi-ice.ca`. `festiice.ca` enregistré chez IONOS → Apache 403, pas Vercel. Décision et achat/DNS par Matt. |
+| P0 | BLOQUÉ : BACKEND | Vercel : 0 variable d'environnement. Supabase `anyiaszbjsyrxfgjbwdt` vide; `xsozkxcnjmyjjaorkxlx` hors compte; Coolify sans accès. |
+| P0 | BLOQUÉ : FOURNISSEURS | Stripe, SMTP, identité TAKATAK non configurés; E2E paiement → courriel → QR → scan → remboursement non exécuté. Flags OFF. |
+| P1 | INFO | `festiiceca.lovable.app` sert une ancienne version Lovable (`6292c53`, sans `/api/health`); projet Lovable non accessible à ce compte. |
+
+---
 # LIVE release gate refresh — 2026-12-10
 
 | Priority | State | Exact evidence / next action |

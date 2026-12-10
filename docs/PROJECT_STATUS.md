@@ -1,3 +1,13 @@
+# Release checkpoint — 2026-12-10 soir (Claude Code)
+
+**État : application LIVE et vérifiée sur `https://festiiceca.vercel.app` au SHA `db525513a31a2b7ab163056cd96eb9f95f04dd50` — PAS 100 % LIVE commercial.** Le site public (accueil, billets en mode préparation, pages personnel en état fermé) fonctionne; ventes, personnel, scan, finances et récupération restent fermés (API 503) faute de backend, fournisseurs et domaine.
+
+- Vercel accessible : prod `dpl_Dqc234ZSotffxCqTsr42iLzEnofK` READY, 0 erreur runtime (7 j), 0 variable d'environnement, seul domaine `festiiceca.vercel.app`.
+- Défaut corrigé et déployé : crash de `/operations` et `/operations/reviews` (PR #3).
+- Domaine : `festi-ice.ca` non enregistré (à acheter ou abandonner); `festiice.ca` chez IONOS, non pointé vers Vercel.
+- Backend/identité/Stripe/SMTP/QR : inchangés, bloquants. Détails : `docs/AGENT_HANDOFF.md` (section 2026-12-10 soir).
+
+---
 # Release checkpoint — 2026-12-10 (GPT-6)
 
 **Latest audit:** [FI-01–FI-30](FI_FINALIZATION_AUDIT_2026-12-10.md). Current audited source HEAD before this documentation update: `c3698639c2a96c90ae8fa69dc78d2d464cd4f909`. App CI `48458783024` SUCCESS; PostgreSQL guard CI `48458783137` SUCCESS. GitHub commit integration reports Vercel SUCCESS, but this is not independent proof of public production or the approved .ca hostname.
