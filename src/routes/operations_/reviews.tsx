@@ -36,15 +36,22 @@ function FinanceReviewsPage() {
 
   useEffect(() => {
     let active = true;
-    void supabase.auth.getSession().then(({data,error})=>{
-      if (!active) return;
-      if (error) setError("Impossible de vérifier votre session.");
-      else setSession(data.session);
-    }).catch(()=>{ if (active) setError("Authentification indisponible."); });
-    const {data} = supabase.auth.onAuthStateChange((_event, next)=>{
-      if (active) setSession(next);
-    });
-    return ()=>{active=false;data.subscription.unsubscribe();};
+    // Without auth configuration the Supabase client throws synchronously;
+    // show a closed-state message rather than crashing the route.
+    try {
+      void supabase.auth.getSession().then(({data,error})=>{
+        if (!active) return;
+        if (error) setError("Impossible de vérifier votre session.");
+        else setSession(data.session);
+      }).catch(()=>{ if (active) setError("Authentification indisponible."); });
+      const {data} = supabase.auth.onAuthStateChange((_event, next)=>{
+        if (active) setSession(next);
+      });
+      return ()=>{active=false;data.subscription.unsubscribe();};
+    } catch {
+      setError("L'authentification du personnel n'est pas encore configurée pour cet environnement.");
+      return ()=>{active=false;};
+    }
   },[]);
   useEffect(()=>{
     if (!session) {setReviews(null);return;}
