@@ -1,3 +1,18 @@
+# LIVE release gate refresh — 2026-12-10
+
+| Priority | State | Exact evidence / next action |
+| --- | --- | --- |
+| P0 | CI GREEN, LIVE NOT CERTIFIED | HEAD at audit time `c3698639c2a96c90ae8fa69dc78d2d464cd4f909`; app CI `48458783024` SUCCESS; DB guard `48458783137` SUCCESS. GitHub Vercel integration status SUCCESS is not public HTTPS proof. See [FI audit](FI_FINALIZATION_AUDIT_2026-12-10.md). |
+| P0 | BLOCKED: COOLIFY / POSTGRESQL | Obtain authorized read-only inventory of FESTI-ICE service, schema/migrations, backup and restore proof. Do not migrate unknown DB. |
+| P0 | BLOCKED: SUPABASE / AUTH / TENANT | Reconcile source ref `xsozkxcnjmyjjaorkxlx`, previously connected empty `anyiaszbjsyrxfgjbwdt`, PostgreSQL-on-Coolify target and TAKATAK master ClientMembership. |
+| P0 | BLOCKED: VERCEL / DOMAIN | Obtain team consent; verify exact deployed SHA, canonical .ca decision, TLS and public `/api/health`; prepare rollback. |
+| P0 | BLOCKED: PROVIDER E2E | Verify SMTP without sending; then only with item-specific Matt approval exercise LIVE Stripe, approved recipient email, QR admission and refund/revocation. |
+| P0 | HOLD | Checkout, staff, operations, finance, gate scanning and recovery flags remain OFF. No email `TERMINÉ` until all gates are verified and authorized. |
+| P1 | NOT RUN | Full mobile/accessibility, monitoring/alerting, rollback drill, weather/rescheduling and overdue-mail reconciliation acceptance. |
+
+Drive is unavailable on the Free plan; use GitHub notes as source of truth for this continuation.
+
+---
 # Priorités actualisées au 2026-12-06
 
 | Priorité | État vérifié | Action restante |
