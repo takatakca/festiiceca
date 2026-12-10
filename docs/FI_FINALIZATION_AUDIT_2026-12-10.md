@@ -77,3 +77,20 @@ Pas de changement code; pas de migration; pas d'accès ni de copie de secrets; p
 
 ---
 Fin de l'audit — statut global : EN COURS / NON FINALISÉ.
+
+---
+
+## Addendum — 2026-12-10 soir (Claude Code), HEAD `db525513a31a2b7ab163056cd96eb9f95f04dd50`
+
+| Contrôle | Nouveau statut | Preuve |
+|---|---|---|
+| FI-07 / FI-19 | PASS | Local : lint 0 erreur, 35/35 tests, `build:node` OK; CI `48657395095` + `48657395194` SUCCESS au merge. |
+| FI-12 — Parcours utilisateurs | PARTIEL | Smoke Chromium desktop 1366 / mobile 390 sur la prod : `/`, `/billets`, `/personnel`, `/operations`, `/operations/reviews` s'affichent, sans débordement horizontal. Pas d'achat possible (voulu). |
+| FI-21 — Déploiement | PASS (URL Vercel) | Accès Vercel rétabli; `dpl_Dqc234ZSotffxCqTsr42iLzEnofK` READY production au SHA exact. |
+| FI-22 — DNS/TLS | BLOCKED | `festi-ice.ca` NXDOMAIN et disponible à l'achat; `festiice.ca` → IONOS 209.42.24.127 (Apache 403). TLS/HSTS OK sur `festiiceca.vercel.app`. |
+| FI-23 — Smoke publics | PASS (URL Vercel) | `/api/health` 200 avec `deploymentSha` = HEAD; API sensibles 503. |
+| FI-24 — Monitoring/rollback | PARTIEL | 0 erreur runtime Vercel sur 7 j; rollback candidate `dpl_9PcEBvn2HxTSvr9yRJrVaptKxoBb` identifié (non exercé). |
+| FI-25 — Traçabilité | PASS | PR #3, SHAs, runs et déploiements consignés. |
+| FI-30 — Courriel TERMINÉ | BLOCKED | Domaine, backend et fournisseurs non prêts : le projet n'est pas 100 % LIVE. |
+
+Statut global : **LIVE vitrine vérifiée sur Vercel; billetterie commerciale NON finalisée.**
