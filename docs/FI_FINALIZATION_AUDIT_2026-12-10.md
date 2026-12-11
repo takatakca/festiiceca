@@ -1,3 +1,24 @@
+## Read-only continuation — 2026-12-11 12:04 EST
+
+**Snapshot commit (before this documentation-only checkpoint):** `27dcf31dc64e001bf1d40030b1b3dc54058c8df9`. GitHub reports `main.protected=false`.
+
+| Gate | Verified state | Evidence / limit |
+|---|---|---|
+| Main application CI | PASS | [FESTI-ICE CI #48828973218](https://github.com/takatakca/festiiceca/actions/runs/48828973218) completed SUCCESS on exact SHA `27dcf31dc64e001bf1d40030b1b3dc54058c8df9`. Build check completed successfully. |
+| Main PostgreSQL guards | PASS (fixture scope) | [DB guard #48828973296](https://github.com/takatakca/festiiceca/actions/runs/48828973296) completed SUCCESS on exact SHA `27dcf31dc64e001bf1d40030b1b3dc54058c8df9`; does not prove production DB migration/RLS state. |
+| Main Vercel status | PASS (integration only) | GitHub commit status context `Vercel: success`, target [FZzLW834rGEAhsprfRb4S4LxUh89](https://vercel.com/takatakcas-projects/festiiceca/FZzLW834rGEAhsprfRb4S4LxUh89). Not an independently fetched deployment record, HTTP health check, or served-SHA proof. |
+| PR #5 | OPEN / DRAFT / active | [PR #5](https://github.com/takatakca/festiiceca/pull/5), head `272f2bd41c3e8d99eede66bdb0c958da7f3484d5`, base `f094c57c1b6725db3f161480c49ea0b507a4f6ad`, 3 commits / 10 files. API currently returns `mergeable=null` and `mergeable_state=unknown`; do not infer mergeability. PR app CI [48815085215](https://github.com/takatakca/festiiceca/actions/runs/48815085215) and DB guard [48815085241](https://github.com/takatakca/festiiceca/actions/runs/48815085241) SUCCESS; PR Vercel context SUCCESS at [preview integration](https://vercel.com/takatakcas-projects/festiiceca/7GFN99kp6D6wSX9rgSN7pdAHRY42). Leave draft/branch and its active author untouched. |
+| Main vs PR base | DOCS ONLY divergence | Compare `f094c57c...` to `27dcf31dc64e001bf1d40030b1b3dc54058c8df9`: main is 15 commits ahead, 0 behind; changed paths are only `docs/AGENT_HANDOFF.md`, `docs/FI_FINALIZATION_AUDIT_2026-12-10.md`, `docs/PROJECT_STATUS.md`, `docs/TASK_QUEUE.md`. No source-code change in those 15 main commits. |
+| Public LIVE proof | BLOCKED / inconclusive | Web verifier cannot open `https://festiiceca.vercel.app/`, `/api/health`, `/billets`, or the Vercel target. Fresh curl GET attempts to the Vercel root, health, billets and `https://festiice.ca/api/health` all returned HTTP 000 / exit 6, `Could not resolve host`; no response body, DNS answer, HTTP status or `deploymentSha`. This is a resolver/verifier limitation, **not proof of app outage**. |
+| Google Drive | BLOCKED: unavailable by admin | Rechecked plugin directory: `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`; no Drive tools/actions. No Drive file read, write or sync occurred. **Not synced to Drive.** |
+| Work log | Intentionally not edited | PR #5 is actively authored and includes `WORKLOG.md`; this pass avoids conflicting with the active author. Current evidence is captured in these four project notes. |
+
+**Exact owner/operator blocker and next action:** grant Viewer/read-only access to the actual FestiIce Vercel team/project so deployment details, domain mapping, runtime logs and non-secret environment metadata can be independently read; **or** provide the authoritative Coolify FestiIce application/service UUID and PostgreSQL resource ID with read-only migration inventory, RLS/policies/grants and backup/restore metadata. Explicitly confirm the canonical public domain and authoritative production DB reference/tenant. After that access is available, verify the production served SHA and HTTP `/api/health`, reconcile the live DB schema/migrations/RLS/grants and backup/restore, validate TAKATAK master identity and tenant membership, then run only separately authorized Stripe LIVE, SMTP, ticket/QR issue and scan, refund/revocation, and rollback acceptance checks.
+
+No PR merge/rebase/review, purchase, payment/refund, email, personal-data approval/sharing, DNS or secret change, production restore/migration, manual deploy, or commercial-flag activation was performed. Keep checkout, staff, operations, finance, gate and recovery flags OFF. **FestiIce is not certifiable as 100% LIVE on current evidence.**
+
+---
+
 # Suivi de l'audit — contrôle du 2026-12-11 (GPT-6)
 
 Ce complément remplace l'état GitHub de la section principale au 10 décembre, mais ne transforme pas les preuves CI en certification LIVE.
