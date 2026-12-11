@@ -1,3 +1,20 @@
+# Suivi de l'audit — contrôle du 2026-12-11 (GPT-6)
+
+Ce complément remplace l'état GitHub de la section principale au 10 décembre, mais ne transforme pas les preuves CI en certification LIVE.
+
+- Au démarrage du présent contrôle, `main` = `d8adffedee9c79219776c299ff2ef8a647d57656`; app CI [48819827788](https://github.com/takatakca/festiiceca/actions/runs/48819827788) **SUCCESS**; PostgreSQL guard [48819828027](https://github.com/takatakca/festiiceca/actions/runs/48819828027) **SUCCESS**; GitHub Vercel status **SUCCESS** (intégration uniquement).
+- PR [#5](https://github.com/takatakca/festiiceca/pull/5) reste ouverte, draft, `mergeable=true`, `mergeable_state=clean`; head `272f2bd41c3e8d99eede66bdb0c958da7f3484d5`, base `f094c57c1b6725db3f161480c49ea0b507a4f6ad`. App CI `48815085215` et DB `48815085241` SUCCESS; Vercel preview status SUCCESS. Elle appartient à un auteur actif et n'a pas été fusionnée/commentée. Main avait trois commits docs-only au-delà de sa base; aucune mise à jour de sa branche n'a été faite.
+- Essais publics répétés : alias `festiiceca.vercel.app` (racine, `/billets`, `/api/health`), `festiice.ca`, `www.festiice.ca`, `festi-ice.ca` health, preview PR #5 et pages Vercel : Web verifier inaccessible. curl a donné exit 6 « Could not resolve host »; une tentative DNS-over-HTTPS à un résolveur public a échoué exit 7 (pas de connexion sortante). Aucun code HTTP, contenu, réponse DNS ou SHA servi obtenu. Ce n'est pas une preuve de panne.
+- Recherche Web ciblée : aucun résultat indexé pour l'alias FESTI-ICE; l'absence de résultat n'est pas une preuve d'absence ni de panne.
+- Google Drive toujours `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`; aucun outil Drive disponible. Aucun document Drive n'a été lu ou synchronisé.
+- Accès Vercel/Coolify/DB de production toujours bloqué; PostgreSQL cible et backup/restore non prouvés; identité master TAKATAK, tenant, domaine canonique et E2E fournisseurs restent à vérifier.
+
+**Action exacte propriétaire/opérateur :** fournir Viewer/read-only au vrai projet/équipe Vercel FestiIce OU l'UUID applicatif/service Coolify FestiIce avec lecture des ressources PostgreSQL, du ledger migrations et des métadonnées de sauvegarde/restauration; confirmer domaine canonique et ref DB/tenant de production. Ensuite vérifier HTTP/SHA/health, comparer schéma/RLS/grants/backup, valider l'identité TAKATAK et effectuer le parcours Stripe LIVE → SMTP → QR/scan → refund/revocation + rollback avec autorisations itemisées.
+
+Aucun achat, courriel, paiement/refund, DNS, secret, migration/restore, déploiement manuel ni activation de flag n'a été effectué. Les protections commerciales restent OFF.
+
+---
+
 # FESTI-ICE — Audit de finalisation FI-01 à FI-30
 Date de vérification : 2026-12-10 (America/Toronto)
 Agent : GPT-6
