@@ -1,3 +1,21 @@
+## Settled continuation — 2026-12-11 12:30 EST
+
+**Exact `main` snapshot before this documentation-only checkpoint:** `44b96f732bc6755066748e571c53ddd84f2c9936`. Branch endpoint: `protected=false`.
+
+- **Application CI PASS:** [FESTI-ICE CI #48837743906](https://github.com/takatakca/festiiceca/actions/runs/48837743906), completed SUCCESS on exact SHA `44b96f732bc6755066748e571c53ddd84f2c9936`; build check SUCCESS.
+- **PostgreSQL guard PASS (fixture scope):** [DB guard #48837743919](https://github.com/takatakca/festiiceca/actions/runs/48837743919), completed SUCCESS on exact SHA `44b96f732bc6755066748e571c53ddd84f2c9936`; checkout-guards SUCCESS. This is not proof of production migrations/RLS/grants/backups.
+- **Vercel GitHub context PASS (integration only):** `Vercel: success`, target [EpkS7q4Tv4t4fGB2tAUHqqoWkpB1](https://vercel.com/takatakcas-projects/festiiceca/EpkS7q4Tv4t4fGB2tAUHqqoWkpB1). Deployment details, independent public HTTP health and served production SHA are still not verified.
+- **PR #5 remains the sole open PR:** open/draft/unmerged, head `272f2bd41c3e8d99eede66bdb0c958da7f3484d5`, base `f094c57c1b6725db3f161480c49ea0b507a4f6ad`, 3 commits / 10 files; latest metadata `mergeable=true / clean`, no submitted reviews. PR application CI [48815085215](https://github.com/takatakca/festiiceca/actions/runs/48815085215), DB guard [48815085241](https://github.com/takatakca/festiiceca/actions/runs/48815085241) and preview Vercel context [7GFN99kp6D6wSX9rgSN7pdAHRY42](https://vercel.com/takatakcas-projects/festiiceca/7GFN99kp6D6wSX9rgSN7pdAHRY42) are SUCCESS. Leave the active author's PR and `WORKLOG.md` untouched; no review, approval, merge, rebase or cherry-pick.
+- Compare PR base to this main snapshot: main is 26 commits ahead, 0 behind; the main-only changes remain exactly four tracking documents (`AGENT_HANDOFF.md`, `FI_FINALIZATION_AUDIT_2026-12-10.md`, `PROJECT_STATUS.md`, `TASK_QUEUE.md`), not application source.
+- **Public production proof remains blocked / inconclusive:** fresh public GET attempts for Vercel root, `/api/health`, `/billets`, `festiice.ca`, `www.festiice.ca` and `festi-ice.ca` health routes returned HTTP 000 / curl exit 6 (`Could not resolve host`). Web verification also cannot open the URLs or this Vercel deployment target. No DNS answer, HTTP response/body, health JSON or served `deploymentSha`. This is a verification-path/DNS limitation, not proof of an outage.
+- **Google Drive:** directory still reports `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`; no Drive tools or actions; no files read, written or synced. This is a GitHub-only update, **not synced to Drive**. No provider-native Vercel/Coolify/Supabase/PostgreSQL read connection is available in this session.
+
+**Exact owner/operator next action:** grant the connected account Viewer/read-only on authoritative Vercel team/project `takatakcas-projects / festiiceca` (project ID `prj_qGUb3ABR8oP4OwPGUce9LF9soMAp`) for production deployments/domains/runtime logs/non-secret metadata; **or** provide the authoritative Coolify FestiICE app/service UUID and PostgreSQL resource ID plus read-only migrations, schema, RLS/policies/grants and backup/restore metadata. Owner must confirm canonical domain (`festiice.ca` vs `festi-ice.ca`, and `www`) and production DB reference/tenant, then supply an independent/owner-observed GET of root, `/api/health`, `/billets` and deployed SHA. After evidence, reconcile production DB/backup/TAKATAK identity and complete separately authorized Stripe LIVE, SMTP, QR issuance/scan, refund/revocation and rollback checks.
+
+No email, purchase, payment/refund, personal-data approval/sharing, DNS/secret change, production migration/restore, manual deployment, PR action or commercial flag activation. Keep checkout, sales, staff, operations, finance, gate and recovery OFF. **Not 100% LIVE-certified or commercially finalized.**
+
+---
+
 ## Read-only continuation — 2026-12-11 (latest verified snapshot)
 
 **Snapshot SHA (parent of this documentation-only checkpoint):** `f8d4dabf8f3e86ddf9e9dcd00e97c08a9906ec05`. GitHub reports `main` branch protection disabled (`protected=false`).
