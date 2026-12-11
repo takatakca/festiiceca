@@ -1,3 +1,21 @@
+## Fresh read-only checkpoint — 2026-12-11 (after 10:56 EST pass)
+
+**Current branch/HEAD before this note:** `main` = `d8adffedee9c79219776c299ff2ef8a647d57656`; GitHub reports branch protection `protected=false`. No non-doc application change was made to main in this continuation.
+
+- Main application CI: [48819827788](https://github.com/takatakca/festiiceca/actions/runs/48819827788) **SUCCESS** on `d8adffed`.
+- Main PostgreSQL guard CI: [48819828027](https://github.com/takatakca/festiiceca/actions/runs/48819828027) **SUCCESS** on `d8adffed`. This is isolated fixture coverage, not production database proof.
+- Main GitHub Vercel commit status: **SUCCESS**, target [Vercel integration](https://vercel.com/takatakcas-projects/festiiceca/CvaF8cweGwta75PAsGWR7Rh7Hwvo). Direct Vercel page access did not succeed; no deployment metadata or served SHA was independently read.
+- Exactly one open PR: [#5 — LIVE verification 2026-12-11](https://github.com/takatakca/festiiceca/pull/5), still **draft/open**, head `272f2bd41c3e8d99eede66bdb0c958da7f3484d5`, base `f094c57c1b6725db3f161480c49ea0b507a4f6ad`, `mergeable=true`, merge state `clean`, no reviews or comments returned. PR app CI [48815085215](https://github.com/takatakca/festiiceca/actions/runs/48815085215) and DB CI [48815085241](https://github.com/takatakca/festiiceca/actions/runs/48815085241) both **SUCCESS**; PR Vercel commit status **SUCCESS** at [preview integration](https://vercel.com/takatakcas-projects/festiiceca/7GFN99kp6D6wSX9rgSN7pdAHRY42). This is PR preview/integration, not proof of production.
+- PR #5 branch is still based on `f094c57c`; main is ahead by three commits, and GitHub compare shows the three commits change only `docs/AGENT_HANDOFF.md`, `docs/PROJECT_STATUS.md`, and `docs/TASK_QUEUE.md`. PR #5 also edits `WORKLOG.md`; leave that file and the active draft branch to its author. No merge/rebase/cherry-pick or review action taken.
+- Public read-only retries: `curl` returned exit 6 / `Could not resolve host` for `festiiceca.vercel.app` root, `/billets`, `/api/health`, plus `festiice.ca`, `www.festiice.ca` and `festi-ice.ca` `/api/health`. Web verifier cannot open those URLs or the Vercel deployment and PR preview pages. An additional DNS-over-HTTPS retry could not connect to the resolver (curl exit 7) because outbound network from this runtime is unavailable. No HTTP status, body, DNS answer or `deploymentSha` obtained. This is a limitation of available verification paths, **not proof of site outage**.
+- Public search for the Festi-Ice hostname returned no indexed result for the target app; search absence is not proof of non-existence or outage. Public Havana Resort results are not proof of the FESTI-ICE app.
+- Google Drive directory rechecked: `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`; no Drive actions exposed. No Drive file read, write or sync occurred. This status is explicitly **not synced to Drive**.
+
+**Owner/operator blocker — exact next action:** (1) grant Viewer/read-only access to the actual Festi-Ice Vercel team/project **or** provide the authoritative Coolify Festi-Ice application/service UUID plus read-only PostgreSQL resource, migration inventory and backup/restore metadata; (2) explicitly confirm the canonical public domain and authoritative production DB reference/tenant; (3) after access, obtain the actual deployed SHA and live `/api/health` response, compare DB migrations/RLS/grants/policies and verified backup, validate TAKATAK product/tenant identity, then complete authorized Stripe LIVE → SMTP → QR issuance/scan → refund/revocation and rollback acceptance. Credentials must stay in protected provider interfaces, never chat.
+
+**Restrictions / current safety state:** no PR merge, branch update, code change on main, secret read/write, DNS change, purchase, payment/refund, email, production restore/migration, manual deployment, or feature flag activation. Keep checkout, staff, operations, finance, gate scanning and recovery OFF. No completion email.
+
+---
 
 
 ## Recheck — 2026-12-11 09:37 EST
