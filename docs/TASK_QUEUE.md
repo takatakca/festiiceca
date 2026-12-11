@@ -1,3 +1,22 @@
+## Continuation checkpoint — 2026-12-11 (after 10:56 EST)
+
+| Gate | Result | Evidence / exact next step |
+|---|---|---|
+| Main + branch protection | PASS / warning | Before this documentation update, main HEAD was `d8adffedee9c79219776c299ff2ef8a647d57656`; GitHub says `protected=false`. Protect only with owner approval; no rules changed. |
+| Main application CI | PASS | [48819827788](https://github.com/takatakca/festiiceca/actions/runs/48819827788) SUCCESS on `d8adffed`. |
+| Main PostgreSQL guard CI | PASS | [48819828027](https://github.com/takatakca/festiiceca/actions/runs/48819828027) SUCCESS on `d8adffed`; fixtures only, no LIVE DB proof. |
+| Main Vercel integration | PASS (limited) | GitHub commit status SUCCESS: [integration](https://vercel.com/takatakcas-projects/festiiceca/CvaF8cweGwta75PAsGWR7Rh7Hwvo). The target cannot be opened independently; no production SHA/health evidence. |
+| PR #5 | ACTIVE DRAFT | [PR #5](https://github.com/takatakca/festiiceca/pull/5) remains open/draft, head `272f2bd41c3e8d99eede66bdb0c958da7f3484d5`, base `f094c57c1b6725db3f161480c49ea0b507a4f6ad`, mergeable/clean, no review/comment. App `48815085215` and DB `48815085241` SUCCESS; Vercel preview status SUCCESS. Keep with its active author. Main is three docs-only commits ahead of its base; no merge/rebase performed. |
+| Public production | BLOCKED | Rechecked root, `/billets`, `/api/health` for the Vercel alias and .ca hostname variants. curl exit 6 DNS unresolved; web verifier can't open app, preview or deployment URL; DoH route cannot connect (exit 7). No status/body/DNS answer/`deploymentSha`; no proof of outage either. Retry after an owner-authorized public path or verified DNS is available. |
+| Google Drive | BLOCKED: `DISABLED_BY_ADMIN` | Current plugin directory says `NOT_AVAILABLE`, `installed=false`; no Drive action exists. Not read or synced. |
+| Backend / DB / providers | BLOCKED: owner access required | Need Coolify application/service UUID, PostgreSQL target and backup/restore metadata; canonical domain + authoritative DB ref; TAKATAK tenant contract; provider setup and E2E approvals. |
+
+**Precise next owner action:** grant Viewer/read-only to the actual FestiIce Vercel project/team OR provide the Coolify FestiIce app/service UUID with read-only PostgreSQL, migration ledger, and backup/restore metadata. Confirm canonical public domain and production DB reference/tenant. Then perform exact served-SHA/health, schema/RLS/grants/backup, identity, Stripe→SMTP→QR/scan→refund and rollback verification.
+
+Keep commercial flags OFF. No PR merge, payment, purchase, email, DNS, secret, DB restore/migration, manual deployment or provider/feature-flag mutation. `WORKLOG.md` is not rewritten while active PR #5 edits it; this current state is captured in project status, handoff, queue and audit notes instead.
+
+---
+
 ## Live checkpoint — 2026-12-11 10:56 EST (independent read-only recheck)
 
 | Gate | Current result | Evidence / next step |
