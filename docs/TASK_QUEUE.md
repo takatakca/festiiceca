@@ -1,3 +1,11 @@
+## Addendum vérifié — 2026-12-10 19:17 EST
+
+- **GitHub/CI**: HEAD avant ce commit documentaire `0770ad30da49a1d09fa0cdb6c433194b1c459350`; app CI `48674077372` SUCCESS; DB guard `48674077339` SUCCESS; statut GitHub Vercel SUCCESS.
+- **Vercel access gap**: l'équipe authentifiée `team_5evutKT6yGLTYxyLNsFfl1eH` ne contient que le projet `takatak`; aucun projet/deployment FestiIce n'est visible par l'API connectée, même en filtrant le SHA. Ne pas interpréter le status GitHub Vercel vert comme une preuve de LIVE inspectable par cette session.
+- **Domain evidence**: `festi-ice.ca` est disponible et non configuré; `festiice.ca` est enregistré avec nameservers IONOS externes et A=`209.42.24.127`; Vercel le marque misconfigured. Aucun DNS modifié, aucun achat/devis.
+- **Supabase evidence**: `anyiaszbjsyrxfgjbwdt` est ACTIVE_HEALTHY mais contient 0 table publique et 0 migration; seule fonction publique détectée: `rls_auto_enable()`, SECURITY DEFINER; Security Advisor signale EXECUTE par anon/authenticated. `xsozkxcnjmyjjaorkxlx` et `cltpzjyzynvbohhfuayt` retournent permission denied.
+- **Action owner exacte**: fournir accès lecture au service LIVE autoritaire (Coolify/app + PostgreSQL + backup metadata) **ou** à l'équipe/projet Vercel réellement détenteur de FestiIce, puis confirmer le domaine canonique et la ref DB de production. Sans cela, SHA servi, sauvegardes et gates fournisseurs ne peuvent pas être certifiés.
+
 ## P0 — Comparer le schéma RÉEL au baseline des migrations FESTI-ICE (aucun DDL LIVE)
 
 Le dépôt contient 15 fichiers SQL. Le baseline attendu : 16 tables initiales + 8 tables de billetterie, toutes avec RLS activé et 42 policies définies; les trois tables opérationnelles/financières plus récentes sont RLS + `service_role` seulement; la fonction `operator_slot_attendance` est `service_role` seulement. Détails dans `docs/AGENT_HANDOFF.md`.
