@@ -1,3 +1,25 @@
+## Read-only continuation — 2026-12-11 12:16 EST (current HEAD rechecked)
+
+**Exact main HEAD:** `28783e550131fb795ff28c0dc4b2470384df0bc6` (parent `9974d566c75a18e31c409b0a762301b84c46d9a8`). GitHub branch endpoint reports `protected=false` / protection disabled.
+
+| Gate | Result | Current evidence / limitation |
+|---|---|---|
+| Main application CI | PASS | [FESTI-ICE CI #48834308415](https://github.com/takatakca/festiiceca/actions/runs/48834308415) completed SUCCESS on exact SHA `28783e550131fb795ff28c0dc4b2470384df0bc6`; `build` check SUCCESS. |
+| Main DB guard | PASS (fixtures only) | [Database guard #48834308503](https://github.com/takatakca/festiiceca/actions/runs/48834308503) completed SUCCESS on exact SHA `28783e550131fb795ff28c0dc4b2470384df0bc6`; `checkout-guards` check SUCCESS. This is not production DB/schema/RLS evidence. |
+| Main Vercel context | PASS (integration only) | GitHub combined status `Vercel: success`, target [ETenLXvWLdCAwGhXtCav586crq9e](https://vercel.com/takatakcas-projects/festiiceca/ETenLXvWLdCAwGhXtCav586crq9e). Target details remain inaccessible to Web verifier; this does not independently prove production HTTP health or served SHA. |
+| PR #5 | OPEN / DRAFT / clean | [PR #5](https://github.com/takatakca/festiiceca/pull/5) remains open/draft/unmerged, head `272f2bd41c3e8d99eede66bdb0c958da7f3484d5`, base `f094c57c1b6725db3f161480c49ea0b507a4f6ad`; `mergeable=true`, `mergeable_state=clean`, no submitted reviews. PR application CI [48815085215](https://github.com/takatakca/festiiceca/actions/runs/48815085215), DB guard [48815085241](https://github.com/takatakca/festiiceca/actions/runs/48815085241) and preview Vercel status [7GFN99kp6D6wSX9rgSN7pdAHRY42](https://vercel.com/takatakcas-projects/festiiceca/7GFN99kp6D6wSX9rgSN7pdAHRY42) are SUCCESS. Leave the active draft and author untouched; no review, approval or merge. |
+| Main vs PR base | DOCS ONLY | Compare `f094c57c1b6725db3f161480c49ea0b507a4f6ad...${parent}`: main is 22 commits ahead, 0 behind; changed paths are exactly the four project notes (`AGENT_HANDOFF`, `FI_FINALIZATION_AUDIT`, `PROJECT_STATUS`, `TASK_QUEUE`). The divergence does not contain application source changes. |
+| Public LIVE | BLOCKED / inconclusive | After the current Vercel status, Web verifier again could not open Vercel root, `/api/health`, `/billets`, `festiice.ca/api/health`, `www.festiice.ca/api/health` or this deployment target. Fresh curl GETs to root/health/billets and both .ca health paths returned HTTP 000 / exit 6, `Could not resolve host`. No DNS answer, HTTP response/body, health JSON or served `deploymentSha`. This is a verifier/resolver access failure, **not proof that the service is down**. |
+| Deployment/provider access | NOT INDEPENDENTLY VERIFIED | The current session has no connected Vercel, Coolify, Supabase or PostgreSQL provider tool. GitHub Vercel status alone is insufficient to certify the deployed instance or production backend. |
+| Google Drive | BLOCKED: `DISABLED_BY_ADMIN` | Plugin directory recheck: Google Drive `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`; no Drive tools/actions. No Drive file read/write/sync occurred. **Not synced to Drive.** |
+| Work log | Not edited | PR #5 actively modifies `WORKLOG.md`; avoid conflicting with its active author. |
+
+**Exact owner/operator blocker and next action:** (1) grant the connected account Viewer/read-only access to the authoritative FESTI-ICE Vercel team/project `takatakcas-projects / festiiceca`, including production deployment metadata, configured domains, runtime logs and non-secret project metadata; **or** provide the authoritative Coolify FESTI-ICE application/service UUID and PostgreSQL resource ID, plus read-only migration ledger, schema, RLS/policies/grants and backup/restore metadata. (2) Explicitly confirm the canonical public domain (`festiice.ca` vs `festi-ice.ca`, and whether `www` is canonical) and the authoritative production DB/project/tenant. (3) Provide a working independent public GET path or owner-observed GET for canonical root, `/api/health` and `/billets`, with the served deployment SHA. Then reconcile production migrations/RLS/grants/backup and TAKATAK master identity/tenant entitlement; only afterward complete separately authorized Stripe LIVE, SMTP, ticket/QR issue and scan, refund/revocation and rollback acceptance.
+
+No PR approval/merge/rebase, purchase, payment/refund, email, personal-data approval/sharing, DNS or secret change, production migration/restore, manual deployment/promotion, or commercial-flag activation. Keep checkout, sales, staff, operations, finance, gate scanning and recovery OFF. **CI and GitHub Vercel context are green; Festi-Ice is not yet certifiable as 100% LIVE or commercially finalized.**
+
+---
+
 ## Read-only continuation — 2026-12-11 12:04 EST
 
 **Snapshot commit (before this documentation-only checkpoint):** `27dcf31dc64e001bf1d40030b1b3dc54058c8df9`. GitHub reports `main.protected=false`.
