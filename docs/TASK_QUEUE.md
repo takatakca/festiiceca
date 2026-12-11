@@ -1,3 +1,14 @@
+## Final CI poll — 2026-12-11 (latest recorded main head before this note)
+
+- Main HEAD before this note: `a6473f6bf741e4303e9c5c37cc6bf7002784d375`.
+- App CI [48824391317](https://github.com/takatakca/festiiceca/actions/runs/48824391317): **SUCCESS**; build, lint, readiness tests, SSR smoke and Vercel output checks all passed.
+- PostgreSQL guard CI [48824391242](https://github.com/takatakca/festiiceca/actions/runs/48824391242): **SUCCESS**; isolated checkout/refund/QR/operations/finance/SMTP-ledger assertions passed.
+- GitHub Vercel commit context on `a6473f6b`: **PENDING — Vercel is deploying** at [integration target](https://vercel.com/takatakcas-projects/festiiceca/FvGrqXpV1imNtMnjJZFip1jfbMX9). Not independent public HTTP/SHA proof.
+- Remaining open PR: [#5](https://github.com/takatakca/festiiceca/pull/5), active draft; its CI is green, but it is not merged or approved. Keep it with its author. Main branch remains unprotected.
+- Public app requests still unresolved from this runtime: DNS resolution failures; no HTTP health response/served SHA. Drive remains disabled by admin and not synced.
+- All owner-only prerequisites and restrictions from the prior checkpoint remain unchanged. Next owner action is unchanged: grant Vercel Viewer/read-only or provide Coolify app/service UUID with read-only PostgreSQL + backup/restore metadata; confirm canonical domain and production DB ref/tenant.
+
+---
 ## Continuation checkpoint — 2026-12-11 (after 10:56 EST)
 
 | Gate | Result | Evidence / exact next step |
