@@ -1,3 +1,31 @@
+## Fresh continuation — 2026-12-11 (GPT-6, read-only LIVE recheck)
+
+At the start of this continuation, `main` was `d8adffedee9c79219776c299ff2ef8a647d57656`. Its app workflow `48819827788` and PostgreSQL guards `48819828027` both subsequently completed **SUCCESS**. GitHub Vercel status also reported **SUCCESS** at [integration target](https://vercel.com/takatakcas-projects/festiiceca/CvaF8cweGwta75PAsGWR7Rh7Hwvo), but no Vercel deployment details or production-served SHA were independently accessible.
+
+Draft [PR #5](https://github.com/takatakca/festiiceca/pull/5) remains open, with app CI `48815085215` SUCCESS, database CI `48815085241` SUCCESS and Vercel status SUCCESS for its preview. It is `mergeable=true` / `clean` but still draft and authored as active LIVE verification. Its base remains `f094c57c`; main has three docs-only commits past that base. Do not merge or edit the PR branch while its author is active. Because PR #5 also edits `WORKLOG.md`, leave WORKLOG untouched in this continuation; the latest checkpoint is written into independent docs.
+
+## Public proof attempts
+
+Read-only Web opens and curl retries were made for:
+- `https://festiiceca.vercel.app/api/health`, root and `/billets`
+- `https://festiice.ca/api/health`, `https://www.festiice.ca/api/health`
+- `https://festi-ice.ca/api/health`
+- the Vercel integration page and PR preview root/`api/health`
+
+Curl returned exit 6, `Could not resolve host`, on app/domain endpoints. The web verifier cannot open them. DNS-over-HTTPS could not be reached from this runtime (curl exit 7 outbound connection failure). No HTTP status, response body, DNS result or `deploymentSha` was obtained. These verifier/network failures do **not** establish a production outage. Search also surfaced no indexed Festi-Ice app result; absence from search is not proof of absence/outage.
+
+## Drive status
+
+Google Drive is still `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`; no Drive actions are exposed. No Drive content was read, changed or synced in this checkpoint. GitHub only.
+
+## Owner/operator action required
+
+Grant Viewer/read-only access to the actual Festi-Ice Vercel project/team **or** provide the authoritative Coolify Festi-Ice app/service UUID and read-only PostgreSQL resource, migration inventory and backup/restore metadata. Confirm the canonical public domain and authoritative production DB reference/tenant. Once supplied, verify deployed SHA and public health, compare LIVE schema/RLS/grants/policies and backups with the repo, validate TAKATAK master identity and tenant entitlement, then run approved Stripe LIVE → SMTP → ticket QR → gate scan → refund/revocation and rollback acceptance.
+
+No purchase, secret, DNS, provider configuration, email, payment, refund, restore, migration, manual deploy or commercial flag change is authorized or performed. All checkout/staff/operations/finance/scanning/recovery flags remain OFF. No completion email.
+
+---
+
 
 
 ## Fresh continuation check — 2026-12-11 09:37 EST
