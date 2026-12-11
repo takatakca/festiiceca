@@ -204,3 +204,38 @@ Canonical public domain is unverified (`festiice.ca` vs `festi-ice.ca`) and brow
 - Earlier commits `cb8fd28e`, `3b9e69ca`, `c385dc0d` had SSR handler registration/brace mistakes. Fixed correctly by `2499eba5`: PATCH is nested under `server.handlers` and both scopes close. Do not reinstate any failed route structure.
 - No source deployment to Vercel can be confirmed for `2499eba5`. The last listed READY remains `dpl_BtNDZxtMSu3HTvNdtV4Maj87wqpD` at older Git SHA `9e74fa87`; manual Vercel team deploy authorization previously returned HTTP 403. No official domain attached or public response verified.
 - Default-disabled config must remain: `FESTIICE_FINANCE_REVIEW_WRITES_ENABLED=false` (or absent), `FESTIICE_CHECKOUT_ENABLED=false`. No Supabase application migrations have been applied to a verified live environment, and no real financial transaction was tested.
+
+
+---
+
+## Recheck LIVE / reprise — 2026-12-11 10:54 EST (GPT-6)
+
+### État GitHub au moment du contrôle
+- Dépôt public : `takatakca/festiiceca`; branche par défaut `main`.
+- HEAD de `refs/heads/main` confirmé par l'API GitHub : `f094c57c1b6725db3f161480c49ea0b507a4f6ad` (commit documentaire « docs: refresh FestiIce LIVE verification and owner blockers », 2026-12-11 14:40:11 UTC).
+- CI sur ce HEAD, événement `push` : application `48804854962` SUCCESS; garde PostgreSQL `48804854977` SUCCESS. Les jobs `build` et `checkout-guards` ainsi que leurs étapes ont terminé sans échec. Les tests PostgreSQL sont exécutés sur des fixtures isolées; ils ne prouvent pas l'état de la base LIVE.
+- Statut combiné GitHub de ce HEAD : contexte `Vercel` SUCCESS, cible `https://vercel.com/takatakcas-projects/festiiceca/4pLjUmoqNTzNBmYwCSYYioXP5ALj`. C'est un statut d'intégration; l'API/URL de déploiement et le SHA actuellement servi en production n'ont pas pu être inspectés indépendamment ici.
+- PR #4 est MERGED. Une seule PR ouverte a été retrouvée : **PR #5**, brouillon, non fusionnée, branche `claude/hopeful-hopper-m9ztac`, HEAD `272f2bd41c3e8d99eede66bdb0c958da7f3484d5`, base `main` au SHA `f094c57c1b6725db3f161480c49ea0b507a4f6ad`. Son périmètre exact : `WORKLOG.md`, `bun.lock`, `package-lock.json`, `package.json`, `public/favicon.ico`, `src/lib/security-headers.ts`, `src/routes/billets.tsx`, `src/routes/index.tsx`, `src/server.ts`, `tests/security-headers.test.ts`.
+- CI PR #5 : application `48815085215` SUCCESS; garde PostgreSQL `48815085241` SUCCESS. Son contexte Vercel est SUCCESS; le commentaire Vercel de la PR annonce le preview `https://festiiceca-git-claude-hopeful-hopper-m9ztac-takatakcas-projects.vercel.app` READY. Il s'agit du **preview de PR**, pas d'une preuve que cette version est la production.
+- PR #5 touche `WORKLOG.md`; je n'ai pas modifié ce fichier ni sa branche pour ne pas entrer en conflit avec le travail concurrent. Les notes de ce checkpoint sont ajoutées uniquement aux fichiers hors du diff de PR #5.
+
+### Vérification publique LIVE — lecture seule
+- GET via `curl` vers `https://festiiceca.vercel.app/api/health`, la racine `https://festiiceca.vercel.app/`, `/billets`, `https://festi-ice.ca/api/health` et `https://festiice.ca/api/health` : échec local `curl: (6) Could not resolve host`.
+- Le vérificateur Web n'a pas pu ouvrir ces mêmes URLs; il n'a pas fourni de code HTTP, de corps de santé ni de SHA.
+- Conclusion correcte : **preuve publique indépendante toujours BLOQUÉE**. Ces échecs DNS/verificateur ne démontrent pas que le site est en panne et ne permettent pas de certifier la disponibilité publique ou le SHA servi.
+- La page publique de statut Vercel indique les services Vercel opérationnels; cela n'est pas une preuve de fonctionnement du projet FESTI-ICE.
+
+### Google Drive
+- Nouvelle recherche du répertoire des connecteurs : Google Drive `status=DISABLED_BY_ADMIN`, `installation_policy=NOT_AVAILABLE`, `installed=false`.
+- Aucun outil Google Drive n'est exposé. Aucun fichier/note Drive n'a été lu, modifié ou synchronisé. GitHub demeure l'unique source de notes mise à jour pour ce checkpoint.
+
+### Blocages propriétaire/opérateur — action exacte requise
+1. **Accès Vercel (si Vercel est bien l'hébergement autoritaire)** : accorder au compte connecté un rôle Viewer/read-only sur l'équipe `takatakcas-projects` et le projet `festiiceca` (project ID déjà référencé dans les commentaires d'intégration : `prj_qGUb3ABR8oP4OwPGUce9LF9soMAp`), incluant la lecture des déploiements, domaines, journaux et métadonnées d'environnement. Ne pas partager les valeurs des secrets.
+2. **Alternative Coolify** : fournir l'UUID de l'application/service FESTI-ICE faisant autorité, l'identifiant de la ressource PostgreSQL correspondante, et un accès lecture seule aux versions de migration, tables/RLS/grants et métadonnées des sauvegardes. Ne pas envoyer de mot de passe ni de secret dans GitHub.
+3. **Décisions de référence** : confirmer par écrit le domaine canonique (`festi-ice.ca` ou `festiice.ca`) et la référence du backend PostgreSQL de production. Les références Supabase historiques `xsozkxcnjmyjjaorkxlx`, `anyiaszbjsyrxfgjbwdt` et `cltpzjyzynvbohhfuayt` ne doivent pas être assimilées entre elles sans arbitrage owner.
+4. **Après accès** : vérifier le déploiement production READY et son SHA; appeler `/api/health` en réseau public et comparer le `deploymentSha` à `main`; inspecter sans écriture le ledger de migrations, RLS, policies, grants, fonctions sensibles et sauvegardes; puis exécuter les essais intégrés approuvés (TAKATAK tenant/identité, Stripe, SMTP, émission et remise de billet, QR/scan, refund/révocation, rollback). Chaque action externe ou financière demeure soumise à l'autorisation itemisée du propriétaire.
+
+### Garde-fous / état final de cette reprise
+- Aucun achat, paiement, remboursement, envoi SMTP, email, changement DNS, restauration, migration LIVE, changement de secret ou de feature flag, déploiement manuel, merge ou modification de fournisseur n'a été effectué. Aucun email ne doit être envoyé.
+- Checkout, ventes, personnel, opérations, finance, scan et récupération restent fermés/OFF jusqu'à validation backend, identité/tenant, fournisseurs et approbations.
+- **Résultat : CI GitHub PASS; preview PR #5 READY selon le commentaire Vercel; production LIVE non indépendamment vérifiée; produit commercial non finalisé. Le projet n'est donc PAS à 100 %.**
