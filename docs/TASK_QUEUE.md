@@ -1,3 +1,24 @@
+## Live checkpoint — 2026-12-11 10:56 EST (independent read-only recheck)
+
+| Gate | Current result | Evidence / next step |
+|---|---|---|
+| Main | PASS at check time | Current `main` HEAD `b9ed179974880f9e853fbd1016888f89bbeddba6`; branch protection API reports `protected=false`. Latest two main commits are documentation-only rechecks. |
+| Main application CI | PASS | [Run 48819404238](https://github.com/takatakca/festiiceca/actions/runs/48819404238) SUCCESS on HEAD `b9ed1799`. |
+| Main PostgreSQL guards | PASS | [Run 48819404290](https://github.com/takatakca/festiiceca/actions/runs/48819404290) SUCCESS on HEAD `b9ed1799`; isolated fixtures, not proof of a LIVE DB. |
+| Main Vercel integration | SUCCESS (limited) | GitHub commit status target [Vercel integration](https://vercel.com/takatakcas-projects/festiiceca/HtRsEkvLWRxPwKgN3b8aGoWw92kM). Deployment page inaccessible to independent verifier; no served SHA/public HTTP proved. |
+| PR state | BLOCKED / active work | Draft [PR #5](https://github.com/takatakca/festiiceca/pull/5), head `272f2bd41c3e8d99eede66bdb0c958da7f3484d5`, base `f094c57c1b6725db3f161480c49ea0b507a4f6ad`, remains open and unmerged. App CI [48815085215](https://github.com/takatakca/festiiceca/actions/runs/48815085215) SUCCESS; DB CI [48815085241](https://github.com/takatakca/festiiceca/actions/runs/48815085241) SUCCESS; its Vercel check also SUCCESS. It contains dependency/security-header/accessibility changes. Leave it with its active author; do not merge, rewrite, or duplicate it here. |
+| Public LIVE proof | BLOCKED | Web GET/open attempts for `https://festiiceca.vercel.app/api/health`, root, `/billets`, `https://festiice.ca/api/health`, `https://www.festiice.ca/api/health`, `https://festi-ice.ca/api/health` all report inaccessible/internal error. Vercel target pages are also inaccessible; DNS-over-HTTPS resolver pages unavailable to this verifier. No HTTP status/body/`deploymentSha` was returned. These verifier failures do not establish an outage. |
+| Google Drive | BLOCKED: `DISABLED_BY_ADMIN` | Plugin directory confirms `NOT_AVAILABLE`, `installed=false`; no Drive actions exposed. No Drive document was read, modified or synchronized. |
+| LIVE infrastructure and vendors | BLOCKED / owner-only | No authorized Coolify or Vercel inspection tools in this session; PostgreSQL service/backup, production DB ref, central TAKATAK tenant, SMTP, Stripe LIVE and actual ticket E2E still unverified. |
+
+**Exact owner/operator action:** provide Viewer/read-only access to the actual FestiIce Vercel project/team **or** provide the authoritative Coolify FestiIce application/service UUID plus read-only PostgreSQL resource and backup/restore metadata access. Also confirm the canonical public domain and authoritative production DB reference. Do not send credentials in chat.
+
+**Next action after access is granted:** independently read the actual production deployment and served SHA; obtain public `/api/health` JSON and root/`/billets` HTTP responses; inspect the production DB migration ledger, exposed tables, RLS/grants/policies and backup/restore evidence; verify the TAKATAK product/tenant authorization; then run provider and rollback acceptance only with the required item-specific owner approvals.
+
+**Safety state:** keep checkout, staff, operations, finance, gate scan and recovery flags OFF. No purchase, payment, refund, DNS change, secret change, migration, restore, manual deploy, or external email was made. This checkpoint deliberately does not modify `WORKLOG.md` while active PR #5 also edits that file; reconcile the log after PR #5 is closed/merged.
+
+---
+
 
 
 ## Live verification recheck — 2026-12-11 09:37 EST
