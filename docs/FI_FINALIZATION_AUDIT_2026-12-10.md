@@ -1,3 +1,18 @@
+## Final metadata correction — 2026-12-11 12:17 EST
+
+This correction supersedes the immediately preceding checkpoint only where metadata has since changed.
+
+- Snapshot `main` before this docs-only note: `c4d8e72a46c8d8dcf6591d0081280b0053c5de60`; branch endpoint still reports `protected=false`.
+- This exact SHA's app CI [48834595192](https://github.com/takatakca/festiiceca/actions/runs/48834595192) and database guards [48834595041](https://github.com/takatakca/festiiceca/actions/runs/48834595041) both completed **SUCCESS**; GitHub Vercel context also completed **SUCCESS** at [CBAsZUMiaBfEUPGLKE9WKu94spAz](https://vercel.com/takatakcas-projects/festiiceca/CBAsZUMiaBfEUPGLKE9WKu94spAz).
+- **Latest PR #5 metadata poll:** still `open` / `draft`, head `272f2bd41c3e8d99eede66bdb0c958da7f3484d5`, base `f094c57c1b6725db3f161480c49ea0b507a4f6ad`; `mergeable=null`, `mergeable_state=unknown`. A previous poll had returned `true/clean`, but the later API result is indeterminate; do not claim mergeability and do not merge or modify this active PR. PR app CI [48815085215](https://github.com/takatakca/festiiceca/actions/runs/48815085215) and DB guard [48815085241](https://github.com/takatakca/festiiceca/actions/runs/48815085241) remain SUCCESS; PR preview Vercel context remains SUCCESS. No submitted review found.
+- GitHub compare from PR base `f094c57c1b6725db3f161480c49ea0b507a4f6ad` to this main SHA: `ahead_by=23`, `behind_by=0`; changed paths are still only `docs/AGENT_HANDOFF.md`, `docs/FI_FINALIZATION_AUDIT_2026-12-10.md`, `docs/PROJECT_STATUS.md`, `docs/TASK_QUEUE.md`.
+- Public GET attempts immediately before this correction still returned curl HTTP 000 / exit 6 `Could not resolve host` for Vercel root, `/api/health`, `/billets`, and both .ca health hosts. Web verifier also could not open those URLs or the deployment target. No HTTP health body or served SHA; this is not proof of outage.
+- Google Drive remains `DISABLED_BY_ADMIN` / `NOT_AVAILABLE` / `installed=false`; no Drive actions and no read/write/sync. No Vercel/Coolify/Supabase/PostgreSQL provider-native project tool is connected in this session.
+- Exact owner next action remains: grant Viewer/read-only on the authoritative FestiIce Vercel project/team (deployment/domain/runtime-log metadata) **or** provide the authoritative Coolify app/service UUID and PostgreSQL resource ID with migration/RLS/grants/backup metadata; confirm canonical public domain and production DB ref/tenant; provide a working independent public GET path (root, `/api/health`, `/billets`) and deployed SHA. Then reconcile production DB/backup/identity and perform only separately authorized provider/ticket/QR/scan/refund/rollback acceptance.
+- No email, purchase, payment/refund, personal-data approval/sharing, DNS/secret, restore/migration, manual deployment, PR review/approval/merge or feature flag change. Keep all commercial flags OFF. **Still not 100% LIVE-certified.** This checkpoint is GitHub-only and not synced to Drive.
+
+---
+
 ## Read-only continuation — 2026-12-11 12:16 EST (current HEAD rechecked)
 
 **Exact main HEAD:** `28783e550131fb795ff28c0dc4b2470384df0bc6` (parent `9974d566c75a18e31c409b0a762301b84c46d9a8`). GitHub branch endpoint reports `protected=false` / protection disabled.
