@@ -1,4 +1,4 @@
-## Fresh continuation — 2026-12-11 2026-12-11, 18:03 EST (main CI/Vercel green; PR #5 dirty; production proof and Drive blocked)
+## Fresh continuation — 2026-12-11 18:03 EST (main CI/Vercel green; PR #5 dirty; production proof and Drive blocked)
 
 - **Scope and repo instructions:** re-read `AGENTS.md`, the top 40 lines of `WORKLOG.md`, and the open-PR list. `AGENTS.md` says to avoid redoing active work. PR #5 is still the active LIVE-audit workstream and modifies `WORKLOG.md`; the main/PR comparison also shows `WORKLOG.md` changed on both sides. I therefore did not edit `WORKLOG.md`, touch the PR branch, or rewrite any history; this checkpoint is recorded in the four docs below instead.
 - **Exact main snapshot:** `main` was re-read immediately before this notes update at `bafa4198c5f84e0b3a68570819374eed9b0bcd6f`, tree `771d5d1fb0608ac85ed77a4065795b9ebb5c73f0`. GitHub's branch object reports `protected=false` / `protection.enabled=false`. The branch-protection endpoint separately returned 403 `Resource not accessible by integration`, so settings cannot be changed or fully enumerated from this connection.
