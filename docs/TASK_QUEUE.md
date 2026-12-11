@@ -209,3 +209,15 @@ Continue from the earliest executable task. Document blockages, no speculative s
 - [x] Verify admin audit, reasons, role restrictions, replay, no money movement with PostgreSQL 17: `38961413271` success at `2499eba5`.
 - [ ] Re-establish authorized Vercel deployment of exact current main SHA; last listed READY is `9e74fa87` (old).
 - [ ] Resolve approved Supabase and TAKATAK central tenant entitlement, domain, Stripe/Resend and real QR lifecycle. Leave admin finance writes and sales disabled until validated.
+
+
+## Recheck — 2026-12-10 19:51 EST
+
+- Current `main` HEAD: `59bdda398475c7dd59e532ee2c997b81f4c50308` (documentation-only update). Open PR list remains empty.
+- On preceding HEAD `0770ad30da49a1d09fa0cdb6c433194b1c459350`, application CI `48674077372` and database guard `48674077339` both completed SUCCESS; GitHub Vercel integration status was SUCCESS. This integration status does not prove the actual production URL is publicly reachable or identify the served SHA.
+- On current HEAD `59bdda398475c7dd59e532ee2c997b81f4c50308`, database guard `48685341757` is SUCCESS; application CI `48685341797` remained IN_PROGRESS at last poll; Vercel integration status remained PENDING.
+- Fresh public checks of `https://festiiceca.vercel.app/api/health`, `/`, `/billets`, and `/api/health` on `festi-ice.ca` and `festiice.ca` remain inaccessible to the web verifier; `curl` fails DNS resolution. This is a verification-path limitation, not proof of outage.
+- Owner-access checkpoint from the 19:17 review remains decisive: connected Vercel team exposes only project `takatak`, not FestiIce; the connected Supabase project `anyiaszbjsyrxfgjbwdt` is ACTIVE_HEALTHY but empty (0 public tables, 0 migrations) and has a public `SECURITY DEFINER` helper with EXECUTE warning for `anon`/`authenticated`; `xso...` and `cltp...` return permission denied. Do not treat any of these as the authoritative production backend without owner confirmation.
+- Google Drive remains `DISABLED_BY_ADMIN` / unavailable; this recheck found no Drive connector tools, so no Drive note was read or changed. GitHub remains the updated handoff source.
+- No production mutation, restore, payment, purchase, DNS change, migration, secret change, feature flag change, or external email. Keep checkout/staff/operations/finance/scanning/recovery OFF. **Not 100% LIVE; no `TERMINÉ` email.**
+- Exact next action: owner grants read-only access to the actual FestiIce deployment/Coolify service, PostgreSQL and backup metadata (or the real Vercel team/project if Vercel is authoritative), and confirms canonical domain/backend ref. Then verify deployment SHA and public health, compare live migrations/RLS/tenant policy, and only then prepare provider E2E with item-specific approval.
