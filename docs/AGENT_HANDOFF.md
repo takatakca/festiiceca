@@ -1,3 +1,11 @@
+
+
+## Fresh continuation check — 2026-12-11 09:37 EST
+
+- Starting `main` HEAD checked: `ec51690b8c711553b20b602a102f525e24dc7030`; no open PRs. Application CI `48727597987` **SUCCESS**, PostgreSQL guards `48727597899` **SUCCESS**. GitHub Vercel status reached **SUCCESS** for this SHA at [the Vercel integration deployment](https://vercel.com/takatakcas-projects/festiiceca/9Cy7E3Jtf4TwJQYWF31njyymAP4X). This GitHub status does not include the public HTTP response or independently establish the production SHA served.
+- Retried GET requests for `https://festiiceca.vercel.app/api/health`, `https://festiiceca.vercel.app/`, and `https://festiiceca.vercel.app/billets`: each `curl` returned exit 6, `Could not resolve host: festiiceca.vercel.app`; web verifier reports URLs inaccessible. Health URLs on `festiice.ca` and `www.festiice.ca` also inaccessible to the verifier. This is an unresolved DNS/verifier path, not proof of a site outage. No HTTP status, health body or served SHA was obtained.
+- Google Drive plugin directory rechecked: `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`; no Google Drive actions are exposed. No Drive note was read or modified. This current finding supersedes the earlier transient worklog phrase suggesting the canonical handoff was accessible again.
+- **Owner blocker / exact next action:** provide Viewer/read-only access to the actual FestiIce Vercel team/project, or provide the authoritative Coolify FestiIce application/service UUID and read-only PostgreSQL resource plus backup metadata; explicitly confirm canonical domain and production DB reference. Then verify public health/deployed SHA, schema/migration/RLS and backup state, and complete authorized identity/provider E2E/rollback. No DNS changes, purchase, payment, restore, database migration, secret or flag changes are authorized or performed. Keep checkout, staff, operations, finance, scanning and recovery OFF. No email sent.
 ## Addendum — inventaire du schéma SQL attendu par le dépôt (lecture seule, 2026-12-10 18:45 EST)
 
 L'arbre GitHub contient **15 fichiers SQL de migration**. Lecture statique des fichiers (aucune connexion à une base et aucune migration exécutée) :

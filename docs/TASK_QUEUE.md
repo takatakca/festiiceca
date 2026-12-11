@@ -1,3 +1,18 @@
+
+
+## Live verification recheck — 2026-12-11 09:37 EST
+
+| Gate | Result | Evidence / next action |
+|---|---|---|
+| Main / PRs | PASS at check time | Starting `main` SHA `ec51690b8c711553b20b602a102f525e24dc7030`; no open PRs. This note adds documentation only. |
+| App CI | PASS | Run `48727597987` SUCCESS on the starting HEAD. |
+| PostgreSQL CI | PASS | Run `48727597899` SUCCESS on the starting HEAD. Tests are isolated CI fixtures, not proof of a production DB. |
+| Vercel integration | PASS (limited) | GitHub status SUCCESS: [integration deployment](https://vercel.com/takatakcas-projects/festiiceca/9Cy7E3Jtf4TwJQYWF31njyymAP4X). Not public HTTP proof and not proof of the SHA actually served. |
+| Public app proof | BLOCKED | `/api/health`, `/`, `/billets` at `festiiceca.vercel.app`: curl exit 6 DNS resolution failure; verifier inaccessible. `.ca` health URLs inaccessible. Retry once an authorized public network path / correct DNS is available; obtain HTTP status, health JSON and exact `deploymentSha`. Do not label as outage based on resolver error. |
+| Google Drive handoff | BLOCKED | Live plugin directory says `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`; no Drive actions exposed. No Drive read/write/sync occurred. Earlier note claiming temporary access is not current verification. |
+| LIVE owner access | BLOCKED / owner-only | See exact action below. |
+
+**Exact owner action:** grant Viewer/read-only access to the actual FestiIce Vercel project/team OR provide the authoritative Coolify FestiIce app/service UUID plus read-only PostgreSQL resource and backup metadata access; confirm the canonical domain and production DB ref. Then verify production SHA/health, compare live migrations/RLS/backup against repo, and complete authorized TAKATAK identity + Stripe/SMTP/ticket QR/scan/refund/rollback acceptance. Keep all commercial flags OFF. No purchase, payment, DNS mutation, restore, DB migration, secret/flag change, or email.
 ## Addendum vérifié — 2026-12-10 19:17 EST
 
 - **GitHub/CI**: HEAD avant ce commit documentaire `0770ad30da49a1d09fa0cdb6c433194b1c459350`; app CI `48674077372` SUCCESS; DB guard `48674077339` SUCCESS; statut GitHub Vercel SUCCESS.

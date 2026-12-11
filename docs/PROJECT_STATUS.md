@@ -1,3 +1,14 @@
+
+
+## Recheck — 2026-12-11 09:37 EST
+
+**Starting HEAD:** `ec51690b8c711553b20b602a102f525e24dc7030` (before this documentation-only note). No open PRs. Application CI `48727597987` **SUCCESS**; PostgreSQL guards `48727597899` **SUCCESS**; GitHub Vercel integration status **SUCCESS** ([deployment](https://vercel.com/takatakcas-projects/festiiceca/9Cy7E3Jtf4TwJQYWF31njyymAP4X)). The integration status is not an independent public HTTP or served-SHA proof.
+
+Public GET retry: `/api/health`, `/`, and `/billets` on `https://festiiceca.vercel.app` failed with curl exit 6 (`Could not resolve host`); the web verifier also cannot access them. `.ca` health endpoints are likewise inaccessible to the verifier. This does not prove outage; public health body and production SHA remain unverified.
+
+Google Drive current status is `DISABLED_BY_ADMIN` / `NOT_AVAILABLE` / not installed; no Drive actions are exposed. No Drive note has been read or synced. No purchase, payment, DNS, DB restore/migration, secret, commercial flag, or email was changed.
+
+**Blocked — exact owner action:** grant Viewer/read-only access to the actual FestiIce Vercel project/team OR supply the authoritative Coolify app/service UUID and PostgreSQL resource + backup metadata access, and confirm canonical domain + production DB ref. Then run exact-SHA/public-health verification, DB migration/RLS/backup comparison and approved provider E2E/rollback. Leave commercial flags OFF.
 ## Addendum — inventaire du schéma SQL attendu par le dépôt (lecture seule, 2026-12-10 18:45 EST)
 
 L'arbre GitHub contient **15 fichiers SQL de migration**. Lecture statique des fichiers (aucune connexion à une base et aucune migration exécutée) :
