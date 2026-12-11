@@ -319,7 +319,7 @@ function OneWorld() {
                 className={`rounded-2xl border p-6 transition-all duration-500 ${
                   i === active
                     ? "border-transparent bg-card/80 shadow-[var(--glow-soft)]"
-                    : "border-border/40 bg-card/20 opacity-60"
+                    : "border-border/40 bg-card/20 opacity-80"
                 }`}
                 style={i === active ? { borderColor: s.accent } : undefined}
               >
