@@ -1,3 +1,19 @@
+## Latest settled checkpoint — 2026-12-11 (read-only)
+
+- `main` HEAD immediately before this note: `a644071ae8368644e54ec90223a8595f46844ae8`; GitHub reports branch protection `protected=false`.
+- App CI [48824625726](https://github.com/takatakca/festiiceca/actions/runs/48824625726) **SUCCESS** and PostgreSQL guards [48824625829](https://github.com/takatakca/festiiceca/actions/runs/48824625829) **SUCCESS** on that exact SHA.
+- GitHub Vercel context on that SHA: **SUCCESS**, target [integration deployment](https://vercel.com/takatakcas-projects/festiiceca/CXzDhVrM8ASCsQPJGoZkidbSKNss). This is still only a GitHub integration status; the target page and public app could not be fetched independently.
+- Repeated GETs after that status: `festiiceca.vercel.app` root, `/billets`, `/api/health`; `festiice.ca`, `www.festiice.ca` and `festi-ice.ca` health paths. All returned curl `HTTP 000`, exit 6, host unresolved. Web verifier also reports URLs inaccessible. No response body, HTTP status or served `deploymentSha`. Resolver/runtime failure does not prove outage.
+- PR #5 remains the sole open PR, draft and unmerged; head `272f2bd41c3e8d99eede66bdb0c958da7f3484d5`, base `f094c57c1b6725db3f161480c49ea0b507a4f6ad`, mergeable clean; its app/DB CI and PR Vercel status are green. Leave active branch to its author.
+- Google Drive is `DISABLED_BY_ADMIN` / `NOT_AVAILABLE` / `installed=false`. No Drive action is available; explicitly **not read, not written, not synced**.
+- `WORKLOG.md` remains untouched during this pass because active PR #5 edits that same path. The current notes are in Project Status, Task Queue, Agent Handoff and FI audit.
+
+**Exact owner action still required:** grant Viewer/read-only access to the actual FestiIce Vercel project/team OR give the authoritative Coolify FestiIce app/service UUID with read-only PostgreSQL resource, migration ledger and backup/restore metadata. Explicitly confirm the canonical public domain and production DB ref/tenant. After access: independently verify deployed SHA and `/api/health`; compare DB migration/RLS/grants/policies and backup; validate TAKATAK master identity/tenant; then complete the approved Stripe LIVE → SMTP → ticket QR/scan → refund/revocation plus rollback acceptance.
+
+No purchase, payment, refund, email, DNS edit, secret access/change, restore, LIVE migration, manual deploy or feature flag change. Checkout, staff, operations, finance, gate and recovery remain OFF.
+
+---
+
 ## Final CI poll — 2026-12-11 (latest recorded main head before this note)
 
 - Main HEAD before this note: `a6473f6bf741e4303e9c5c37cc6bf7002784d375`.
