@@ -47,6 +47,9 @@ jobs:
       - name: Enforce public asset budgets
         run: npm run qa:budgets
 
+      - name: Install pinned browser quality tools
+        run: npm install --no-save --package-lock=false playwright@1.66.0 @axe-core/playwright@4.14.1
+
       - name: Install Chromium for accessibility gates
         run: npx playwright install --with-deps chromium
 
