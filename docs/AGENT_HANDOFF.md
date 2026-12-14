@@ -1,3 +1,36 @@
+## Reprise FestiIce — 2026-12-14 (cycle 3/3: LIVE + external access)
+
+### Current verified repository baseline
+- This continuation followed three independent verification/action/read-back cycles and stayed strictly in `takatakca/festiiceca`.
+- Latest main before this handoff update: `8919e3b0657fcd089e8b3943f516f7e1d171a5f5`; parent `b89c931316ebacd24370e2fd4c41a092dfb13a24`. Both commits were documentation-only.
+- Cycle-1 docs commit `b89c931...`: application CI [49243276740](https://github.com/takatakca/festiiceca/actions/runs/49243276740) and PostgreSQL guard [49243276666](https://github.com/takatakca/festiiceca/actions/runs/49243276666) both completed SUCCESS; Vercel commit status later completed SUCCESS.
+- Cycle-2 docs commit `8919e3b...`: application CI [49243336640](https://github.com/takatakca/festiiceca/actions/runs/49243336640) and PostgreSQL guard [49243336621](https://github.com/takatakca/festiiceca/actions/runs/49243336621) both completed SUCCESS; Vercel commit status later completed SUCCESS.
+- Parent code/config snapshot `2f34c99d72036008fe1e8210c6e45f626d3aa75d`: application CI #186 [49231366563](https://github.com/takatakca/festiiceca/actions/runs/49231366563) and PostgreSQL #152 [49231366538](https://github.com/takatakca/festiiceca/actions/runs/49231366538) completed SUCCESS. PostgreSQL workflow uses isolated PostgreSQL 17 fixtures; it does not inspect the actual production database or backup.
+- Latest GitHub Vercel status on `8919e3b...` is SUCCESS, target [2TUVvR5hS8oiyMu6pVEuApwu87wK](https://vercel.com/takatakcas-projects/festiiceca/2TUVvR5hS8oiyMu6pVEuApwu87wK). This is commit-linked integration feedback only; no provider-native production metadata, aliases, TLS result, runtime logs or served SHA was obtained.
+- Main branch settings remain `protected=false`, `protection.enabled=false`, with required checks off/empty. Owner/admin action is necessary.
+
+### PRs preserved
+- PR #5 remains open/draft/unmerged, head `272f2bd41c3e8d99eede66bdb0c958da7f3484d5`, base `f094c57c1b6725db3f161480c49ea0b507a4f6ad`, GitHub `mergeable=false`; no review is submitted. It is the active author LIVE/code-audit stream. Do not touch its branch, rebase, approve, merge or modify shared `WORKLOG.md`.
+- PR #6 remains open/draft/unmerged, head `8abc0344769c721caa349ad54e327f3405a0b519`, base `1c2ffbcfb37941611f05df4470deae6b8c0a06fb`, `mergeable=true`, no PR reviews. App #185 and DB #151 are green; Vercel bot reports its preview Ready. Its preview `/api/health` could not be opened by the public verifier. The SMTP template discrepancy is recorded in `docs/TASK_QUEUE.md`; the PR author's correction is still required.
+
+### LIVE / provider verification — current result UNKNOWN, not outage proof
+- Read-only web verifier could not access these exact URLs: `https://festiiceca.vercel.app/`, `https://festiiceca.vercel.app/api/health`, `https://festiiceca.vercel.app/billets`, `https://festiice.ca/api/health`, `https://festi-ice.ca/api/health`, and the PR #6 preview `https://festiiceca-git-phase2-festiice-imple-7d7c22-takatakcas-projects.vercel.app/api/health`. Each returned the verifier's “URL is not accessible via this tool” / internal error; this does not prove the website is down and produced no HTTP body, TLS evidence or served SHA.
+- Vercel project/deployment pages linked by GitHub statuses were also inaccessible from the public verifier. This session exposes GitHub commit-status reads, but no Vercel, Coolify or Supabase provider action/tool to inspect native deployment metadata, PostgreSQL resources, aliases or backup/restore inventory.
+- Public `/api/health` code is deliberately minimal: it returns `ok`, `service=festiice`, and injected `VERCEL_GIT_COMMIT_SHA` / `APP_GIT_SHA`. Even a 200 would not prove DB, Stripe, SMTP, TAKATAK identity or ticket/QR fulfilment.
+- Prior no-new-auth provider audit recorded in PR #5 comments is unchanged: connected Vercel view exposed only project `takatak`; FESTIICE project search returned zero; historical FESTIICE project ID `prj_qGUb3ABR8oP4OwPGUce9LF9soMAp` returned 404, deployment listing 403, alias lookup 404/zero aliases and team domain inventory zero. No Coolify application/service UUID, PostgreSQL resource ID, migration ledger or backup metadata has been supplied. These are access-scope findings, not proof of outage or data loss.
+- Canonical domain remains unresolved (`festiice.ca` vs `festi-ice.ca`, including `www` alias). Authoritative hosting/provider, production database and FestiIce tenant/Auth contract remain unconfirmed.
+- **Google Drive exact block:** `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`; no Google Drive connector actions are exposed in this session. No Drive read/write/sync occurred and no admin restriction was bypassed or retried.
+
+### Exact owner/operator next action
+1. Confirm the canonical hostname and `www` alias, authoritative hosting project, production database reference and FestiIce tenant.
+2. Grant Viewer/read-only access to Vercel team `takatakcas-projects`, project `festiiceca` (project ID `prj_qGUb3ABR8oP4OwPGUce9LF9soMAp`) including deployment records, domains/aliases, runtime logs and non-secret project metadata; **or** provide the real Coolify FestiIce app/service UUID and PostgreSQL resource ID with read-only migrations, schema, RLS/policies/grants and backup/restore metadata.
+3. From a working independent network, provide GET/TLS/headers/body for the confirmed canonical `/`, `/api/health` and `/billets`, plus the actual served commit SHA; match it to a provider-native production deployment.
+4. Supply the non-secret TAKATAK issuer/audience/JWKS and active tenant-membership contract; prove the FestiIce tenant boundary before staff, finance or gate scanning is enabled.
+5. PR #6 author: correct the SMTP variable names/flags in sample configuration against `src/lib/smtp-delivery-policy.ts`; keep secrets as placeholders and all flags OFF. PR #5 author: reconcile branch/lockfiles and verify CSP/QR preview; preserve published history.
+6. GitHub owner/admin: enable required PR/review and CI/deployment branch protections. Workspace admin: restore Google Drive connector availability before Drive synchronization.
+
+No purchase, payment, order, refund, email, deployment promotion, DNS or secret change, production DB read/write/migration/restore, feature-flag activation, PR review/approval/merge, or personal-data transfer occurred. `WORKLOG.md` remains intentionally untouched because the current handoff/active PR #5 protects that shared workstream; this continuation updated the other three operational notes only. Current disposition: CI/documentation checks pass on inspected commits; production LIVE, DB/backup/tenant/provider acceptance and Drive synchronization remain blocked. Do not mark 100% LIVE.
+
 ## Reprise FestiIce — 2026-12-14 01:55 EST
 
 ## Continuation vérifiée — 2026-12-14 01:55 EST (FestiIce uniquement; accès production non modifié)
