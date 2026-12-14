@@ -162,3 +162,18 @@ A Library search for FestiIce/Festi Ice returned no matching file in the searche
 No email was sent or drafted; no purchase, payment, refund, order, or paid test was made; no secret or protected production environment value was read; no database/DNS/configuration/feature-flag change, migration, restore, production deployment, Coolify write, restart, deletion, or service action was performed. No assumed Matt decision was used. No PR, review, comment, approval or branch belonging to PR #5/#6 was modified.
 
 **State: NON FINALIZED.** The current repository build, isolated database guards and GitHub Vercel commit context are green. Public site routes, production served SHA, authoritative production deployment/DB/tenant/security and real transaction/rollback acceptance remain unverified because required provider access and working public resolution are unavailable. Drive is not synchronized.
+
+
+### Final second-pass recheck — documentation branch provider signal
+
+- Documentation branch commit checked: `4534c1a3b2d2d6d57ad706ffa77121e9f06b3a24`; its Vercel GitHub context returned **`failure`**, exact description **`Deployment rate limited — retry in 24 hours.`**, target `https://vercel.com/takatakcas-projects?upgradeToPro=build-rate-limit`, timestamp `2026-12-14T14:00:37Z`.
+- This status belongs to the non-main documentation branch commit; it does not provide a production deployment SHA or establish a production outage. The main-branch Vercel status remained `success` on `1d4d1d3f48a7fbad67f0be11f5b3c498422f5d4a`. No Vercel retry, paid upgrade, or deployment action was requested or performed.
+- Second pass reconfirmed main HEAD `1d4d1d3f48a7fbad67f0be11f5b3c498422f5d4a`; PR #5 remains open/draft/dirty and PR #6 remains open/draft/clean; the open non-PR issue list remains empty. The documentation branch contains only this audit-file change. No branch belonging to PR #5/#6, no main ref, and no production resource was changed.
+- Corrected Coolify probe transcript (verbatim):
+
+```text
+curl: (6) Could not resolve host: coolify.takatak.ca
+CURL_HTTP=000 REMOTE_IP= EFFECTIVE=https://coolify.takatak.ca/
+CURL_EXIT=6
+```
+
