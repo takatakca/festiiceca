@@ -21,6 +21,7 @@ test("lightbox uses Radix dialog and restores focus", () => {
 test("gallery category controls are pressed buttons, not incomplete ARIA tabs", () => {
   const source = read("src/components/site/HavanaGallery.tsx");
   assert.match(source, /aria-pressed=\{i === catIndex\}/);
+  assert.match(source, /requestAnimationFrame\(\(\) => lightboxTrigger\.current\?\.focus\(\)\)/);
   assert.doesNotMatch(source, /role="tab"/);
 });
 
