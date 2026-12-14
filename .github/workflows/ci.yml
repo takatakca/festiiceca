@@ -21,14 +21,16 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-      # The legacy npm lockfile is out of sync with package.json. Update it
-      # in the runner until the repository lockfile is regenerated and committed.
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
+      - name: Verify immutable npm lock
+        run: npm ci --no-audit --no-fund
+      - name: Setup pinned Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: "1.3.1"
+      - name: Verify immutable Bun lock
+        run: bun install --frozen-lockfile
       # Existing repository has >1,400 legacy Prettier discrepancies.
       # Keep semantic ESLint rules enforced; normalize formatting separately.
-      - name: Verify locked Coolify dependency install (no scripts)
-        run: npm ci --dry-run --ignore-scripts --no-audit --no-fund
       - name: Enforce SMTP-only transport in code
         shell: bash
         run: |
@@ -63,7 +65,17 @@ jobs:
             cat /tmp/festiice-server.log
             exit 1
           fi
+          assert_security_headers() {
+            local file="$1"
+            grep -qi '^x-content-type-options: nosniff' "$file"
+            grep -qi '^referrer-policy: strict-origin-when-cross-origin' "$file"
+            grep -qi '^permissions-policy: camera=(self), microphone=(), geolocation=()' "$file"
+            grep -qi '^content-security-policy: frame-ancestors '\''self'\''' "$file"
+            grep -qi '^x-frame-options: SAMEORIGIN' "$file"
+          }
+          curl --fail --silent -D /tmp/festiice-index.headers http://127.0.0.1:8080/ -o /tmp/festiice-index.html
           grep -q 'FESTI-ICE' /tmp/festiice-index.html
+          assert_security_headers /tmp/festiice-index.headers
           curl --fail --silent http://127.0.0.1:8080/billets -o /tmp/festiice-billets.html
           grep -q 'billets' /tmp/festiice-billets.html
           curl --fail --silent http://127.0.0.1:8080/personnel -o /tmp/festiice-personnel.html
@@ -79,12 +91,14 @@ jobs:
             -H 'content-type: application/json' --data '{}' \
             http://127.0.0.1:8080/api/operations/financial-reviews)
           [ "$status" = "503" ]
-          status=$(curl --silent -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/operations/sessions)
+          status=$(curl --silent -D /tmp/festiice-ops.headers -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/api/operations/sessions)
           [ "$status" = "503" ]
+          assert_security_headers /tmp/festiice-ops.headers
           status=$(curl --silent -o /dev/null -w '%{http_code}' -X PATCH \
             -H 'content-type: application/json' --data '{}' http://127.0.0.1:8080/api/operations/sessions)
           [ "$status" = "503" ]
-          curl --fail --silent http://127.0.0.1:8080/api/health -o /tmp/festiice-health.json
+          curl --fail --silent -D /tmp/festiice-health.headers http://127.0.0.1:8080/api/health -o /tmp/festiice-health.json
+          assert_security_headers /tmp/festiice-health.headers
           node -e "const h=require('/tmp/festiice-health.json'); if (h.ok!==true || h.service!=='festiice') process.exit(1)"
           status=$(curl --silent -o /dev/null -w '%{http_code}' -X POST \
             -H 'content-type: application/json' --data '{}' http://127.0.0.1:8080/api/checkout)
