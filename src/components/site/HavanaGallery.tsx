@@ -70,6 +70,11 @@ export function HavanaGallery() {
     setIndex(0);
   };
 
+  const closeLightbox = () => {
+    setLightbox(null);
+    requestAnimationFrame(() => lightboxTrigger.current?.focus());
+  };
+
   return (
     <section className="px-4 py-24 sm:px-6 lg:py-32">
       <div className="mx-auto max-w-6xl">
@@ -208,7 +213,7 @@ export function HavanaGallery() {
       <PhotoLightbox
         photos={photos}
         index={lightbox}
-        onClose={() => setLightbox(null)}
+        onClose={closeLightbox}
         onIndexChange={(i) => {
           setLightbox(i);
           setIndex(i);
