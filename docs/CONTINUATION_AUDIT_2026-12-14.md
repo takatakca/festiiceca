@@ -56,7 +56,7 @@ Aucun courriel, achat, paiement, remboursement, commande, secret, changement DNS
 
 This successor used the existing FestiIce audit and did not duplicate PR #5 or PR #6. `WORKLOG.md` was deliberately left untouched because PR #5 includes it and remains an active draft by its existing author. PR #5 and PR #6 branches, bodies, statuses and reviews were not modified. No new PR was opened. This note is committed on a separate documentation branch and is **not merged to main**; it does not authorize a production or Coolify deployment.
 
-### Independent verification cycles completed
+### 23 independent verifiable read-only checks completed; second pass repeated
 
 The following checks were executed as distinct read-only requests/inspections, then key results were checked again in a second pass:
 
