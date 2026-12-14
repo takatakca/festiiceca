@@ -1,3 +1,15 @@
+## Continuation queue — 2026-12-14 03:25 EST (cycle 2/3: PR/config audit)
+
+| Gate | Verified state | Next exact action |
+|---|---|---|
+| Main CI from cycle 1 | New docs-only main commit `b89c931316ebacd24370e2fd4c41a092dfb13a24`; app run [49243276740](https://github.com/takatakca/festiiceca/actions/runs/49243276740) and PostgreSQL guard [49243276666](https://github.com/takatakca/festiiceca/actions/runs/49243276666) were queued at the last read. | Poll both workflows to terminal conclusion before closing this continuation; CI on parent `2f34c99...` is green but does not replace the new-SHA runs. |
+| PR #6 Phase 2 doc pack | Open/draft, head `8abc0344769c721caa349ad54e327f3405a0b519`, base `1c2ffbc...`, mergeable true. App #185 [49206252221](https://github.com/takatakca/festiiceca/actions/runs/49206252221) and PostgreSQL #151 [49206252317](https://github.com/takatakca/festiiceca/actions/runs/49206252317) completed SUCCESS; Vercel bot reports preview Ready [G7VECeSHPRQas7BhvEVhJ47y6Npt](https://vercel.com/takatakcas-projects/festiiceca/G7VECeSHPRQas7BhvEVhJ47y6Npt). No PR review exists; preview HTTP has not been verified. | **Author correction required before treating the pack as a runtime runbook.** Its safe configuration template names `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`, which the runtime does not read. |
+| Exact SMTP runtime contract (source: `src/lib/smtp-delivery-policy.ts`, `src/lib/smtp-delivery.server.ts`) | Runtime requires `FESTIICE_SMTP_ENABLED=true`, `FESTIICE_OUTBOUND_EMAIL_ENABLED=true`, `FESTIICE_MATT_MASTER_REF` (>=8 chars), `FESTIICE_SMTP_HOST`, `FESTIICE_SMTP_PORT` (465 or 587), `FESTIICE_SMTP_USERNAME`, `FESTIICE_SMTP_PASSWORD`, and `FESTIICE_TICKET_FROM_EMAIL`. SMTP uses TLS 1.2+ and recipient/order approval remains a separate DB authorization/claim; no mail is sent by tests. | Update only the documentation on the PR author's branch: use exact runtime names, keep secrets as placeholders/server-only, and do not enable any flag as part of the correction. |
+| Ticket recovery | `src/routes/api/cron/recover-tickets.ts` separately requires `FESTIICE_DELIVERY_RECOVERY_ENABLED=true` and `FESTIICE_DELIVERY_RECOVERY_SECRET` of at least 32 characters, plus valid fulfillment config and authorization. | Document the recovery secret only as a server-only secret; keep recovery disabled. No cron or recovery request was run. |
+| PR #5 LIVE/code audit | Still open/draft/unmerged, head `272f2bd41c3e8d99eede66bdb0c958da7f3484d5`, GitHub mergeable=false; no submitted PR reviews. | Preserve branch and shared `WORKLOG.md`; PR author must reconcile branch/lockfile/CSP/QR work. No branch edit, rebase, approval or merge from this continuation. |
+
+This cycle is source/documentation review only. The only repo write was to `docs/TASK_QUEUE.md`; neither PR branch was modified. Do not paste or commit credentials, do not enable checkout/SMTP/recovery/staff/finance/gate flags, and do not send email.
+
 ## Continuation queue — 2026-12-14 01:55 EST
 
 | Gate | État | Action exacte |
