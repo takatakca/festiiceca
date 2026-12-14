@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, Ticket, X } from "lucide-react";
 import { FestiIceLogo } from "@/components/site/FestiIceLogo";
 
@@ -14,6 +14,7 @@ const NAV = [
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -21,6 +22,17 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   return (
     <header
@@ -60,10 +72,12 @@ export function Header() {
             <Ticket className="size-4" /> Billets
           </Link>
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
             aria-expanded={open}
+            aria-controls="mobile-site-nav"
             className="grid h-10 w-10 place-items-center rounded-md border border-border text-foreground lg:hidden"
           >
             {open ? <X size={18} /> : <Menu size={18} />}
@@ -72,7 +86,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav className="border-t border-border/60 px-4 pb-6 pt-2 lg:hidden">
+        <nav id="mobile-site-nav" className="border-t border-border/60 px-4 pb-6 pt-2 lg:hidden">
           {NAV.map((item) => (
             <a
               key={item.href}

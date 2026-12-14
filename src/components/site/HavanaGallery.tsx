@@ -56,6 +56,7 @@ export function HavanaGallery() {
   const [index, setIndex] = useState(0);
   const [lightbox, setLightbox] = useState<number | null>(null);
   const touchX = useRef<number | null>(null);
+  const lightboxTrigger = useRef<HTMLButtonElement>(null);
 
   const category = categories[catIndex]!;
   const photos = category.photos;
@@ -81,13 +82,12 @@ export function HavanaGallery() {
           glace sera présenté pour la première fois lors de la saison inaugurale.
         </p>
 
-        <div className="mt-10 flex flex-wrap gap-2" role="tablist" aria-label="Catégories de photos">
+        <div className="mt-10 flex flex-wrap gap-2" aria-label="Catégories de photos">
           {categories.map((c, i) => (
             <button
               key={c.id}
               type="button"
-              role="tab"
-              aria-selected={i === catIndex}
+              aria-pressed={i === catIndex}
               onClick={() => selectCategory(i)}
               className={`rounded-full border px-4 py-2 text-xs uppercase tracking-widest transition-colors ${
                 i === catIndex
@@ -116,6 +116,7 @@ export function HavanaGallery() {
           }}
         >
           <button
+            ref={lightboxTrigger}
             type="button"
             onClick={() => setLightbox(index)}
             className="block w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
@@ -210,6 +211,7 @@ export function HavanaGallery() {
           setLightbox(i);
           setIndex(i);
         }}
+        returnFocusRef={lightboxTrigger}
       />
     </section>
   );
