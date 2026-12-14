@@ -60,6 +60,11 @@ try {
     }
     await page.keyboard.press("Escape");
     await dialog.waitFor({ state: "hidden" });
+    await page.waitForFunction(
+      () => document.activeElement?.getAttribute("aria-label")?.startsWith("Agrandir") === true,
+      undefined,
+      { timeout: 1000 },
+    );
     assert.equal(
       await page.evaluate(() => document.activeElement?.getAttribute("aria-label")?.startsWith("Agrandir")),
       true,
