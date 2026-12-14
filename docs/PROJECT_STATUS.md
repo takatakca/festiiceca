@@ -1,3 +1,14 @@
+## Fresh verification — 2026-12-14 03:19 EST (cycle 1/3: repository + CI)
+
+- Current `main`: `2f34c99d72036008fe1e8210c6e45f626d3aa75d`; parent `1c2ffbcfb37941611f05df4470deae6b8c0a06fb`. Latest commit message: `docs(festiice): capture phase 2 audit and runtime config findings`.
+- **Application CI PASS on this exact SHA:** run [49231366563](https://github.com/takatakca/festiiceca/actions/runs/49231366563), workflow #186, push on `main`, completed success. Job `build` and every step completed successfully, including the locked Coolify dependency install, SMTP-only transport guard, semantic lint, payment-readiness regression tests, server build, closed-checkout/SSR smoke and Vercel SSR output check.
+- **PostgreSQL guard PASS on this exact SHA:** run [49231366538](https://github.com/takatakca/festiiceca/actions/runs/49231366538), workflow #152, push on `main`, completed success. The isolated PostgreSQL 17 job completed all steps, including checkout/refund idempotency, QR revocation/single-scan, operational-role controls, audit/report restrictions and owner-approved SMTP delivery-ledger assertions. These are disposable CI fixtures; they do not inspect or certify the production database, migration ledger, RLS/grants, tenant records, backups or restore.
+- **Vercel-linked commit status:** GitHub combined status is `success`; context `Vercel`, target [GjoRoBBFxrmDzYW9ciycfLaY6ix4](https://vercel.com/takatakcas-projects/festiiceca/GjoRoBBFxrmDzYW9ciycfLaY6ix4), description “Deployment has completed”. This is a GitHub integration status only; production environment, domain alias, runtime logs, external HTTP and served SHA remain unverified.
+- **Repository protection:** GitHub branch object still reports `protected=false`, protection disabled and required status-check contexts empty. No settings were changed; owner/admin action is required.
+- **Open PRs:** PR #5 remains open/draft/unmerged, head `272f2bd41c3e8d99eede66bdb0c958da7f3484d5`, `mergeable=false`; preserve its author branch and shared `WORKLOG.md`. PR #6 remains open/draft, head `8abc0344769c721caa349ad54e327f3405a0b519`, base `1c2ffbc...`, `mergeable=true`; no review is submitted. No review/approval/merge was performed.
+- **Documentation boundary:** this cycle updated only `docs/PROJECT_STATUS.md`. `WORKLOG.md` and both PR branches were deliberately left untouched because PR #5 is the active author workstream and the current handoff explicitly says to preserve its branch/worklog; this is not a claim that the worklog was updated.
+- No code, provider configuration, deployment, DNS, secret, database, purchase, payment, order, refund, customer message or feature flag was changed.
+
 ## Fresh status — 2026-12-14 01:55 EST
 
 ## Continuation vérifiée — 2026-12-14 01:55 EST (FestiIce uniquement; accès production non modifié)
