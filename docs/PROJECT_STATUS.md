@@ -1,3 +1,17 @@
+## Fresh status — 2026-12-13 20:03 EST
+
+- **Verified repository baseline:** `main` HEAD `17d9c3fcbbe10faf94252c6042d0613d02f721d4`; branch protection is off (`protected=false`).
+- **Green CI on that exact SHA:** application [48894664625](https://github.com/takatakca/festiiceca/actions/runs/48894664625) and isolated PostgreSQL guards [48894664423](https://github.com/takatakca/festiiceca/actions/runs/48894664423); all steps succeeded. PostgreSQL CI is not production DB evidence.
+- **Vercel:** GitHub integration context success at [BhHnaJw1ktmxFYcQjr215Zfq2fDA](https://vercel.com/takatakcas-projects/festiiceca/BhHnaJw1ktmxFYcQjr215Zfq2fDA); no independent runtime/alias/served-SHA proof.
+- **PR #5:** open draft, unmerged, `mergeable=false` / `dirty`; main 36 commits ahead and PR 3 ahead of merge base. App + DB PR CI pass; PR Vercel context passes. Leave the active branch and `WORKLOG.md` untouched. PR static lock audit found Vite 8.1.7 in package/npm lock but 8.4.2 in Bun lock.
+- **Main dependency audit:** top-level `package.json` and npm lock declarations match. However, CI runs `npm install` before `npm ci --dry-run`; a clean install using only the committed lock still needs explicit validation.
+- **Public LIVE:** root, `/api/health`, `/billets` and three candidate-domain health checks fail DNS resolution (curl exit 6, HTTP 000); web verifier cannot open them. This does not prove outage; no health body or served SHA obtained.
+- **Google Drive:** `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, not installed. No Drive note read or synced.
+- **No side effects:** no email, purchase, payment/refund, DNS/secret mutation, DB migration/restore, manual deploy, feature activation, PR review/approval/merge or personal-data share.
+
+**Next:** Matt/operator confirms canonical domain, actual Vercel/Coolify project and production DB; grants read-only Vercel or Coolify/PostgreSQL migration/RLS/backup access; supplies independent public GET+served SHA; confirms TAKATAK issuer/audience/JWKS/tenant contract. PR author aligns Bun lock and reconciles branch; owner/admin enables branch protection. Workspace admin re-enables Drive. Keep all commercial and operational write/scanning/recovery flags off pending separately authorized provider E2E/rollback tests. Do not claim 100% LIVE.
+
+
 ## Fresh continuation — 2026-12-11 18:03 EST (main CI/Vercel green; PR #5 dirty; production proof and Drive blocked)
 
 - **Scope and repo instructions:** re-read `AGENTS.md`, the top 40 lines of `WORKLOG.md`, and the open-PR list. `AGENTS.md` says to avoid redoing active work. PR #5 is still the active LIVE-audit workstream and modifies `WORKLOG.md`; the main/PR comparison also shows `WORKLOG.md` changed on both sides. I therefore did not edit `WORKLOG.md`, touch the PR branch, or rewrite any history; this checkpoint is recorded in the four docs below instead.

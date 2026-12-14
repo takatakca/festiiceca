@@ -1,3 +1,28 @@
+## Fresh evidence checkpoint — 2026-12-13 20:03 EST
+
+This continuation supersedes earlier point-in-time snapshots below; the historical audit date and earlier findings are retained for traceability.
+
+| Gate | Current result | Evidence / limit |
+|---|---|---|
+| Repository identity and current main | PASS | `takatakca/festiiceca`, `main` HEAD `17d9c3fcbbe10faf94252c6042d0613d02f721d4`. |
+| Main branch governance | BLOCKED | GitHub branch object says `protected=false`; required status checks are off. Owner/admin must configure branch protection and required reviews/checks. |
+| Application CI | PASS | [Run 48894664625](https://github.com/takatakca/festiiceca/actions/runs/48894664625), workflow #183, all steps successful on exact main SHA. |
+| PostgreSQL guard CI | PASS (isolated fixtures only) | [Run 48894664423](https://github.com/takatakca/festiiceca/actions/runs/48894664423), workflow #149, all steps successful. Not evidence about production DB/RLS/grants/backup. |
+| Vercel GitHub status | PASS (integration-only) | [Target BhHnaJw1ktmxFYcQjr215Zfq2fDA](https://vercel.com/takatakcas-projects/festiiceca/BhHnaJw1ktmxFYcQjr215Zfq2fDA). Does not prove deployment alias, runtime health, or served SHA. |
+| PR #5 | BLOCKED | Open/draft/unmerged; `mergeable=false`, state `dirty`, `rebaseable=false`; main 36 commits ahead and PR 3 commits ahead of merge base. Do not modify/approve/merge. |
+| PR lockfiles | BLOCKED | PR `package.json` + npm lock declare Vite 8.1.7; PR `bun.lock` pins Vite 8.4.2. Bun lock must be regenerated/validated by PR author. |
+| Main clean-install guarantee | NOT CERTIFIED | Top-level package/npm-lock declarations match, but workflow does `npm install` before `npm ci --dry-run`; clean checkout install from committed lock was not independently tested. |
+| Public production HTTP / health / served SHA | BLOCKED | Six public URL probes fail DNS (curl exit 6 / HTTP 000); web verifier inaccessible. Not proof of outage. |
+| Provider/database acceptance | BLOCKED | No authoritative Vercel or Coolify/PostgreSQL read access and no confirmed production database/tenant evidence. |
+| Google Drive note sync | BLOCKED | Connector `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`; no Drive actions exposed; no read/write/sync occurred. |
+
+The database CI run validates SQL and business invariants in temporary isolated fixtures only. The public-site probes do not produce an HTTP response and cannot establish either uptime or downtime. All statements about the actual production service remain unverified until owner access or independent evidence is supplied.
+
+**Exact owner/operator actions:** confirm canonical domain/aliases and authoritative hosting + database; grant Viewer/read-only access to Vercel project `takatakcas-projects/festiiceca` (`prj_qGUb3ABR8oP4OwPGUce9LF9soMAp`) with deployment/domain/runtime-log visibility, or provide authoritative Coolify app/service and PostgreSQL resource UUIDs plus read-only migration/RLS/grant/backup metadata; provide independent GET results and served SHA; confirm TAKATAK issuer/audience/JWKS/tenant isolation; have PR author reconcile diverged history and align Bun Vite lock; have owner/admin enable branch protections; ask workspace admin to make Drive connector available. Stripe LIVE, SMTP (no-send), QR/scan/refund/revocation and rollback remain separately authorized release tests. No real payment or email is permitted under current instructions.
+
+No email, purchase, payment/refund, DNS/secret change, DB migration/restore, manual deployment, commercial-flag activation, PR review/approval/merge or personal-data sharing was performed. Product remains **not certified 100% LIVE**.
+
+
 ## Fresh continuation — 2026-12-11 18:03 EST (main CI/Vercel green; PR #5 dirty; production proof and Drive blocked)
 
 - **Scope and repo instructions:** re-read `AGENTS.md`, the top 40 lines of `WORKLOG.md`, and the open-PR list. `AGENTS.md` says to avoid redoing active work. PR #5 is still the active LIVE-audit workstream and modifies `WORKLOG.md`; the main/PR comparison also shows `WORKLOG.md` changed on both sides. I therefore did not edit `WORKLOG.md`, touch the PR branch, or rewrite any history; this checkpoint is recorded in the four docs below instead.

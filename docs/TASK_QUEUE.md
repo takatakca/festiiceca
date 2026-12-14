@@ -1,3 +1,22 @@
+## Fresh continuation — 2026-12-13 20:03 EST
+
+| Work item | Status | Next concrete action |
+|---|---|---|
+| Main CI / app SSR / closed checkout | PASS | Keep run [48894664625](https://github.com/takatakca/festiiceca/actions/runs/48894664625) as current evidence; clean-checkout committed-lock install should be tested separately because workflow mutates npm lock via `npm install` before dry-run. |
+| PostgreSQL migration/checkout/refund/QR/SMTP guard CI | PASS — isolated only | Do not confuse test fixtures with live PostgreSQL. Obtain production migration ledger, schema, RLS, grants and backup/restore evidence read-only. |
+| Vercel integration | PASS — limited | Obtain provider-native production deployment, aliases/domains and runtime logs; establish actual deployed SHA. |
+| Public root / health / billets | BLOCKED | Retry canonical GETs from independent network after owner confirms canonical domain. Capture status, TLS/headers, body and served SHA. Current session: DNS exit 6, HTTP 000; no outage claim. |
+| PR #5 | BLOCKED / author active | PR head `272f2bd41c3e8d99eede66bdb0c958da7f3484d5`, open draft, dirty, not mergeable; main +36 / PR +3 from merge base. Author must update branch, resolve conflicts including `WORKLOG.md`, then request review. Do not modify branch or approve/merge. |
+| PR dependency lock consistency | BLOCKED / author action | PR package.json + npm lock = Vite 8.1.7, Zod 4.6.7; Bun lock Vite = 8.4.2. Regenerate `bun.lock` from exact package manifest; run npm and Bun frozen/clean install. PR npm CI does not validate Bun lock. |
+| Main branch protection | BLOCKED / owner-admin | Set protection requiring PR review and app + PostgreSQL + Vercel checks; disable force-push and branch deletion. Current API snapshot says `protected=false`. |
+| Hosting / database identity | BLOCKED / Matt | Confirm canonical domain (`festiice.ca` vs `festi-ice.ca`, `www` alias) and authoritative Vercel project or Coolify service + Postgres resource. Grant read-only deployment/domain/runtime log and DB migration/RLS/grant/backup visibility. |
+| TAKATAK identity / tenant | BLOCKED / Matt | Confirm authoritative issuer, audience, JWKS, service-role boundaries and FestiIce tenant isolation against production. |
+| Stripe / SMTP / ticket QR / refund / rollback | NOT AUTHORIZED / not certified | After provider access and exact itemized owner approval, test in the approved mode. Under current constraints, no real purchase/payment/refund and no email may be performed. Keep checkout/staff/finance writes/gate scan/recovery OFF. |
+| Google Drive | BLOCKED / admin | Plugin status `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`. Workspace/ChatGPT admin must enable it before Drive read/write/sync; no bypass attempted. |
+
+**No prohibited side effects occurred:** no email, purchase, payment/refund, DNS or secret change, production migration/restore, manual deploy, commercial-flag activation, PR review/approval/merge, or personal-data share. Product remains not certified 100% LIVE.
+
+
 ## Fresh continuation — 2026-12-11 18:03 EST (main CI/Vercel green; PR #5 dirty; production proof and Drive blocked)
 
 - **Scope and repo instructions:** re-read `AGENTS.md`, the top 40 lines of `WORKLOG.md`, and the open-PR list. `AGENTS.md` says to avoid redoing active work. PR #5 is still the active LIVE-audit workstream and modifies `WORKLOG.md`; the main/PR comparison also shows `WORKLOG.md` changed on both sides. I therefore did not edit `WORKLOG.md`, touch the PR branch, or rewrite any history; this checkpoint is recorded in the four docs below instead.
