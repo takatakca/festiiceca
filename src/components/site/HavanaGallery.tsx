@@ -130,6 +130,7 @@ export function HavanaGallery() {
               height={current.height}
               loading="lazy"
               decoding="async"
+              fetchPriority="low"
               sizes="(min-width: 1024px) 1024px, 100vw"
               style={{ objectPosition: current.focal }}
               className="aspect-[4/5] w-full animate-fade-in object-cover sm:aspect-[16/9]"
@@ -182,6 +183,7 @@ export function HavanaGallery() {
                   height={p.height}
                   loading="lazy"
                   decoding="async"
+                  fetchPriority="low"
                   sizes="200px"
                   style={{ objectPosition: p.focal }}
                   className="aspect-[4/3] w-full object-cover"

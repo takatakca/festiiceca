@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   ChevronDown,
   Music4,
@@ -17,8 +17,16 @@ import tunnelImg from "@/assets/ambiance-tunnel.jpg";
 import havanaImg from "@/assets/havana-winter.jpg";
 import familleImg from "@/assets/ambiance-famille.jpg";
 import { havanaPhotos } from "@/lib/havana-media";
-import { HavanaGallery } from "@/components/site/HavanaGallery";
-import { HavanaMap } from "@/components/site/HavanaMap";
+const LazyHavanaGallery = lazy(() =>
+  import("@/components/site/HavanaGallery").then((module) => ({
+    default: module.HavanaGallery,
+  })),
+);
+const LazyHavanaMap = lazy(() =>
+  import("@/components/site/HavanaMap").then((module) => ({
+    default: module.HavanaMap,
+  })),
+);
 import {
   formatCents,
   practicalInfo,
@@ -101,8 +109,12 @@ function Home() {
         <Highlights />
         <FestivalVillage />
         <Havana />
-        <HavanaGallery />
-        <HavanaMap />
+        <Suspense fallback={<div className="min-h-96" aria-hidden="true" />}>
+          <LazyHavanaGallery />
+        </Suspense>
+        <Suspense fallback={<div className="min-h-96" aria-hidden="true" />}>
+          <LazyHavanaMap />
+        </Suspense>
         <Stay />
         <Practical />
         <Tickets ticketing={ticketing} />
@@ -182,6 +194,8 @@ function Hero() {
         alt="Patineurs sur un parcours de glace illuminé la nuit, entouré de structures lumineuses"
         width={1920}
         height={1088}
+        fetchPriority="high"
+        decoding="async"
         className="absolute inset-0 h-full w-full object-cover"
       />
       <div className="absolute inset-0 bg-[var(--gradient-night)]" />
