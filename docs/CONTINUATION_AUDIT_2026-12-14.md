@@ -13,11 +13,17 @@ Ce document complète les notes précédentes sans modifier la branche de PR #5,
 - PR #5 reste open/draft/unmerged, mergeability false, branche de l'auteur active; PR #6 reste open/draft. Les deux sont laissées intactes. Recherche des issues ouvertes : aucune issue ouverte retournée.
 - Action sûre de ce cycle : collecte et publication de preuves horodatables dans ce suivi. Aucun code/configuration/production n'a été modifié.
 
-## Cycle 5/6 — audit statique du workflow et du contrat SMTP
+- Publication du suivi cycle 4 : commit `e3cb8866fe51a980f30e29a9ea62fb72e13c10c5`. App CI #190 [49243977756](https://github.com/takatakca/festiiceca/actions/runs/49243977756) et PostgreSQL #156 [49243977942](https://github.com/takatakca/festiiceca/actions/runs/49243977942) sont tous deux `completed / success`; les jobs `build` et `checkout-guards` ainsi que toutes les étapes sont terminés avec succès. Le statut Vercel GitHub sur ce commit est également `success`, cible [63fCJo5VorvZm7khtooa6wxsySHN](https://vercel.com/takatakcas-projects/festiiceca/63fCJo5VorvZm7khtooa6wxsySHN).
 
-À compléter après vérification dédiée et relecture de cette note.
+## Cycle 5/6 — audit statique du workflow, des lockfiles et du contrat SMTP
 
-## Cycle 6/6 — vérification des accès externes, Drive et état final
+- Sur le `main` vérifié après cycle 4, `package.json` déclare Vite `8.1.5`; le root et l'entrée installée de `package-lock.json` indiquent `8.1.5`; le root de `bun.lock` indique aussi `8.1.5`. Ces valeurs concordent pour Vite sur `main`.
+- Le workflow `.github/workflows/ci.yml` effectue `npm install --no-audit --no-fund`, puis `npm ci --dry-run --ignore-scripts --no-audit --no-fund`. Son commentaire indique que le lock npm historique est désynchronisé et qu'il est mis à jour dans le runner. Conclusion : la CI verte ne prouve pas un `npm ci` propre depuis le lock commité sans mutation préalable.
+- Sur la branche PR #5 (`272f2bd41c3e8d99eede66bdb0c958da7f3484d5)), `package.json` et `package-lock.json` déclarent/ installent Vite `8.1.7`, mais `bun.lock` déclare Vite `8.4.2`. Divergence confirmée; elle appartient à la branche active de l'auteur, qui reste intacte.
+- Le modèle d'environnement du document PR #6 utilise `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`. Le runtime `src/lib/smtp-delivery-policy.ts` lit plutôt `FESTIICE_SMTP_HOST`, `FESTIICE_SMTP_PORT`, `FESTIICE_SMTP_USERNAME`, `FESTIICE_SMTP_PASSWORD`, `FESTIICE_TICKET_FROM_EMAIL`, avec `FESTIICE_SMTP_ENABLED=true`, `FESTIICE_OUTBOUND_EMAIL_ENABLED=true` et `FESTIICE_MATT_MASTER_REF` (>=8 caractères). Le flux de récupération requiert séparément `FESTIICE_DELIVERY_RECOVERY_SECRET` (>=32 caractères) si ce flux est autorisé.
+- Action sûre : vérification comparative des manifestes, lockfiles, workflow et clés d'environnement; publier les écarts pour l'auteur. Aucun lockfile ni document de PR n'a été modifié.
+
+## Cycle 6/6 — vérification finale des accès externes, Drive et état de gouvernance
 
 À compléter après vérification dédiée et relecture de cette note.
 
