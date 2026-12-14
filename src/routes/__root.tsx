@@ -15,6 +15,7 @@ import { Footer } from "@/components/site/Footer";
 import { StickyCta } from "@/components/site/StickyCta";
 import { InstallPrompt } from "@/components/site/InstallPrompt";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { siteUrl } from "@/lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -95,7 +96,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "fr_CA" },
+      { property: "og:site_name", content: "FESTI-ICE" },
+      { property: "og:image", content: siteUrl("/festi-ice-logo.jpeg") },
+      { property: "og:image:alt", content: "FESTI-ICE au Havana Resort" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "FESTI-ICE — Patinez dans la lumière" },
+      {
+        name: "twitter:description",
+        content:
+          "Découvrez le parcours de patinage illuminé FESTI-ICE au Havana Resort, à Maricourt.",
+      },
+      { name: "twitter:image", content: siteUrl("/festi-ice-logo.jpeg") },
     ],
     links: [
       {
