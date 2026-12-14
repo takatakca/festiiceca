@@ -319,7 +319,7 @@ function BilletsPage() {
               <span className="flex items-center gap-2">
                 <i className="inline-block h-1.5 w-1.5 rounded-full bg-primary" /> Séance annoncée
               </span>
-              <span className="text-muted-foreground/60">Grisé — fermée, complète ou non publiée</span>
+              <span className="text-muted-foreground">Grisé — fermée, complète ou non publiée</span>
             </p>
           </Panel>
 
