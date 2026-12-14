@@ -33,7 +33,9 @@ try {
     await page.waitForTimeout(150);
     assert.equal(await sticky.count(), 1, "mobile CTA should mount after scroll");
 
-    const menu = page.getByRole("button", { name: "Ouvrir le menu" });
+    const menu = page.locator('button[aria-controls="mobile-site-nav"]');
+    await menu.waitFor({ state: "visible" });
+    assert.equal(await menu.getAttribute("aria-label"), "Ouvrir le menu");
     await menu.click();
     assert.equal(await menu.getAttribute("aria-expanded"), "true");
     assert.equal(await menu.getAttribute("aria-controls"), "mobile-site-nav");
