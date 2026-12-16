@@ -809,3 +809,29 @@ Fetch `main` commit and both CI job statuses; fix regressions if any. Check same
 - **Precise owner/operator blocker and next action:** (1) If Vercel is the authoritative host, grant the connected account Viewer/read-only permission on team `takatakcas-projects` and project `festiiceca` (project ID `prj_qGUb3ABR8oP4OwPGUce9LF9soMAp`), including deployment/domain metadata, runtime logs and non-secret environment metadata; OR (2) provide the authoritative Coolify FESTI-ICE application/service UUID, PostgreSQL resource ID, and read-only migration inventory, schema/tables, RLS/policies/grants and backup/restore metadata. Owner must explicitly confirm canonical domain (`festiice.ca`, `festi-ice.ca` and `www` alias) and authoritative production DB/project/tenant. After access/decision, read actual production deployment SHA and public `/api/health`, reconcile migrations/RLS/grants/backups, verify TAKATAK master identity and `festiice` tenant entitlement, and carry out only separately item-authorized Stripe LIVE → SMTP → ticket/QR issuance → gate scan → refund/revocation → rollback acceptance. Do not share secrets or personal data.
 - **Release state and guardrails:** no email (including completion email), purchase, payment, refund, personal-data approval/sharing, DNS edit, secret access/change, production migration/restore, manual deployment/promotion, feature-flag activation or PR mutation was performed. Keep checkout, sales, staff, operations, finance, gate scanning and recovery OFF pending independent LIVE/DB/identity verification and itemized owner approvals. **Not 100% LIVE / not commercially finalized:** repository CI and commit-associated Vercel status are green; public HTTP/served SHA, authoritative production database/tenant/security and full transactional acceptance remain unverified.
 
+
+
+---
+
+## 2026-12-14 successor gate — MochaHost/cPanel read-only is authoritative
+
+Drive hosting decision O-18 keeps FESTI-ICE on MochaHost/cPanel unless explicitly changed by the owner. The next hosting step is therefore **not** a Vercel/Coolify deployment action.
+
+Before any build, sync or restart, obtain authenticated read-only inventory for the existing FESTI-ICE cPanel Node application and record:
+- app identifier/name and account scope;
+- exact application/document root;
+- Node version;
+- Passenger/Application Manager configuration;
+- startup file/command;
+- mapped hostname(s);
+- current release/build identifier;
+- served Git SHA when available;
+- non-secret environment variable names/presence only;
+- rollback mechanism and previous release source;
+- restart mechanism for documentation only.
+
+If any of app/path/startup/release identity is missing, keep runtime status UNKNOWN. Do not use the historical `festiice-deploy.tar.gz`, Vercel commit status, or an old Vercel alias response as a substitute for cPanel release identity.
+
+After inventory, read-only public verification is limited to `/`, `/api/health`, and `/billets`. No cPanel write, restart, deployment, DNS change, DB action, secret access, payment/refund, email/send or feature-flag activation is authorized by this gate.
+
+Detailed successor record: `docs/LIVE_VERIFICATION_2026-12-14.md`.
