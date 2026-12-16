@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Minus, Plus, RotateCcw } from "lucide-react";
 import { havanaMap } from "@/lib/havana-media";
 
@@ -26,6 +26,14 @@ export function HavanaMap() {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [active, setActive] = useState<string | null>(null);
   const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
+  const pendingOffset = useRef<{ x: number; y: number } | null>(null);
+  const frame = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (frame.current !== null) cancelAnimationFrame(frame.current);
+    };
+  }, []);
 
   const reset = () => {
     setZoom(1);
@@ -55,10 +63,24 @@ export function HavanaMap() {
               onPointerMove={(e) => {
                 const d = drag.current;
                 if (!d) return;
-                setOffset({ x: d.ox + (e.clientX - d.x), y: d.oy + (e.clientY - d.y) });
+                pendingOffset.current = {
+                  x: d.ox + (e.clientX - d.x),
+                  y: d.oy + (e.clientY - d.y),
+                };
+                if (frame.current !== null) return;
+                frame.current = requestAnimationFrame(() => {
+                  frame.current = null;
+                  if (pendingOffset.current) setOffset(pendingOffset.current);
+                });
               }}
               onPointerUp={() => {
                 drag.current = null;
+                if (pendingOffset.current) setOffset(pendingOffset.current);
+                pendingOffset.current = null;
+              }}
+              onPointerCancel={() => {
+                drag.current = null;
+                pendingOffset.current = null;
               }}
             >
               <div
@@ -72,6 +94,7 @@ export function HavanaMap() {
                   height={havanaMap.height}
                   loading="lazy"
                   decoding="async"
+                  fetchPriority="low"
                   sizes="(min-width: 1024px) 900px, 100vw"
                   className="size-full select-none object-cover"
                   draggable={false}

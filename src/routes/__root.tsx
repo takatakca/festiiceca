@@ -7,13 +7,17 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { StickyCta } from "@/components/site/StickyCta";
-import { InstallPrompt } from "@/components/site/InstallPrompt";
+const LazyInstallPrompt = lazy(() =>
+  import("@/components/site/InstallPrompt").then((module) => ({
+    default: module.InstallPrompt,
+  })),
+);
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { siteUrl } from "@/lib/seo";
 
@@ -155,7 +159,9 @@ function RootComponent() {
       <Outlet />
       <Footer />
       <StickyCta />
-      <InstallPrompt />
+      <Suspense fallback={null}>
+        <LazyInstallPrompt />
+      </Suspense>
     </QueryClientProvider>
   );
 }

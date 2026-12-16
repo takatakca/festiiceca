@@ -25,6 +25,7 @@ export function FestiIceLogo({
       src="/festi-ice-logo.jpeg"
       alt="FESTI-ICE au Havana Resort"
       loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "auto"}
       decoding="async"
       className={`${SIZES[variant]} w-auto object-contain ${className}`}
     />
