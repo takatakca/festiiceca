@@ -31,6 +31,7 @@ import {
   SiteContentProvider,
   useSiteContent,
 } from "@/lib/site-content";
+import { siteUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
@@ -52,8 +53,22 @@ export const Route = createFileRoute("/")({
           "Un parcours sur glace illuminé au cœur du Havana Resort. Une seule expérience, jamais la même ambiance.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: siteUrl("/") },
+      { property: "og:image", content: siteUrl(heroImg) },
+      {
+        property: "og:image:alt",
+        content: "Patineurs sur le parcours illuminé FESTI-ICE au Havana Resort",
+      },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "FESTI-ICE — Patinez dans la lumière" },
+      {
+        name: "twitter:description",
+        content:
+          "Un parcours sur glace illuminé au cœur du Havana Resort. Une seule expérience, jamais la même ambiance.",
+      },
+      { name: "twitter:image", content: siteUrl(heroImg) },
     ],
+    links: [{ rel: "canonical", href: siteUrl("/") }],
   }),
   errorComponent: () => (
     <main className="mx-auto max-w-2xl px-4 py-32">
@@ -76,6 +91,7 @@ function Home() {
   const content = resolveContent(siteContent);
   return (
     <SiteContentProvider value={content}>
+      <HomeStructuredData faq={content.faq} />
       <main>
         <Hero />
         <WhatIs />
@@ -94,6 +110,64 @@ function Home() {
         <Faq />
       </main>
     </SiteContentProvider>
+  );
+}
+
+function HomeStructuredData({
+  faq,
+}: {
+  faq: { group: string; items: { q: string; a: string }[] }[];
+}) {
+  const data = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": siteUrl("/#website"),
+        url: siteUrl("/"),
+        name: "FESTI-ICE",
+        inLanguage: "fr-CA",
+      },
+      {
+        "@type": "Organization",
+        "@id": siteUrl("/#organization"),
+        name: "FESTI-ICE",
+        url: siteUrl("/"),
+        logo: siteUrl("/festi-ice-logo.jpeg"),
+      },
+      {
+        "@type": "Place",
+        "@id": siteUrl("/#venue"),
+        name: venue.name,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: venue.address,
+          addressLocality: "Maricourt",
+          addressRegion: "QC",
+          postalCode: venue.postalCode,
+          addressCountry: "CA",
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": siteUrl("/#faq"),
+        mainEntity: faq.flatMap((group) =>
+          group.items.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        ),
+      },
+    ],
+  };
+
+  return (
+    <script
+      id="festiice-structured-data"
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
   );
 }
 

@@ -14,6 +14,7 @@ import {
   support,
 } from "@/lib/festi-data";
 import { getPublicTicketing } from "@/lib/ticketing.functions";
+import { siteUrl } from "@/lib/seo";
 
 type Search = { date?: string | undefined; theme?: string | undefined; checkout?: "return" | "cancelled" | undefined };
 
@@ -40,8 +41,19 @@ export const Route = createFileRoute("/billets")({
           "Consultez les séances publiées et les tarifs de FESTI-ICE. La vente en ligne sera activée après validation du paiement.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: siteUrl("/billets") },
+      { property: "og:image", content: siteUrl("/festi-ice-logo.jpeg") },
+      { property: "og:image:alt", content: "FESTI-ICE au Havana Resort" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Billets FESTI-ICE" },
+      {
+        name: "twitter:description",
+        content:
+          "Consultez les séances publiées et les tarifs de FESTI-ICE au Havana Resort.",
+      },
+      { name: "twitter:image", content: siteUrl("/festi-ice-logo.jpeg") },
     ],
+    links: [{ rel: "canonical", href: siteUrl("/billets") }],
   }),
   component: BilletsPage,
 });
