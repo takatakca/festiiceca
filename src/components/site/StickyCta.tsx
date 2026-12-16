@@ -11,12 +11,10 @@ export function StickyCta() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  if (!visible) return null;
+
   return (
-    <div
-      className={`fixed inset-x-0 bottom-0 z-40 px-4 pb-4 transition-all duration-300 lg:hidden ${
-        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
-      }`}
-    >
+    <div className="fixed inset-x-0 bottom-0 z-40 px-4 pb-4 lg:hidden">
       <Link
         to="/billets"
         className="surface-frost flex items-center justify-center rounded-md bg-primary/95 py-4 text-sm font-bold uppercase text-primary-foreground glow"

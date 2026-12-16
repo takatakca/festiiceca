@@ -278,12 +278,20 @@ function BilletsPage() {
                 const published = inventory.dates.find((item) => item.date === key);
                 const disabled = past || !published || published.slots.length === 0;
                 const selected = key === dateKey;
+                const availabilityLabel = past
+                  ? "date passée"
+                  : !published
+                    ? "séance non publiée"
+                    : published.slots.length === 0
+                      ? "aucun créneau disponible"
+                      : "séance publiée";
                 return (
                   <button
                     key={key}
                     type="button"
                     disabled={disabled}
-                    aria-label={`${d.getDate()} ${MONTHS[d.getMonth()]} — ${disabled ? "séance non publiée" : "séance publiée"}`}
+                    aria-label={`${d.getDate()} ${MONTHS[d.getMonth()]} — ${availabilityLabel}`}
+                    aria-pressed={selected}
                     onClick={() => {
                       setDateKey(key);
                       setSlot(undefined);
@@ -311,9 +319,7 @@ function BilletsPage() {
               <span className="flex items-center gap-2">
                 <i className="inline-block h-1.5 w-1.5 rounded-full bg-primary" /> Séance annoncée
               </span>
-              <span className="flex items-center gap-2">
-                <i className="inline-block h-1.5 w-1.5 rounded-full bg-muted-foreground/40" /> Grisé — fermée, complète ou non publiée
-              </span>
+              <span className="text-muted-foreground">Grisé — fermée, complète ou non publiée</span>
             </p>
           </Panel>
 
@@ -338,6 +344,7 @@ function BilletsPage() {
                       setSlot(t.startTime.slice(0, 5));
                       setStep(3);
                     }}
+                    aria-pressed={slot === t.startTime.slice(0, 5)}
                     className={`rounded-full border py-2.5 text-sm font-semibold transition-colors ${
                       slot === t.startTime.slice(0, 5)
                         ? "border-primary bg-primary text-primary-foreground"
@@ -380,7 +387,12 @@ function BilletsPage() {
                         >
                           <Minus size={15} />
                         </button>
-                        <span className="w-5 text-center text-sm font-bold tabular-nums">
+                        <span
+                          className="w-5 text-center text-sm font-bold tabular-nums"
+                          role="status"
+                          aria-live="polite"
+                          aria-label={`${t.nameFr}: ${quantities[t.id] ?? 0} billet${(quantities[t.id] ?? 0) > 1 ? "s" : ""}`}
+                        >
                           {quantities[t.id] ?? 0}
                         </span>
                         <button
@@ -567,6 +579,8 @@ function Steps({ step }: { step: number }) {
       {labels.map((l, i) => (
         <li
           key={l}
+          aria-current={step === i + 1 ? "step" : undefined}
+          aria-label={`Étape ${i + 1} sur ${labels.length} : ${l}`}
           className={`rounded-full border px-3 py-1.5 font-semibold ${
             step > i + 1
               ? "border-primary/50 text-primary"
