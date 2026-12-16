@@ -82,6 +82,7 @@ export function HavanaMap() {
                     type="button"
                     onClick={() => setActive(p.id)}
                     aria-label={p.label}
+                    aria-pressed={active === p.id}
                     className="absolute -translate-x-1/2 -translate-y-1/2"
                     style={{ left: `${p.x}%`, top: `${p.y}%` }}
                   >
@@ -131,6 +132,7 @@ export function HavanaMap() {
                 <button
                   type="button"
                   onClick={() => setActive(p.id)}
+                  aria-pressed={active === p.id}
                   className={`w-full rounded-xl border p-4 text-left transition-colors ${
                     active === p.id
                       ? "border-primary bg-primary/10"
@@ -146,6 +148,13 @@ export function HavanaMap() {
             ))}
           </ul>
         </div>
+
+        {active && (
+          <p role="status" className="mt-4 text-sm text-muted-foreground">
+            {pois.find((poi) => poi.id === active)?.label}:{" "}
+            {pois.find((poi) => poi.id === active)?.detail}
+          </p>
+        )}
 
         <p className="mt-4 text-xs text-muted-foreground">
           Repères approximatifs — carte officielle du Camping Havana Resort.
