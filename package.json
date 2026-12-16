@@ -12,7 +12,10 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "build:node": "NITRO_PRESET=node-server vite build",
-    "build:vercel": "NITRO_PRESET=vercel vite build"
+    "build:vercel": "NITRO_PRESET=vercel vite build",
+    "qa:seo": "node scripts/quality/seo-smoke.mjs",
+    "qa:a11y": "node scripts/quality/a11y-keyboard.mjs",
+    "qa:budgets": "node scripts/quality/check-budgets.mjs"
   },
   "overrides": {
     "rolldown": "1.2.1"
