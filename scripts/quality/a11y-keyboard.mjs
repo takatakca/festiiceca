@@ -5,6 +5,17 @@ import AxeBuilder from "@axe-core/playwright";
 const base = process.env.QA_BASE_URL ?? "http://127.0.0.1:8081";
 const browser = await chromium.launch({ headless: true });
 
+// Focus moves are asynchronous (Radix autofocus, requestAnimationFrame in
+// closeLightbox): poll for the expected focus instead of asserting in the
+// same tick as the key press, which raced and flaked CI.
+async function waitForFocusLabel(page, label) {
+  await page.waitForFunction(
+    (expected) => document.activeElement?.getAttribute("aria-label") === expected,
+    label,
+    { timeout: 5000 },
+  );
+}
+
 try {
   for (const width of [320, 390]) {
     const context = await browser.newContext({
@@ -30,7 +41,7 @@ try {
     const sticky = page.locator("div.fixed.inset-x-0.bottom-0.z-40");
     assert.equal(await sticky.count(), 0, "hidden mobile CTA must not exist in focus order");
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await page.waitForTimeout(150);
+    await sticky.waitFor({ state: "attached", timeout: 5000 });
     assert.equal(await sticky.count(), 1, "mobile CTA should mount after scroll");
 
     const menu = page.locator('button[aria-controls="mobile-site-nav"]');
@@ -40,8 +51,12 @@ try {
     assert.equal(await menu.getAttribute("aria-expanded"), "true");
     assert.equal(await menu.getAttribute("aria-controls"), "mobile-site-nav");
     await page.keyboard.press("Escape");
-    assert.equal(await menu.getAttribute("aria-expanded"), "false");
-    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("aria-label")), "Ouvrir le menu");
+    await page.waitForFunction(
+      () => document.querySelector('button[aria-controls="mobile-site-nav"]')?.getAttribute("aria-expanded") === "false",
+      null,
+      { timeout: 5000 },
+    );
+    await waitForFocusLabel(page, "Ouvrir le menu");
 
     const galleryTrigger = page.locator('button[aria-label^="Agrandir"]').first();
     await galleryTrigger.scrollIntoViewIfNeeded();
@@ -49,7 +64,7 @@ try {
     await galleryTrigger.click();
     const dialog = page.getByRole("dialog");
     await dialog.waitFor({ state: "visible" });
-    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute("aria-label")), "Fermer la galerie");
+    await waitForFocusLabel(page, "Fermer la galerie");
     for (let i = 0; i < 4; i += 1) {
       await page.keyboard.press("Tab");
       assert.equal(
@@ -60,10 +75,10 @@ try {
     }
     await page.keyboard.press("Escape");
     await dialog.waitFor({ state: "hidden" });
-    assert.equal(
-      await page.evaluate(() => document.activeElement?.getAttribute("aria-label")?.startsWith("Agrandir")),
-      true,
-      "focus must return to the lightbox trigger",
+    await page.waitForFunction(
+      () => document.activeElement?.getAttribute("aria-label")?.startsWith("Agrandir") === true,
+      null,
+      { timeout: 5000 },
     );
 
     await page.goto(new URL("/billets", base).toString(), { waitUntil: "domcontentloaded" });
