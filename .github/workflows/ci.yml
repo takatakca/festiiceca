@@ -10,7 +10,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -43,6 +43,37 @@ jobs:
         run: node --experimental-strip-types --test tests/*.test.ts
       - name: Build server
         run: npm run build:node
+
+      - name: Enforce public asset budgets
+        run: npm run qa:budgets
+
+      - name: Install pinned browser quality tools
+        run: npm install --no-save --package-lock=false playwright@1.66.0 @axe-core/playwright@4.14.1
+
+      - name: Install Chromium for accessibility gates
+        run: npx playwright install --with-deps chromium
+
+      - name: SEO, Axe and keyboard gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          PORT=8081 HOST=127.0.0.1 node .output/server/index.mjs >/tmp/festiice-quality-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          ready=0
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:8081/api/health >/tmp/festiice-quality-health.json; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            cat /tmp/festiice-quality-server.log
+            exit 1
+          fi
+          QA_BASE_URL=http://127.0.0.1:8081 npm run qa:seo
+          QA_BASE_URL=http://127.0.0.1:8081 npm run qa:a11y
 
       - name: Smoke test SSR and closed checkout
         shell: bash
