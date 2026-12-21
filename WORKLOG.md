@@ -1,5 +1,6 @@
 # Work log
 
+- 2026-12-21 | SOCIO, Agent Lévesque | chore/npm-audit-fix-semver-draft-20261221 → PR #19 | Revue des verrous | Les deux entrées semver de Bun reprennent les versions 6.3.2 et 7.8.6 et les empreintes du verrou npm, vérifiées dans le registre. Aucun changement des règles d’installation. | Contrôler la CI du nouveau commit. La validation de l’hébergement reste distincte.
 - 2026-12-19 | Taktak | test/festiice-d-port-20261216 → PR #18 | done (CI fix) | Gate Axe/clavier flaky: focus return asserted in same tick as Escape while closeLightbox focuses via requestAnimationFrame (reproduced 3/5 local failures); gate now polls for expected focus/sticky mount, assertions unchanged | exact-head CI green, then owner merge decision
 
 - 2026-12-15 | Claude Code (PR #5 finish, no email) | claude/hopeful-hopper-m9ztac → PR #5 | active | Reprise PR #5 (claim 2026-12-11): merge de main sans rebase, bun.lock réaligné sur vite 8.1.7 (défaut signalé en revue), revérif lint/tests/builds/axe/smoke, CI + preview, puis fusion et preuve LIVE (health SHA, en-têtes, favicon, axe) | mettre à jour ce statut avec SHA/run IDs, notes GitHub + Drive
