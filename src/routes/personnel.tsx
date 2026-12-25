@@ -61,6 +61,7 @@ function PersonnelPage() {
       };
     } catch {
       setMessage("L'authentification doit être configurée pour utiliser le scanner.");
+      return undefined;
     }
   }, []);
 
