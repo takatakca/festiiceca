@@ -11,6 +11,16 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BilletsRouteImport } from './routes/billets'
+import { Route as OperationsRouteImport } from './routes/operations'
+import { Route as PersonnelRouteImport } from './routes/personnel'
+import { Route as ApiCheckoutRouteImport } from './routes/api/checkout'
+import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as OperationsReviewsRouteImport } from './routes/operations_/reviews'
+import { Route as ApiCronRecoverTicketsRouteImport } from './routes/api/cron/recover-tickets'
+import { Route as ApiGateRedeemRouteImport } from './routes/api/gate/redeem'
+import { Route as ApiOperationsFinancialReviewsRouteImport } from './routes/api/operations/financial-reviews'
+import { Route as ApiOperationsSessionsRouteImport } from './routes/api/operations/sessions'
+import { Route as ApiStripeWebhookRouteImport } from './routes/api/stripe/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +32,159 @@ const BilletsRoute = BilletsRouteImport.update({
   path: '/billets',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OperationsRoute = OperationsRouteImport.update({
+  id: '/operations',
+  path: '/operations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PersonnelRoute = PersonnelRouteImport.update({
+  id: '/personnel',
+  path: '/personnel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCheckoutRoute = ApiCheckoutRouteImport.update({
+  id: '/api/checkout',
+  path: '/api/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiHealthRoute = ApiHealthRouteImport.update({
+  id: '/api/health',
+  path: '/api/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OperationsReviewsRoute = OperationsReviewsRouteImport.update({
+  id: '/operations_/reviews',
+  path: '/operations/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCronRecoverTicketsRoute = ApiCronRecoverTicketsRouteImport.update({
+  id: '/api/cron/recover-tickets',
+  path: '/api/cron/recover-tickets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiGateRedeemRoute = ApiGateRedeemRouteImport.update({
+  id: '/api/gate/redeem',
+  path: '/api/gate/redeem',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiOperationsFinancialReviewsRoute =
+  ApiOperationsFinancialReviewsRouteImport.update({
+    id: '/api/operations/financial-reviews',
+    path: '/api/operations/financial-reviews',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiOperationsSessionsRoute = ApiOperationsSessionsRouteImport.update({
+  id: '/api/operations/sessions',
+  path: '/api/operations/sessions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiStripeWebhookRoute = ApiStripeWebhookRouteImport.update({
+  id: '/api/stripe/webhook',
+  path: '/api/stripe/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/billets': typeof BilletsRoute
+  '/operations': typeof OperationsRoute
+  '/personnel': typeof PersonnelRoute
+  '/api/checkout': typeof ApiCheckoutRoute
+  '/api/health': typeof ApiHealthRoute
+  '/operations/reviews': typeof OperationsReviewsRoute
+  '/api/cron/recover-tickets': typeof ApiCronRecoverTicketsRoute
+  '/api/gate/redeem': typeof ApiGateRedeemRoute
+  '/api/operations/financial-reviews': typeof ApiOperationsFinancialReviewsRoute
+  '/api/operations/sessions': typeof ApiOperationsSessionsRoute
+  '/api/stripe/webhook': typeof ApiStripeWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/billets': typeof BilletsRoute
+  '/operations': typeof OperationsRoute
+  '/personnel': typeof PersonnelRoute
+  '/api/checkout': typeof ApiCheckoutRoute
+  '/api/health': typeof ApiHealthRoute
+  '/operations/reviews': typeof OperationsReviewsRoute
+  '/api/cron/recover-tickets': typeof ApiCronRecoverTicketsRoute
+  '/api/gate/redeem': typeof ApiGateRedeemRoute
+  '/api/operations/financial-reviews': typeof ApiOperationsFinancialReviewsRoute
+  '/api/operations/sessions': typeof ApiOperationsSessionsRoute
+  '/api/stripe/webhook': typeof ApiStripeWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/billets': typeof BilletsRoute
+  '/operations': typeof OperationsRoute
+  '/personnel': typeof PersonnelRoute
+  '/api/checkout': typeof ApiCheckoutRoute
+  '/api/health': typeof ApiHealthRoute
+  '/operations_/reviews': typeof OperationsReviewsRoute
+  '/api/cron/recover-tickets': typeof ApiCronRecoverTicketsRoute
+  '/api/gate/redeem': typeof ApiGateRedeemRoute
+  '/api/operations/financial-reviews': typeof ApiOperationsFinancialReviewsRoute
+  '/api/operations/sessions': typeof ApiOperationsSessionsRoute
+  '/api/stripe/webhook': typeof ApiStripeWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/billets'
+  fullPaths:
+    | '/'
+    | '/billets'
+    | '/operations'
+    | '/personnel'
+    | '/api/checkout'
+    | '/api/health'
+    | '/operations/reviews'
+    | '/api/cron/recover-tickets'
+    | '/api/gate/redeem'
+    | '/api/operations/financial-reviews'
+    | '/api/operations/sessions'
+    | '/api/stripe/webhook'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/billets'
-  id: '__root__' | '/' | '/billets'
+  to:
+    | '/'
+    | '/billets'
+    | '/operations'
+    | '/personnel'
+    | '/api/checkout'
+    | '/api/health'
+    | '/operations/reviews'
+    | '/api/cron/recover-tickets'
+    | '/api/gate/redeem'
+    | '/api/operations/financial-reviews'
+    | '/api/operations/sessions'
+    | '/api/stripe/webhook'
+  id:
+    | '__root__'
+    | '/'
+    | '/billets'
+    | '/operations'
+    | '/personnel'
+    | '/api/checkout'
+    | '/api/health'
+    | '/operations_/reviews'
+    | '/api/cron/recover-tickets'
+    | '/api/gate/redeem'
+    | '/api/operations/financial-reviews'
+    | '/api/operations/sessions'
+    | '/api/stripe/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BilletsRoute: typeof BilletsRoute
+  OperationsRoute: typeof OperationsRoute
+  PersonnelRoute: typeof PersonnelRoute
+  ApiCheckoutRoute: typeof ApiCheckoutRoute
+  ApiHealthRoute: typeof ApiHealthRoute
+  OperationsReviewsRoute: typeof OperationsReviewsRoute
+  ApiCronRecoverTicketsRoute: typeof ApiCronRecoverTicketsRoute
+  ApiGateRedeemRoute: typeof ApiGateRedeemRoute
+  ApiOperationsFinancialReviewsRoute: typeof ApiOperationsFinancialReviewsRoute
+  ApiOperationsSessionsRoute: typeof ApiOperationsSessionsRoute
+  ApiStripeWebhookRoute: typeof ApiStripeWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +203,92 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BilletsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/operations': {
+      id: '/operations'
+      path: '/operations'
+      fullPath: '/operations'
+      preLoaderRoute: typeof OperationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/personnel': {
+      id: '/personnel'
+      path: '/personnel'
+      fullPath: '/personnel'
+      preLoaderRoute: typeof PersonnelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/checkout': {
+      id: '/api/checkout'
+      path: '/api/checkout'
+      fullPath: '/api/checkout'
+      preLoaderRoute: typeof ApiCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/health': {
+      id: '/api/health'
+      path: '/api/health'
+      fullPath: '/api/health'
+      preLoaderRoute: typeof ApiHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/operations_/reviews': {
+      id: '/operations_/reviews'
+      path: '/operations/reviews'
+      fullPath: '/operations/reviews'
+      preLoaderRoute: typeof OperationsReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cron/recover-tickets': {
+      id: '/api/cron/recover-tickets'
+      path: '/api/cron/recover-tickets'
+      fullPath: '/api/cron/recover-tickets'
+      preLoaderRoute: typeof ApiCronRecoverTicketsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/gate/redeem': {
+      id: '/api/gate/redeem'
+      path: '/api/gate/redeem'
+      fullPath: '/api/gate/redeem'
+      preLoaderRoute: typeof ApiGateRedeemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/operations/financial-reviews': {
+      id: '/api/operations/financial-reviews'
+      path: '/api/operations/financial-reviews'
+      fullPath: '/api/operations/financial-reviews'
+      preLoaderRoute: typeof ApiOperationsFinancialReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/operations/sessions': {
+      id: '/api/operations/sessions'
+      path: '/api/operations/sessions'
+      fullPath: '/api/operations/sessions'
+      preLoaderRoute: typeof ApiOperationsSessionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/stripe/webhook': {
+      id: '/api/stripe/webhook'
+      path: '/api/stripe/webhook'
+      fullPath: '/api/stripe/webhook'
+      preLoaderRoute: typeof ApiStripeWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BilletsRoute: BilletsRoute,
+  OperationsRoute: OperationsRoute,
+  PersonnelRoute: PersonnelRoute,
+  ApiCheckoutRoute: ApiCheckoutRoute,
+  ApiHealthRoute: ApiHealthRoute,
+  OperationsReviewsRoute: OperationsReviewsRoute,
+  ApiCronRecoverTicketsRoute: ApiCronRecoverTicketsRoute,
+  ApiGateRedeemRoute: ApiGateRedeemRoute,
+  ApiOperationsFinancialReviewsRoute: ApiOperationsFinancialReviewsRoute,
+  ApiOperationsSessionsRoute: ApiOperationsSessionsRoute,
+  ApiStripeWebhookRoute: ApiStripeWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
