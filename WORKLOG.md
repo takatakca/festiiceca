@@ -1,5 +1,6 @@
 # Work log
 
+- 2026-12-31 | KLEAN (Claude, Queue C) | claude/deps-20261231 → PR brouillon | PR brouillon, NON fusionnée | ws 8.23.4 et js-yaml 4.3.3 dans bun.lock et package-lock.json (plages seulement) ; npm audit 4 → 0, bun audit 7 → 2 modérées (minimatch, bloqué par typescript-eslint) ; 48 tests, garde SQL 26/26, SEO, Axe/clavier, smoke verts | oui de Matt requis (fusion = déploiement production Vercel)
 - 2026-12-26 | Claude Sonnet 5.6, lane C4 | fix/c4-deps-21 → PR (issue #21) | PR prête, NON fusionnée | montées dans les plages (bun.lock), avis 30 → 2 | oui de Matt requis (fusion = déploiement production)
 - 2026-12-25 | Taktak C4 (Claude Sonnet 5.6) | fix/c4-typecheck-routetree-20261225 → PR #20 | done (fusion dès CI verte) | routeTree.gen.ts périmé (10 routes absentes) + erreurs de types hors paiement | vérifier SHA live = main ; reste : 3 erreurs de types dans le webhook Stripe (porte paiement)
 - 2026-12-21 | SOCIO, Agent Lévesque | chore/npm-audit-fix-semver-draft-20261221 → PR #19 | Revue des verrous | Les deux entrées semver de Bun reprennent les versions 6.3.2 et 7.8.6 et les empreintes du verrou npm, vérifiées dans le registre. Aucun changement des règles d’installation. | Contrôler la CI du nouveau commit. La validation de l’hébergement reste distincte.
